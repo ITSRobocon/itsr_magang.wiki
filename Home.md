@@ -70,3 +70,14 @@ Panduan ini menggunakan beberapa perangkat lunak utama:
 | **Git & GitHub** | Version control serta dokumentasi proyek |
 
 Webots merupakan simulator robot open source dan lintas platform yang menyediakan lingkungan untuk memodelkan, memprogram, dan menyimulasikan robot. Webots juga mendukung antarmuka dengan ROS.
+
+
+
+
+
+2. Definisi ROS 2
+[!NOTE]
+
+Meskipun mengandung istilah Operating System, ROS 2 bukanlah OS seperti Ubuntu atau Windows.
+
+ROS 2 adalah sebuah middleware (kumpulan pustaka perangkat lunak, protokol komunikasi, dan perangkat bantu pengembang) yang berjalan di atas sistem operasi host untuk membangun sistem
