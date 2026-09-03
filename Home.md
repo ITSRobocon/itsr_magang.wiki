@@ -60,11 +60,13 @@ ROS 2 membantu pengembang:
 
 Panduan ini menggunakan beberapa perangkat lunak utama:
 
-| Ubuntu di WSL 2 | sebagai lingkungan Linux |
-| ROS 2 Jazzy | sebagai framework utama |
-| VS Code | sebagai editor dan development environment |
-| Webots | sebagai simulator robot |
-| RViz 2 | sebagai alat visualisasi data dan model robot |
-| Git dan GitHub | untuk version control serta dokumentasi |
+| Perangkat Lunak | Peran / Fungsi |
+| :--- | :--- |
+| **Ubuntu di WSL 2** | Lingkungan Linux |
+| **ROS 2 Jazzy** | Framework utama robotika |
+| **VS Code** | Editor dan development environment |
+| **Webots** | Simulator robot 3D |
+| **RViz 2** | Alat visualisasi data sensor dan model robot |
+| **Git & GitHub** | Version control serta dokumentasi proyek |
 
 Webots merupakan simulator robot open source dan lintas platform yang menyediakan lingkungan untuk memodelkan, memprogram, dan menyimulasikan robot. Webots juga mendukung antarmuka dengan ROS.
