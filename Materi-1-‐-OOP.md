@@ -150,7 +150,7 @@ Constructor selalu dipanggil lebih dulu saat object dibuat, sedangkan destructor
 
 # Inheritance
 
-![Inheritance](Materi-1/Inheritance.png)
+![Inheritance](https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Inheritance.png)
 
 Inheritance atau penurunan adalah kemampuan sebuah class (base class) untuk menurunkan properti dan sifat yang dimilikinya ke dalam class lain (sub class). Inheritance berguna untuk mengurangi risiko error ketika ingin membuat class baru yang karakternya kurang lebih sama dengan class yang sudah ada.
 
@@ -242,11 +242,11 @@ int main() {
 
 # Polymorphism
 
-![Polymorphism](Materi-1/Polymorphism.png)
+![Polymorphism](https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Polymorphism.png)
 
 Polymorphism berarti memiliki banyak bentuk. Sifat ini terjadi ketika terdapat banyak class yang berkaitan dengan class lain karena inheritance. Inheritance memungkinkan kita menurunkan atribut dan sifat dari suatu class ke class lain, sedangkan polymorphism menggunakan sifat tersebut untuk menyelesaikan tugas yang berbeda dengan cara yang berbeda pula.
 
-![Polymorphism2](Materi-1/Polymorphism2.png)
+![Polymorphism2](https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Polymorphism2.png)
 
 Terdapat dua jenis polymorphism:
 
