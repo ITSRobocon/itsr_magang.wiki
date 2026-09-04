@@ -133,13 +133,4 @@ git clone | Menyalin repository dari remote
 git push | Mengirim commit ke remote
 git pull | Mengambil dan menggabungkan perubahan remote
 git fetch | Mengambil perubahan remote tanpa merge
-
-
-<h1>Navigasi</h1>
-<ul>
-<li>Materi 1 - Object Oriented Programming (OOP)</li>
-<li>Materi 2 - Git dan Version Control</li>
-<li>Materi 3 - ROS2 Teori (Turtlesim)</li>
-<li>Materi 4 - ROS2 Simulasi (Gazebo/Webots)</li>
-<li>Materi 5 - Kinematika Omni</li>
-</ul></body></html>
+</body></html>
