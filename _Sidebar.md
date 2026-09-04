@@ -1,4 +1,4 @@
-# ROS 2 Humble Wiki
+# ROS 2 Humble
 
 ## Pendahuluan
 
