@@ -11,7 +11,7 @@ Terdapat enam konsep penting pada OOP:
 
 # Class dan Object
 
-![Class dan Object](https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/ClassObject.png)
+<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/ClassObject.png?raw=true" width="500">
 
 Class merupakan tipe data yang ditentukan oleh pengguna (user-defined), yang di dalamnya terkandung data member (attributes) dan fungsi member (methods). Class berfungsi sebagai blueprint untuk membentuk suatu object.
 
@@ -242,11 +242,12 @@ int main() {
 
 # Polymorphism
 
-![Polymorphism](https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Polymorphism.png)
+<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Polymorphism.png?raw=true" width="300">
 
 Polymorphism berarti memiliki banyak bentuk. Sifat ini terjadi ketika terdapat banyak class yang berkaitan dengan class lain karena inheritance. Inheritance memungkinkan kita menurunkan atribut dan sifat dari suatu class ke class lain, sedangkan polymorphism menggunakan sifat tersebut untuk menyelesaikan tugas yang berbeda dengan cara yang berbeda pula.
 
-![Polymorphism2](https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Polymorphism2.png)
+<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Polymorphism2.png?raw=true" width="600">
+
 
 Terdapat dua jenis polymorphism:
 
