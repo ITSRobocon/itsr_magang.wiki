@@ -150,7 +150,7 @@ Constructor selalu dipanggil lebih dulu saat object dibuat, sedangkan destructor
 
 # Inheritance
 
-![Inheritance](https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Inheritance.png)
+<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Inheritance.png?raw=true" width="500">
 
 Inheritance atau penurunan adalah kemampuan sebuah class (base class) untuk menurunkan properti dan sifat yang dimilikinya ke dalam class lain (sub class). Inheritance berguna untuk mengurangi risiko error ketika ingin membuat class baru yang karakternya kurang lebih sama dengan class yang sudah ada.
 
