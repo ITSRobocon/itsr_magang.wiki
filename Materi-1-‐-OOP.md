@@ -345,11 +345,3 @@ Encapsulation adalah prinsip utama OOP yang bertujuan untuk menyembunyikan detai
 Abstraction adalah salah satu pilar utama dari Object-Oriented Programming (OOP) yang berfokus pada menyembunyikan detail implementasi yang kompleks dan hanya memperlihatkan fitur atau informasi yang relevan kepada pengguna.
 
 Contohnya pada fungsi `pow()` dari `<math.h>`, ketika dipakai, kita tidak perlu mengetahui detail implementasi kompleksnya. Kita hanya perlu tahu informasi yang relevan: input dan outputnya.
-
-# Navigasi
-
-- Materi 1 - Object Oriented Programming (OOP)
-- Materi 2 - Git dan Version Control
-- Materi 3 - ROS2 Teori (Turtlesim)
-- Materi 4 - ROS2 Simulasi (Gazebo/Webots)
-- Materi 5 - Kinematika Omni
