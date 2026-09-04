@@ -11,7 +11,7 @@ Terdapat enam konsep penting pada OOP:
 
 # Class dan Object
 
-![Class dan Object](Materi-1/ClassObject.png)
+![Class dan Object](https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/ClassObject.png)
 
 Class merupakan tipe data yang ditentukan oleh pengguna (user-defined), yang di dalamnya terkandung data member (attributes) dan fungsi member (methods). Class berfungsi sebagai blueprint untuk membentuk suatu object.
 
