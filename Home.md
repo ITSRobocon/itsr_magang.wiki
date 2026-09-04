@@ -1,4 +1,3 @@
-<html><head></head><body><h1>Home</h1>
 <h3>Robotics dan Sistem Kendali</h3>
 <p>Selamat datang di Modul ITS Robocon Programming.</p>
 <p>Modul ini membahas pengembangan sistem robotik, mulai dari dasar pemrograman berorientasi objek, version control, hingga implementasi ROS2 dan kinematika robot omni.</p>
