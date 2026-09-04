@@ -120,11 +120,4 @@ target_link_libraries(talker ${catkin_LIBRARIES})
 add_executable(listener src/listener.cpp)
 target_link_libraries(listener ${catkin_LIBRARIES})
 </code></pre>
-<h1>Navigasi</h1>
-<ul>
-<li>Materi 1 - Object Oriented Programming (OOP)</li>
-<li>Materi 2 - Git dan Version Control</li>
-<li>Materi 3 - Pengantar ROS 2</li>
-<li>Materi 4 - ROS2 Simulasi (Gazebo/Webots)</li>
-<li>Materi 5 - Kinematika Omni</li>
-</ul></body></html>
+</body></html>
