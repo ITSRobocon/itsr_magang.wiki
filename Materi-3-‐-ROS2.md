@@ -1,16 +1,16 @@
-# Apa itu ROS 2?
+# Apa itu ROS
 
 Sebuah robot biasanya terdiri dari banyak bagian yang bekerja secara bersamaan. Kamera membaca lingkungan, sensor mengukur kondisi robot, algoritma menentukan tindakan, dan aktuator menggerakkan roda atau lengan robot. Jika seluruh fungsi tersebut ditulis dalam satu program besar, sistem akan sulit dikembangkan, diuji, dan dipelihara.
 
 Karena itu, pengembangan robot modern umumnya membagi sistem menjadi beberapa program kecil yang memiliki tugas berbeda. Program-program tersebut perlu saling berkomunikasi secara terstruktur. Di sinilah ROS 2 digunakan.
 
-## pengertian ROS 2
+## Apa itu ROS 2
 
 ROS 2 atau Robot Operating System 2 adalah kumpulan library, tools, dan mekanisme komunikasi yang digunakan untuk membangun aplikasi robot. Meskipun memiliki kata Operating System, ROS 2 bukan sistem operasi seperti Windows atau Ubuntu. ROS 2 berjalan di atas sistem operasi dan menyediakan fondasi agar berbagai komponen robot dapat dikembangkan serta dihubungkan.
 
 Dokumentasi resmi mendeskripsikan ROS sebagai sekumpulan software library dan tools untuk membangun aplikasi robot, mulai dari driver, algoritma, hingga developer tools. ROS 2 dikembangkan untuk mempertahankan kelebihan ROS 1 sekaligus menyesuaikannya dengan kebutuhan sistem robotika yang berkembang.
 
-## Cara sederhana memahami ROS 2
+## Memahami ROS 2
 
 Bayangkan sebuah robot bergerak memiliki beberapa komponen berikut:
 
@@ -62,7 +62,7 @@ Panduan ini menggunakan beberapa perangkat lunak utama:
 | Perangkat Lunak | Peran / Fungsi |
 | :--- | :--- |
 | **Ubuntu di WSL 2** | Lingkungan Linux |
-| **ROS 2 Jazzy** | Framework utama robotika |
+| **ROS 2 Humble** | Framework utama robotika |
 | **VS Code** | Editor dan development environment |
 | **Webots** | Simulator robot 3D |
 | **RViz 2** | Alat visualisasi data sensor dan model robot |
@@ -70,4 +70,6 @@ Panduan ini menggunakan beberapa perangkat lunak utama:
 
 Webots merupakan simulator robot open source dan lintas platform yang menyediakan lingkungan untuk memodelkan, memprogram, dan menyimulasikan robot. Webots juga mendukung antarmuka dengan ROS.
 
+# Instalasi ROS 2
 
+## Persyaratan Sistem
