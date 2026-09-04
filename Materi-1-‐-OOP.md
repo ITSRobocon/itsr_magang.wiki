@@ -1,5 +1,3 @@
-# Materi 1 - Object Oriented Programming (OOP)
-
 Object-Oriented Programming (OOP) adalah cara mengatur kode agar lebih terstruktur dengan membagi program menjadi objek-objek. Objek-objek ini berisi data dan fungsi, memungkinkan kita untuk mengelola kompleksitas program dengan lebih mudah.
 
 ## Class dan Object
