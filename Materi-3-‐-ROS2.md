@@ -39,6 +39,8 @@ ROS 2 memiliki beberapa konsep dasar:
 
 ## Node
 
+<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-3/Node.gif?raw=true" width="500">
+
 Node adalah program yang berjalan di ROS 2. Sebuah node bisa menerima pesan dari luar, mengirim pesan keluar, atau berjalan sendiri tanpa hubungan keluar sama sekali. Setiap fungsi robot — kamera, navigasi, kontrol motor — idealnya dipisah menjadi node-nya masing-masing agar mudah dikembangkan dan diuji secara independen.
 
 ## Format Pesan
@@ -65,11 +67,15 @@ string message
 
 ## Publish and Subscribe
 
+<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-3/PubSub.gif?raw=true" width="500">
+
 Publish and Subscribe adalah salah satu protokol komunikasi utama di ROS 2. Publisher hanya dapat mengirim pesan dan subscriber hanya dapat menerima pesan. Pada protokol ini, **topic** memegang peran penting: ketika sebuah node mengirim pesan, pesan tersebut tidak langsung dikirim ke node lain, melainkan dikirim ke topic terlebih dahulu. Node lain yang ingin menerima pesan harus melakukan subscribe ke topic tersebut.
 
 Protokol Publish and Subscribe bersifat *many to many*, artinya banyak node dapat mengirim maupun menerima pesan pada satu topic yang sama secara bersamaan.
 
 ## Services
+
+<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-3/Service.png?raw=true" width="500">
 
 Services juga merupakan protokol komunikasi di ROS 2, tetapi berbasis model *call-response*, mirip protokol HTTP. Jika pada protokol PubSub subscriber mendapat update data secara *stream* terus-menerus, pada Services node client hanya akan menerima data ketika node tersebut melakukan *request* ke service server.
 
@@ -110,12 +116,6 @@ Panduan ini menggunakan beberapa perangkat lunak utama:
 | **Git & GitHub** | Version control serta dokumentasi proyek |
 
 Webots merupakan simulator robot open source dan lintas platform yang menyediakan lingkungan untuk memodelkan, memprogram, dan menyimulasikan robot. Webots juga mendukung antarmuka dengan ROS.
-
-# Instalasi ROS 2
-
-## Persyaratan Sistem
-
-*Bagian ini masih dalam penyusunan — akan dilengkapi dengan langkah instalasi ROS 2 Humble di WSL 2, konfigurasi environment, dan verifikasi instalasi.*
 
 # Lampiran: Contoh Konfigurasi CMakeLists.txt
 
