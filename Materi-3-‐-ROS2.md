@@ -4,13 +4,13 @@ Sebuah robot biasanya terdiri dari banyak bagian yang bekerja secara bersamaan. 
 
 Karena itu, pengembangan robot modern umumnya membagi sistem menjadi beberapa program kecil yang memiliki tugas berbeda. Program-program tersebut perlu saling berkomunikasi secara terstruktur. Di sinilah ROS 2 digunakan.
 
-## 1. pengertian ROS 2
+## pengertian ROS 2
 
 ROS 2 atau Robot Operating System 2 adalah kumpulan library, tools, dan mekanisme komunikasi yang digunakan untuk membangun aplikasi robot. Meskipun memiliki kata Operating System, ROS 2 bukan sistem operasi seperti Windows atau Ubuntu. ROS 2 berjalan di atas sistem operasi dan menyediakan fondasi agar berbagai komponen robot dapat dikembangkan serta dihubungkan.
 
 Dokumentasi resmi mendeskripsikan ROS sebagai sekumpulan software library dan tools untuk membangun aplikasi robot, mulai dari driver, algoritma, hingga developer tools. ROS 2 dikembangkan untuk mempertahankan kelebihan ROS 1 sekaligus menyesuaikannya dengan kebutuhan sistem robotika yang berkembang.
 
-## 2. Cara sederhana memahami ROS 2
+## Cara sederhana memahami ROS 2
 
 Bayangkan sebuah robot bergerak memiliki beberapa komponen berikut:
 
@@ -22,7 +22,7 @@ Bayangkan sebuah robot bergerak memiliki beberapa komponen berikut:
 
 Setiap komponen dapat dikembangkan secara terpisah, tetapi tetap dapat bertukar data melalui ROS 2. Dengan pendekatan ini, pengembang dapat mengganti satu bagian tanpa harus menulis ulang seluruh sistem.
 
-## 3. Konsep utama ROS 2
+## Konsep utama ROS 2
 
 ROS 2 memiliki beberapa konsep dasar:
 
@@ -43,7 +43,7 @@ Unit utama untuk menyimpan kode, konfigurasi, launch file, dan dependensi.
 8. Workspace
 Direktori tempat satu atau beberapa package ROS 2 dikembangkan dan dibangun.
 
-## 4. Mengapa menggunakan ROS 2?
+## Mengapa menggunakan ROS 2?
 
 ROS 2 membantu pengembang:
 
@@ -55,7 +55,7 @@ ROS 2 membantu pengembang:
 - menghubungkan program dengan simulator maupun robot fisik;
 - mengembangkan sistem robot secara kolaboratif.
 
-## 5. Tools yang digunakan dalam panduan ini
+## Tools yang digunakan dalam panduan ini
 
 Panduan ini menggunakan beberapa perangkat lunak utama:
 
