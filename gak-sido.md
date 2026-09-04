@@ -1,1 +1,0 @@
-# itsr_magang
