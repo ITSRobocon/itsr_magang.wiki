@@ -1,77 +1,64 @@
-Object-Oriented Programming (OOP) adalah cara mengatur kode agar lebih terstruktur dengan membagi program menjadi objek-objek. Objek-objek ini berisi data dan fungsi, memungkinkan kita untuk mengelola kompleksitas program dengan lebih mudah.
+Object-Oriented Programming (OOP) adalah sebuah konsep pemrograman yang berorientasi pada object, fungsi, data, dan pengolahan data yang dibungkus dalam suatu class dan object. Tujuan OOP adalah untuk mengikat data dan fungsi yang mengolah data tersebut sehingga bagian lain dari program tidak dapat mengakses data tersebut kecuali lewat fungsinya.
+
+Terdapat enam konsep penting pada OOP:
+
+1. Class
+2. Object
+3. Encapsulation
+4. Abstraction
+5. Polymorphism
+6. Inheritance
 
 # Class dan Object
 
-Class dan Object adalah konsep dasar dalam OOP yang penting dipahami untuk mengerti cara kerja pemrograman berorientasi objek.
-
-Class adalah sebuah tipe data yang bersifat user-defined, seperti Struct. Class dalam OOP ibaratnya blueprint dari sebuah objek. Di dalam class, kita mendefinisikan properti (attributes) dan fungsi (methods) yang dimiliki oleh objek.
+Class merupakan tipe data yang ditentukan oleh pengguna (user-defined), yang di dalamnya terkandung data member (attributes) dan fungsi member (methods). Class berfungsi sebagai blueprint untuk membentuk suatu object.
 
 ```cpp
-class Car {
+class Mahasiswa {
   public:
-    // Property variabel objek
-    string brand;
-    string model;
-    int year;
+    // Data member class
+    string nama;
+    char nrp[10];
+    string jurusan;
 
-    // Method fungsi objek
-    void startEngine() {
-      cout << "The " << brand << " " << model << "'s engine is now running." << endl;
+    // Fungsi member salam
+    void salam() {
+      cout << "Halo " << nama << endl;
     }
 };
 ```
 
-# Attributes dan Methods
-
-Attribute adalah variabel yang dimiliki suatu Class dan Method adalah fungsi yang dimiliki suatu Class. Attributes dan Methods di Class juga dapat disebut sebagai member dari class.
-
-Berikut adalah contoh:
+Jika ingin membuat object, pendefinisiannya sama dengan pendefinisian variabel biasa, yaitu menulis tipe data (nama class) diikuti nama variabelnya.
 
 ```cpp
-#include <iostream>
+// ClassName ObjectName
+Mahasiswa mhs1;
+```
 
-using namespace std;
+Untuk mengakses data pada suatu object, gunakan format `namaObject.namaData`.
 
-class Mobil {
-public:
-  string brand; // Attribute
-
-  // Method info mobil
-  void infoMobil() {
-    cout << "Brand: " << brand << endl;
-    cout << "Model: " << model << endl;
-    cout << "Tahun: " << tahun << endl;
-  }
-
-  string model;
-  int tahun;
-};
-
+```cpp
 int main() {
-  Mobil mobil_toyota;
-  mobil_toyota.brand = "Toyota";
-  mobil_toyota.model = "Avanza";
-  mobil_toyota.tahun = 2019;
+  // Buat objek dari class
+  Mahasiswa mhs1;
 
-  mobil_toyota.infoMobil();
+  // Isi data lewat objek
+  mhs1.nama = "Yohanes";
+  cout << "Nama mhs1 adalah " << mhs1.nama << endl;
+
+  return 0;
 }
 ```
 
 # Access Specifier
 
-Access Specifier mendefinisikan bagaimana member class dapat diakses di luar scope class-nya.
+Access Specifier mendefinisikan bagaimana member class dapat diakses di luar scope class-nya. Ada 3 access specifier di C++, yaitu:
 
-Ada 3 access specifier di C++, yaitu:
-
-- **public**, dapat diakses di luar class.
-- **private**, tidak dapat diakses di luar class.
-- **protected**, tidak dapat diakses di luar class, tetapi dapat diakses oleh inherited class (lebih di bagian Inheritance).
+- **Public** — member yang bisa diakses dari luar class.
+- **Private** — member yang tidak bisa diakses dari luar class.
+- **Protected** — member yang tidak bisa diakses di luar class, tetapi bisa diakses di inherited class (penurunan class).
 
 ```cpp
-#include <iostream>
-
-using namespace std;
-
 class Pekerja {
 public:
   string nama;
@@ -88,67 +75,42 @@ int main() {
 }
 ```
 
-Kode tersebut akan menyebabkan error, dikarenakan attribute yang di-specify sebagai private diakses di luar scope Class tersebut.
-
-# Instantiation
-
-Object adalah instansi nyata dari class. Ketika sebuah object dibuat dari class, object memiliki data konkret dan dapat memanggil fungsi yang ada di class.
-
-```cpp
-int main() {
-  // Buat objek class Car
-  Car car1;
-
-  // Isi variabel ke objek
-  car1.brand = "Toyota";
-  car1.model = "Corolla";
-  car1.year = 2020;
-
-  // Panggil method objek
-  car1.startEngine();
-  // Output: The Toyota Corolla's engine is now running.
-
-  return 0;
-}
-```
+Kode di atas akan menyebabkan error, karena attribute yang di-specify sebagai private diakses di luar scope class tersebut.
 
 # Constructor
 
-Sebuah object dapat memiliki fungsi Constructor. Fungsi ini adalah fungsi yang digunakan untuk membuat sebuah objek sekaligus menginputkan data ke dalam objek. Penamaan fungsi constructor harus sama dengan nama dari class.
+Constructor adalah sebuah fungsi yang akan dipanggil ketika sebuah object didefinisikan. Constructor dapat digunakan untuk menginputkan data ke dalam object ketika object pertama kali dibuat. Penamaan fungsi constructor harus sama dengan nama dari class tersebut.
 
 ```cpp
-#include <iostream>
-#include <string>
-
-using namespace std;
-
-class Car {
+class Mahasiswa {
   public:
-    // Property variabel objek
-    string brand;
-    string model;
-    int year;
+    string nama;
+    char nrp[10];
+    string jurusan;
 
-    // Constructor saat objek dibuat
-    Car(string brandInput, string modelInput, int yearInput) {
-      brand = brandInput;
-      model = modelInput;
-      year = yearInput;
+    // Constructor isi data awal
+    Mahasiswa(string nama1, string jurusan1) {
+      nama = nama1;
+      jurusan = jurusan1;
+      cout << "constructor dipanggil..." << endl;
     }
 
-    // Method fungsi objek
-    void startEngine() {
-      cout << "The " << brand << " " << model << "'s engine is now running." << endl;
+    // Fungsi member salam
+    void salam() {
+      cout << "Halo " << nama << " selamat datang di jurusan " << jurusan << endl;
     }
 };
+```
 
+Jika class memiliki fungsi constructor, pendefinisian object dari class tersebut harus menginputkan variabel sesuai dengan parameter di fungsi constructor.
+
+```cpp
 int main() {
-  // Buat objek class Car
-  Car car1("Toyota", "Corolla", 2020);
+  // Init objek sekaligus constructor
+  Mahasiswa mhs1("Agus", "Teknik Peternakan");
 
-  // Panggil method objek
-  car1.startEngine();
-  // Output: The Toyota Corolla's engine is now running.
+  // Panggil fungsi salam
+  mhs1.salam();
 
   return 0;
 }
@@ -156,13 +118,9 @@ int main() {
 
 # Destructor
 
-Berkebalikan dengan constructor, destructor adalah method di dalam class yang terpanggil saat class tersebut akan dihapus. Penamaan fungsi destructor mirip dengan constructor, hanya saja terdapat simbol (~) di depan nama dari class.
+Berkebalikan dengan constructor, destructor adalah method di dalam class yang terpanggil saat object dari class tersebut akan dihapus. Penamaan fungsi destructor mirip dengan constructor, hanya saja terdapat simbol (~) di depan nama dari class.
 
 ```cpp
-#include <iostream>
-
-using namespace std;
-
 class Mahasiswa {
 public:
   // Constructor cetak salam
@@ -186,104 +144,149 @@ Semangat!
 Sampai jumpa!
 ```
 
-Dari output tersebut, kita dapat melihat bahwa saat program dijalankan, hal pertama yang keluar adalah fungsi Constructor dari class Mahasiswa. Destructor dijalankan setelah fungsi print "Semangat!" dijalankan, karena fungsi Destructor tersebut berjalan saat akhir fungsi main, atau saat class yang dibuat dihancurkan.
+Constructor selalu dipanggil lebih dulu saat object dibuat, sedangkan destructor baru dijalankan saat akhir fungsi `main`, atau saat object tersebut dihancurkan.
 
-# 4 Pilar OOP
+# Inheritance
 
-Terdapat 4 konsep OOP yang perlu dipahami yaitu Inheritance, Polymorphism, Encapsulation, Abstraction.
+Inheritance atau penurunan adalah kemampuan sebuah class (base class) untuk menurunkan properti dan sifat yang dimilikinya ke dalam class lain (sub class). Inheritance berguna untuk mengurangi risiko error ketika ingin membuat class baru yang karakternya kurang lebih sama dengan class yang sudah ada.
 
-## Inheritance
-
-Inheritance adalah sifat OOP yang memungkinkan sebuah class mewarisi atribut dan metode lain dari class lain. Dengan inheritance, bisa dibuat sebuah class baru menggunakan atribut dan method dari class yang sudah ada, sekaligus menambahkan atau mengubah method dan atribut yang ada.
+Syntax dasarnya:
 
 ```cpp
-// Hasil inheritance class Car
-class Truck : public Car {
+class merkMobil {
   public:
-    // Tambahan property Truck
-    int loadCapacity;
-
-    // Method khusus Truck
-    void loadCargo(int weight) {
-      if (weight <= loadCapacity) {
-        cout << "The truck is loaded with " << weight << " kg of cargo." << endl;
-      } else {
-        cout << "The load exceeds the truck's capacity!" << endl;
-      }
-    }
+    string merk;
 };
 
-int main() {
-  // Buat objek class Truck
-  Truck truck1;
-  truck1.brand = "Ford";       // Inherited from Car
-  truck1.model = "F-150";      // Inherited from Car
-  truck1.year = 2022;          // Inherited from Car
-  truck1.loadCapacity = 3000;  // Specific to Truck
-
-  truck1.startEngine();
-  // Output: The Ford F-150's engine is now running.
-
-  truck1.loadCargo(2500);
-  // Output: The truck is loaded with 2500 kg of cargo.
-
-  return 0;
-}
+// class <derived_class_name> : <access-specifier> <base_class_name>
+class honda : public merkMobil {
+  public:
+    int ban;
+};
 ```
 
-## Polymorphism
+## Jenis Penurunan
 
-Polymorphism adalah salah satu konsep utama dalam Object-Oriented Programming (OOP) yang memungkinkan objek dari berbagai class untuk diperlakukan sebagai objek dari class yang sama, dengan cara yang berbeda. Dalam OOP, polymorphism memungkinkan satu fungsi, metode, atau operator untuk memiliki beberapa bentuk implementasi yang berbeda, tergantung pada objek yang memanggilnya.
+Terdapat tiga mode untuk menurunkan suatu class:
 
-Polymorphism dibagi menjadi 2 yaitu *compile time* dan *run time*.
-
-*Compile time* adalah polymorphism yang ditentukan ketika compile, yang termasuk ke *Compile time polymorphism* adalah Function Overloading dan Operator Overloading. *Run time* adalah polymorphism yang ditentukan ketika program berjalan, yang termasuk ke dalam *Run time polymorphism* adalah Function Overriding.
-
-## Function Overloading
-
-Function Overloading adalah beberapa fungsi dengan nama yang sama dapat memiliki beberapa bentuk berbeda.
+1. **Public Mode** — setiap member public dari base class akan menjadi public di subclass, dan protected member dari base class akan tetap menjadi protected member di sub class.
+2. **Protected Mode** — public member dan protected member dari base class akan menjadi protected di sub class.
+3. **Private Mode** — mode default jika access specifier penurunan tidak ditulis. Public member dan protected member dari base class akan menjadi private di sub class.
 
 ```cpp
-#include <iostream>
+class A {
+  public:
+    int x;
+  protected:
+    int y;
+  private:
+    int z;
+};
+
+// x jadi public, y jadi protected, z tidak bisa diakses
+class B : public A {
+};
+
+// x jadi protected, y jadi protected, z tidak bisa diakses
+class C : protected A {
+};
+
+// x jadi private, y jadi private, z tidak bisa diakses
+class D : private A {
+};
+```
+
+Contoh penggunaan inheritance:
+
+```cpp
+#include <bits/stdc++.h>
+#include <string>
 
 using namespace std;
 
-class MathOperation {
+class merkMobil {
   public:
-    // Jumlah dua integer
-    int add(int a, int b) {
-      return a + b;
-    }
+    string merk;
 
-    // Jumlah dua double
-    double add(double a, double b) {
-      return a + b;
+    // Cetak nama merk
+    void cetak_merk() {
+      cout << "Merk: " << merk << endl;
     }
+};
 
-    // Jumlah tiga integer
-    int add(int a, int b, int c) {
-      return a + b + c;
+// class <derived_class_name> : <access-specifier> <base_class_name>
+class honda : public merkMobil {
+  public:
+    int ban;
+
+    // Cetak jumlah ban
+    void cetak_ban() {
+      cetak_merk();
+      cout << "ban: " << ban << endl;
     }
 };
 
 int main() {
-  MathOperation math;
-  cout << "Addition of two integers: " << math.add(5, 3) << endl;
-  // Output: 8
-
-  cout << "Addition of two doubles: " << math.add(2.5, 3.7) << endl;
-  // Output: 6.2
-
-  cout << "Addition of three integers: " << math.add(1, 2, 3) << endl;
-  // Output: 6
+  honda jazz;
+  jazz.merk = "jazz";
+  jazz.ban = 4;
+  jazz.cetak_ban();
 
   return 0;
 }
 ```
 
-## Function Overriding
+# Polymorphism
 
-Function overriding adalah mengganti metode dari class induk untuk memberikan implementasi yang berbeda.
+Polymorphism berarti memiliki banyak bentuk. Sifat ini terjadi ketika terdapat banyak class yang berkaitan dengan class lain karena inheritance. Inheritance memungkinkan kita menurunkan atribut dan sifat dari suatu class ke class lain, sedangkan polymorphism menggunakan sifat tersebut untuk menyelesaikan tugas yang berbeda dengan cara yang berbeda pula.
+
+Terdapat dua jenis polymorphism:
+
+- **Compile time polymorphism** — terdiri dari dua metode, yaitu function overloading dan operator overloading.
+- **Run time polymorphism** — terdiri dari satu metode, yaitu virtual functions.
+
+## Function Overloading
+
+Function Overloading adalah beberapa fungsi dengan nama yang sama tetapi memiliki parameter berbeda.
+
+```cpp
+#include <bits/stdc++.h>
+
+using namespace std;
+
+class Geeks {
+  public:
+    // Fungsi terima satu int
+    void func(int x) {
+      cout << "value of x is " << x << endl;
+    }
+
+    // Fungsi terima satu double
+    void func(double x) {
+      cout << "value of x is " << x << endl;
+    }
+
+    // Fungsi terima dua int
+    void func(int x, int y) {
+      cout << "value of x and y is " << x << ", " << y << endl;
+    }
+};
+
+int main() {
+  Geeks obj1;
+
+  // Panggil fungsi sesuai parameter
+  obj1.func(7);
+  obj1.func(9.132);
+  obj1.func(85, 64);
+
+  return 0;
+}
+```
+
+## Virtual Functions (Function Overriding)
+
+Virtual function adalah dasar dari run time polymorphism. Dengan virtual function, sub class dapat mengganti implementasi method dari base class-nya sendiri.
 
 ```cpp
 #include <iostream>
@@ -320,28 +323,123 @@ int main() {
   Cat cat;
 
   animal.sound();
-  // Output: This animal makes a sound.
-
   dog.sound();
-  // Output: The dog barks.
-
   cat.sound();
-  // Output: The cat meows.
 
   return 0;
 }
 ```
 
-## Encapsulation
+# Encapsulation
 
-Encapsulation adalah prinsip utama OOP yang bertujuan untuk menyembunyikan detail implementasi suatu class dan hanya mengizinkan bagian yang diperlukan untuk diakses dari luar class. Terdapat tiga access modifiers pada encapsulation yaitu:
+Mengikat suatu data dengan fungsi yang mengolahnya di dalam sebuah class dinamakan encapsulation. Sebagai contoh, misal terdapat 2 bagian di dalam sebuah perusahaan, yaitu bagian keuangan dan bagian sales. Bagian keuangan menyimpan dan mengolah data keuangannya sendiri, begitu pula bagian sales dengan datanya sendiri. Jika bagian sales ingin tahu data keuangan, mereka tidak bisa langsung mengambil data tersebut, melainkan harus menghubungi bagian keuangan lewat fungsi yang disediakan.
 
-1. **Private** → hanya dapat diakses oleh kelas itu sendiri
-2. **Protected** → dapat diakses oleh kelas itu dan child class yang inherit terhadap kelas itu
-3. **Public** → dapat diakses dari mana saja
+```cpp
+#include <bits/stdc++.h>
+#include <string>
 
-## Abstraction
+using namespace std;
 
-Abstraction adalah salah satu pilar utama dari Object-Oriented Programming (OOP) yang berfokus pada menyembunyikan detail implementasi yang kompleks dan hanya memperlihatkan fitur atau informasi yang relevan kepada pengguna.
+class admin {
+  private:
+    int pass;
 
-Contohnya pada fungsi `pow()` dari `<math.h>`, ketika dipakai, kita tidak perlu mengetahui detail implementasi kompleksnya. Kita hanya perlu tahu informasi yang relevan: input dan outputnya.
+  public:
+    // Set password baru
+    void setPass(int x) {
+      pass = x;
+    }
+
+    // Berikan password tersimpan
+    int givePass() {
+      return pass;
+    }
+};
+
+class user {
+  public:
+    int pass;
+
+    // Cetak password diterima
+    void printPass() {
+      cout << "Pass: " << pass << endl;
+    }
+};
+
+int main() {
+  // Generate object
+  admin adm1;
+  user usr1;
+
+  // Admin set password pertama
+  adm1.setPass(1234);
+
+  // User minta password
+  usr1.pass = adm1.givePass();
+
+  // User cetak password
+  usr1.printPass();
+
+  cout << "Hello world!" << endl;
+
+  return 0;
+}
+```
+
+# Abstraction
+
+Abstraction merupakan salah satu fitur penting dalam OOP di C++. Abstraction berarti hanya menampilkan informasi yang penting dan menyembunyikan detail implementasi lainnya.
+
+Contoh sederhana, fungsi `pow()` dari header `<math.h>` yang berguna untuk menghitung nilai perpangkatan. Ketika dipakai, kita tidak perlu tahu detail implementasi kompleksnya di dalam header, cukup tahu input dan outputnya.
+
+```cpp
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main() {
+  int a = pow(4, 2);
+  cout << "4 pangkat 2 adalah: " << a << endl;
+  return 0;
+}
+```
+
+Berikut contoh penerapan abstraction menggunakan class sendiri, di mana nilai variabel tidak dimodifikasi langsung, melainkan lewat fungsi `set()` dan ditampilkan lewat fungsi `print()`.
+
+```cpp
+#include <bits/stdc++.h>
+
+using namespace std;
+
+class abstraction {
+  private:
+    int a, b;
+
+  public:
+    // Set nilai a dan b
+    void set(int x, int y) {
+      a = x;
+      b = y;
+    }
+
+    // Cetak nilai a dan b
+    void print() {
+      cout << "a = " << a << endl;
+      cout << "b = " << b << endl;
+    }
+};
+
+int main() {
+  abstraction obj1;
+  obj1.set(4, 3);
+  obj1.print();
+
+  return 0;
+}
+```
+
+# Referensi
+
+- http://digilib.mercubuana.ac.id/manager/t!@file_artikel_abstrak/Isi_Artikel_491981375699.pdf
+- https://www.geeksforgeeks.org/object-oriented-programming-in-cpp/?ref=lbp
+- https://www.w3schools.com/cpp/cpp_access_specifiers.asp
