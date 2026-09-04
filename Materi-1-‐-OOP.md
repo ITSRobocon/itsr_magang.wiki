@@ -1,6 +1,6 @@
 Object-Oriented Programming (OOP) adalah cara mengatur kode agar lebih terstruktur dengan membagi program menjadi objek-objek. Objek-objek ini berisi data dan fungsi, memungkinkan kita untuk mengelola kompleksitas program dengan lebih mudah.
 
-## Class dan Object
+# Class dan Object
 
 Class dan Object adalah konsep dasar dalam OOP yang penting dipahami untuk mengerti cara kerja pemrograman berorientasi objek.
 
@@ -21,7 +21,7 @@ class Car {
 };
 ```
 
-## Attributes dan Methods
+# Attributes dan Methods
 
 Attribute adalah variabel yang dimiliki suatu Class dan Method adalah fungsi yang dimiliki suatu Class. Attributes dan Methods di Class juga dapat disebut sebagai member dari class.
 
@@ -57,7 +57,7 @@ int main() {
 }
 ```
 
-## Access Specifier
+# Access Specifier
 
 Access Specifier mendefinisikan bagaimana member class dapat diakses di luar scope class-nya.
 
@@ -90,7 +90,7 @@ int main() {
 
 Kode tersebut akan menyebabkan error, dikarenakan attribute yang di-specify sebagai private diakses di luar scope Class tersebut.
 
-## Instantiation
+# Instantiation
 
 Object adalah instansi nyata dari class. Ketika sebuah object dibuat dari class, object memiliki data konkret dan dapat memanggil fungsi yang ada di class.
 
@@ -112,7 +112,7 @@ int main() {
 }
 ```
 
-## Constructor
+# Constructor
 
 Sebuah object dapat memiliki fungsi Constructor. Fungsi ini adalah fungsi yang digunakan untuk membuat sebuah objek sekaligus menginputkan data ke dalam objek. Penamaan fungsi constructor harus sama dengan nama dari class.
 
@@ -154,7 +154,7 @@ int main() {
 }
 ```
 
-## Destructor
+# Destructor
 
 Berkebalikan dengan constructor, destructor adalah method di dalam class yang terpanggil saat class tersebut akan dihapus. Penamaan fungsi destructor mirip dengan constructor, hanya saja terdapat simbol (~) di depan nama dari class.
 
@@ -188,11 +188,11 @@ Sampai jumpa!
 
 Dari output tersebut, kita dapat melihat bahwa saat program dijalankan, hal pertama yang keluar adalah fungsi Constructor dari class Mahasiswa. Destructor dijalankan setelah fungsi print "Semangat!" dijalankan, karena fungsi Destructor tersebut berjalan saat akhir fungsi main, atau saat class yang dibuat dihancurkan.
 
-## 4 Pilar OOP
+# 4 Pilar OOP
 
 Terdapat 4 konsep OOP yang perlu dipahami yaitu Inheritance, Polymorphism, Encapsulation, Abstraction.
 
-### Inheritance
+## Inheritance
 
 Inheritance adalah sifat OOP yang memungkinkan sebuah class mewarisi atribut dan metode lain dari class lain. Dengan inheritance, bisa dibuat sebuah class baru menggunakan atribut dan method dari class yang sudah ada, sekaligus menambahkan atau mengubah method dan atribut yang ada.
 
@@ -231,7 +231,7 @@ int main() {
 }
 ```
 
-### Polymorphism
+## Polymorphism
 
 Polymorphism adalah salah satu konsep utama dalam Object-Oriented Programming (OOP) yang memungkinkan objek dari berbagai class untuk diperlakukan sebagai objek dari class yang sama, dengan cara yang berbeda. Dalam OOP, polymorphism memungkinkan satu fungsi, metode, atau operator untuk memiliki beberapa bentuk implementasi yang berbeda, tergantung pada objek yang memanggilnya.
 
@@ -239,7 +239,7 @@ Polymorphism dibagi menjadi 2 yaitu *compile time* dan *run time*.
 
 *Compile time* adalah polymorphism yang ditentukan ketika compile, yang termasuk ke *Compile time polymorphism* adalah Function Overloading dan Operator Overloading. *Run time* adalah polymorphism yang ditentukan ketika program berjalan, yang termasuk ke dalam *Run time polymorphism* adalah Function Overriding.
 
-#### Function Overloading
+## Function Overloading
 
 Function Overloading adalah beberapa fungsi dengan nama yang sama dapat memiliki beberapa bentuk berbeda.
 
@@ -281,7 +281,7 @@ int main() {
 }
 ```
 
-#### Function Overriding
+## Function Overriding
 
 Function overriding adalah mengganti metode dari class induk untuk memberikan implementasi yang berbeda.
 
@@ -332,7 +332,7 @@ int main() {
 }
 ```
 
-### Encapsulation
+## Encapsulation
 
 Encapsulation adalah prinsip utama OOP yang bertujuan untuk menyembunyikan detail implementasi suatu class dan hanya mengizinkan bagian yang diperlukan untuk diakses dari luar class. Terdapat tiga access modifiers pada encapsulation yaitu:
 
@@ -340,13 +340,13 @@ Encapsulation adalah prinsip utama OOP yang bertujuan untuk menyembunyikan detai
 2. **Protected** → dapat diakses oleh kelas itu dan child class yang inherit terhadap kelas itu
 3. **Public** → dapat diakses dari mana saja
 
-### Abstraction
+## Abstraction
 
 Abstraction adalah salah satu pilar utama dari Object-Oriented Programming (OOP) yang berfokus pada menyembunyikan detail implementasi yang kompleks dan hanya memperlihatkan fitur atau informasi yang relevan kepada pengguna.
 
 Contohnya pada fungsi `pow()` dari `<math.h>`, ketika dipakai, kita tidak perlu mengetahui detail implementasi kompleksnya. Kita hanya perlu tahu informasi yang relevan: input dan outputnya.
 
-## Navigasi
+# Navigasi
 
 - Materi 1 - Object Oriented Programming (OOP)
 - Materi 2 - Git dan Version Control
