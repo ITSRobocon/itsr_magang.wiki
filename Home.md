@@ -1,9 +1,9 @@
 <html><head></head><body><h1>Home</h1>
 <h3>Robotics dan Sistem Kendali</h3>
-<p>Selamat datang di Lab Based Education (LBE) Robotics dan Sistem Kendali.</p>
-<p>LBE ini membahas pengembangan sistem robotik, mulai dari dasar pemrograman berorientasi objek, version control, hingga implementasi ROS2 dan kinematika robot omni.</p>
+<p>Selamat datang di Modul ITS Robocon Programming.</p>
+<p>Modul ini membahas pengembangan sistem robotik, mulai dari dasar pemrograman berorientasi objek, version control, hingga implementasi ROS2 dan kinematika robot omni.</p>
 <h3>Learning Outcomes</h3>
-<p>Setelah mengikuti LBE, mahasiswa diharapkan mampu:</p>
+<p>Setelah mengikuti modul ini, mahasiswa diharapkan mampu:</p>
 <ul>
 <li>Memahami konsep dan penerapan OOP dalam pengembangan sistem robotik</li>
 <li>Menggunakan Git untuk version control dan kolaborasi tim</li>
@@ -16,13 +16,13 @@
 Materi | Topik | Status
 -- | -- | --
 Materi 1 | Object Oriented Programming (OOP) | Available
-Materi 2 | Git dan Version Control | Coming Soon
-Materi 3 | ROS2 Teori (Turtlesim) | Coming Soon
-Materi 4 | ROS2 Simulasi (Gazebo/Webots) | Coming Soon
-Materi 5 | Kinematika Omni | Coming Soon
+Materi 2 | Git dan Version Control | Available
+Materi 3 | ROS2 Teori (Turtlesim) | Available
+Materi 4 | ROS2 Simulasi (Gazebo/Webots) | Available
+Materi 5 | Kinematika Omni | Available
 
 
-<h3>Alur LBE</h3>
+<h3>Alur Modul</h3>
 <pre><code>Object Oriented Programming (OOP)
         |
         v
