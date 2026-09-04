@@ -1,7 +1,7 @@
-<h3>Robotics dan Sistem Kendali</h3>
+<h1>Robotics dan Sistem Kendali</h1>
 <p>Selamat datang di Modul ITS Robocon Programming.</p>
 <p>Modul ini membahas pengembangan sistem robotik, mulai dari dasar pemrograman berorientasi objek, version control, hingga implementasi ROS2 dan kinematika robot omni.</p>
-<h3>Learning Outcomes</h3>
+<h1>Learning Outcomes</h1>
 <p>Setelah mengikuti modul ini, mahasiswa diharapkan mampu:</p>
 <ul>
 <li>Memahami konsep dan penerapan OOP dalam pengembangan sistem robotik</li>
@@ -10,7 +10,7 @@
 <li>Mengimplementasikan simulasi ROS2 menggunakan Gazebo/Webots</li>
 <li>Memahami dan menerapkan kinematika robot omni</li>
 </ul>
-<h3>Materi</h3>
+<h1>Materi</h1>
 
 Materi | Topik | Status
 -- | -- | --
@@ -21,7 +21,7 @@ Materi 4 | ROS2 Simulasi (Gazebo/Webots) | Available
 Materi 5 | Kinematika Omni | Available
 
 
-<h3>Alur Modul</h3>
+<h1>Alur Modul</h1>
 <pre><code>Object Oriented Programming (OOP)
         |
         v
@@ -36,7 +36,7 @@ ROS2 Simulasi (Gazebo/Webots)
         v
 Kinematika Omni
 </code></pre>
-<h3>Navigasi</h3>
+<h1>Navigasi</h1>
 <ul>
 <li>Materi 1 - Object Oriented Programming (OOP)</li>
 <li>Materi 2 - Git dan Version Control</li>
