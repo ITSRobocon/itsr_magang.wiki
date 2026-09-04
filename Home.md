@@ -1,5 +1,4 @@
 <html><head></head><body><h1>Home</h1>
-<h2>Lab Based Education</h2>
 <h3>Robotics dan Sistem Kendali</h3>
 <p>Selamat datang di Lab Based Education (LBE) Robotics dan Sistem Kendali.</p>
 <p>LBE ini membahas pengembangan sistem robotik, mulai dari dasar pemrograman berorientasi objek, version control, hingga implementasi ROS2 dan kinematika robot omni.</p>
