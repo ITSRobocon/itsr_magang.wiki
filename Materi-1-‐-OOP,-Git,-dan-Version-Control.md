@@ -1,3 +1,5 @@
+# OOP
+
 Object-Oriented Programming (OOP) adalah sebuah konsep pemrograman yang berorientasi pada object, fungsi, data, dan pengolahan data yang dibungkus dalam suatu class dan object. Tujuan OOP adalah untuk mengikat data dan fungsi yang mengolah data tersebut sehingga bagian lain dari program tidak dapat mengakses data tersebut kecuali lewat fungsinya.
 
 Terdapat enam konsep penting pada OOP:
@@ -455,6 +457,7 @@ int main() {
 
 
 
+# Git dan Version Control
 Git adalah sistem version control yang digunakan untuk melacak perubahan kode, mengelola history project, dan memungkinkan kolaborasi banyak orang dalam satu codebase tanpa saling menimpa pekerjaan.
 
 # Kenapa Perlu Version Control
