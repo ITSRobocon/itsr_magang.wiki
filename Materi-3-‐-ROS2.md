@@ -115,7 +115,312 @@ Panduan ini menggunakan beberapa perangkat lunak utama:
 | **RViz 2** | Alat visualisasi data sensor dan model robot |
 | **Git & GitHub** | Version control serta dokumentasi proyek |
 
-Webots merupakan simulator robot open source dan lintas platform yang menyediakan lingkungan untuk memodelkan, memprogram, dan menyimulasikan robot. Webots juga mendukung antarmuka dengan ROS.
+# Menggunakan ROS2 CLI dengan Demo Publisher dan Subscriber
+Kita bisa mulai belajar bagaimana cara berinteraksi dengan sistem ROS2 melalui terminal. ROS2 menyediakan command-line tools yang sangat berguna untuk melihat node, topic, message, dan komunikasi antar proses. Salah satu cara paling sederhana untuk mempelajarinya adalah dengan menggunakan node demo bawaan ROS2, yaitu publisher dan subscriber.
+
+### Persiapan awal
+## 1. Konfigurasi Lingkungan ROS 2
+
+ROS 2 terpasang sebagai kumpulan paket di sistem, jadi setiap terminal baru harus diberi tahu lokasinya dengan perintah *source*. Tanpa langkah ini, perintah `ros2` tidak dikenali.
+
+```bash
+source /opt/ros/humble/setup.bash
+```
+## 2. Turtlesim dan rqt
+
+**Turtlesim** adalah simulator 2D ringan berisi seekor kura-kura yang bisa digerakkan. Ia dibuat khusus untuk belajar konsep ROS 2 tanpa perlu robot sungguhan. **rqt** adalah antarmuka grafis modular untuk memeriksa sistem ROS 2 (melihat service, parameter, graf node, dan lainnya).
+
+Instal keduanya (ganti `humble` bila memakai distro lain):
+
+```bash
+sudo apt update
+sudo apt install ros-humble-turtlesim
+sudo apt install '~nros-humble-rqt*'
+```
+
+Pastikan paket turtlesim terpasang dengan `ros2 pkg executables turtlesim`. Daftar yang muncul memuat `draw_square`, `mimic`, `turtle_teleop_key`, dan `turtlesim_node`.
+
+Jalankan simulatornya di terminal pertama:
+
+```bash
+ros2 run turtlesim turtlesim_node
+```
+
+Sebuah jendela biru dengan kura-kura acak akan muncul. Di terminal kedua (ingat untuk *source* lagi), jalankan kendali keyboard:
+
+```bash
+ros2 run turtlesim turtle_teleop_key
+```
+
+Gerakkan kura-kura dengan tombol panah, dan fokus harus berada di terminal kedua agar tombol terbaca. Dua program ini adalah dua node terpisah yang berkomunikasi lewat ROS 2, dan itulah yang akan kita bedah di bagian berikutnya.
+
+Untuk membuka rqt, jalankan `rqt`. Pada pemakaian pertama, pilih menu *Plugins > Services > Service Caller* (bila daftar kosong, tekan tombol refresh). Plugin ini nanti dipakai untuk memanggil service seperti `/spawn` secara grafis.
+
+## 3. Nodes
+
+**Konsep.** Node adalah proses kecil dengan satu tugas spesifik, misalnya membaca sensor, mengontrol motor, atau menampilkan peta. Sistem robot dibangun dari banyak node yang bekerja sama. Setiap node bisa mengirim dan menerima data dari node lain lewat *topics*, *services*, *actions*, atau *parameters*. Keuntungan memecah sistem menjadi node: bagian yang rusak mudah dilacak, kode bisa dipakai ulang, dan node bisa ditulis dalam bahasa berbeda (C++ atau Python).
+
+**Menjalankan node.** Bentuk umumnya `ros2 run <nama_paket> <nama_executable>`:
+
+```bash
+ros2 run turtlesim turtlesim_node
+```
+
+**Melihat node yang aktif.**
+
+```bash
+ros2 node list
+```
+
+Keluarannya, saat kedua node turtlesim berjalan, adalah `/teleop_turtle` dan `/turtlesim`.
+
+**Remapping.** Remapping mengganti properti default sebuah node (nama node, nama topic, nama service) saat dijalankan, tanpa mengubah kodenya. Contoh mengganti nama node:
+
+```bash
+ros2 run turtlesim turtlesim_node --ros-args --remap __node:=my_turtle
+```
+
+Setelah itu `ros2 node list` menampilkan `/my_turtle`. Remapping juga dipakai untuk menghubungkan node yang memakai nama topic berbeda, misalnya agar `turtle_teleop_key` mengendalikan kura-kura kedua.
+
+**Memeriksa node.** `ros2 node info` menampilkan semua yang dipublikasikan, dilanggani, dan disediakan sebuah node:
+
+```bash
+ros2 node info /my_turtle
+```
+
+Keluarannya dibagi menjadi beberapa kelompok:
+
+- **Subscribers:** topic yang dilanggani node (data yang ia terima).
+- **Publishers:** topic yang dipublikasikan node (data yang ia kirim).
+- **Service Servers / Service Clients:** service yang disediakan atau dipanggil.
+- **Action Servers / Action Clients:** action yang disediakan atau dipanggil.
+
+Perintah ini adalah cara tercepat memahami apa yang bisa dilakukan sebuah node tanpa membaca kodenya.
+
+## 4. Topics
+
+**Konsep.** Topic adalah jalur data bernama dengan pola *publisher-subscriber*. Satu node mem-*publish* pesan ke sebuah topic, dan node lain yang me-*subscribe* ke topic yang sama menerimanya. Komunikasinya searah, tidak perlu saling kenal, dan tidak ada balasan. Satu topic boleh punya banyak publisher dan banyak subscriber sekaligus. Cocok untuk data yang mengalir terus-menerus seperti pembacaan sensor, posisi robot, atau perintah kecepatan.
+
+Di turtlesim, node `turtle_teleop_key` mempublikasikan perintah gerak ke topic `/turtle1/cmd_vel`, dan node `turtlesim` melangganinya sehingga kura-kura bergerak.
+
+**Melihat daftar topic.**
+
+```bash
+ros2 topic list
+ros2 topic list -t
+```
+
+Opsi `-t` menambahkan tipe pesan di samping nama topic, misalnya `/turtle1/cmd_vel [geometry_msgs/msg/Twist]`.
+
+**Mengintip isi topic.** `echo` menampilkan data yang sedang lewat:
+
+```bash
+ros2 topic echo /turtle1/cmd_vel
+```
+
+Saat tombol panah ditekan di terminal teleop, data kecepatan muncul di sini.
+
+**Info topic.** Menampilkan tipe pesan serta jumlah publisher dan subscriber:
+
+```bash
+ros2 topic info /turtle1/cmd_vel
+```
+
+**Tipe pesan.** Setiap topic hanya membawa satu tipe pesan, dan publisher serta subscriber harus memakai tipe yang sama. Nama tipe berformat `paket/msg/NamaPesan`. Lihat struktur isinya dengan:
+
+```bash
+ros2 interface show geometry_msgs/msg/Twist
+```
+
+Pesan `Twist` berisi dua vektor 3D: `linear` (x, y, z) untuk kecepatan translasi dan `angular` (x, y, z) untuk kecepatan rotasi. Kura-kura 2D hanya memakai `linear.x` (maju-mundur) dan `angular.z` (berputar).
+
+**Mempublikasikan data dari terminal.** Bentuknya `ros2 topic pub <topic> <tipe> '<data YAML>'`:
+
+```bash
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 1.8}}"
+```
+
+`--once` mengirim satu pesan lalu berhenti. Ganti dengan `--rate 1` untuk mengirim terus sebanyak 1 kali per detik, sehingga kura-kura berputar membentuk lingkaran. Data harus ditulis dalam sintaks YAML, dengan spasi setelah tanda titik dua.
+
+**Mengukur frekuensi.** Untuk melihat seberapa sering sebuah topic dipublikasikan:
+
+```bash
+ros2 topic hz /turtle1/pose
+```
+
+Turtlesim mempublikasikan posisinya ke `/turtle1/pose` kira-kira 60 kali per detik, dan angka ini muncul sebagai *average rate*.
+
+## 5. Services
+
+**Konsep.** Service memakai pola *request-response* (permintaan lalu jawaban), seperti memanggil fungsi di node lain. Node **client** mengirim satu request, node **server** memprosesnya dan mengirim satu response. Berbeda dengan topic yang mengalir terus, service hanya berjalan saat dipanggil, jadi cocok untuk tugas singkat dan sesekali: mereset simulasi, mengubah mode, atau menanyakan satu nilai. Satu service hanya punya satu server, tetapi boleh dipanggil banyak client.
+
+**Daftar service.**
+
+```bash
+ros2 service list
+ros2 service list -t
+```
+
+Pada turtlesim terdapat service seperti `/clear`, `/reset`, `/spawn`, `/kill`, `/turtle1/set_pen`, dan `/turtle1/teleport_absolute`. Setiap node juga memiliki enam service parameter (misalnya `/turtlesim/get_parameters`) yang akan dibahas di bagian Parameters.
+
+**Tipe service.** Perintah `ros2 service type /clear` menampilkan tipenya, yaitu `std_srvs/srv/Empty`. Tipe `Empty` berarti request dan response tidak membawa data sama sekali. Untuk mencari semua service dengan tipe tertentu, pakai `ros2 service find std_srvs/srv/Empty`.
+
+**Struktur tipe service.** Tipe service (`.srv`) terdiri dari dua bagian yang dipisahkan garis `---`: bagian atas adalah struktur request, bagian bawah adalah struktur response.
+
+```bash
+ros2 interface show turtlesim/srv/Spawn
+```
+
+Keluarannya kira-kira:
+
+```
+float32 x
+float32 y
+float32 theta
+string name # Optional.
+---
+string name
+```
+
+Artinya, untuk memanggil `/spawn` kita mengirim posisi `x`, `y`, sudut `theta`, dan `name` opsional. Response-nya berisi `name` kura-kura yang dibuat.
+
+**Memanggil service.** Bentuknya `ros2 service call <nama_service> <tipe> '<argumen YAML>'`:
+
+```bash
+ros2 service call /clear std_srvs/srv/Empty
+ros2 service call /spawn turtlesim/srv/Spawn "{x: 2, y: 2, theta: 0.2, name: ''}"
+```
+
+Perintah pertama menghapus jejak garis kura-kura. Perintah kedua memunculkan kura-kura baru, dan terminal menampilkan response berisi nama yang dihasilkan (`turtle2` bila `name` dikosongkan). Hal yang sama bisa dilakukan lewat plugin Service Caller di rqt.
+
+## 6. Parameters
+
+**Konsep.** Parameter adalah nilai konfigurasi milik sebuah node, mirip pengaturan (*settings*) yang bisa dibaca dan diubah saat node berjalan. Contohnya warna latar, batas kecepatan, atau nama frame. Parameter bisa bertipe integer, float, boolean, string, atau daftar. Karena menempel pada node, nama lengkapnya selalu berbentuk `/nama_node:nama_parameter`. Di balik layar, parameter diakses melalui service, itulah sebabnya tiap node punya service seperti `get_parameters` dan `set_parameters`.
+
+**Daftar parameter.** Tampilkan parameter semua node, atau satu node saja:
+
+```bash
+ros2 param list
+ros2 param list /turtlesim
+```
+
+Node `/turtlesim` memiliki tiga parameter warna latar: `background_r`, `background_g`, `background_b`, ditambah `use_sim_time` yang dimiliki hampir semua node.
+
+**Membaca nilai.** Bentuknya `ros2 param get <node> <parameter>`:
+
+```bash
+ros2 param get /turtlesim background_r
+```
+
+Hasilnya `Integer value is: 69`. Tipe datanya ikut ditampilkan sehingga kita tahu nilai apa yang harus diberikan saat mengubahnya.
+
+**Mengubah nilai.** Bentuknya `ros2 param set <node> <parameter> <nilai>`:
+
+```bash
+ros2 param set /turtlesim background_r 150
+```
+
+Latar jendela turtlesim langsung berubah menjadi lebih ungu. Perubahan lewat `set` hanya berlaku selama node berjalan dan hilang saat node dimulai ulang.
+
+**Melihat semua parameter sebuah node.** Perintah `ros2 param dump` menampilkan seluruh parameter beserta nilainya dalam format YAML:
+
+```bash
+ros2 param dump /turtlesim
+```
+
+Simpan ke file agar bisa dipakai lagi:
+
+```bash
+ros2 param dump /turtlesim > turtlesim.yaml
+```
+
+**Memuat parameter dari file.** Untuk menerapkan file YAML tersebut ke node yang sedang berjalan:
+
+```bash
+ros2 param load /turtlesim turtlesim.yaml
+```
+
+**Memuat saat node dijalankan.** Agar nilai tersimpan langsung dipakai sejak awal, berikan file YAML lewat argumen `--params-file`:
+
+```bash
+ros2 run turtlesim turtlesim_node --ros-args --params-file turtlesim.yaml
+```
+
+Cara ini umum dipakai untuk robot sungguhan: nilai konfigurasi disimpan di file YAML, bukan ditulis ulang di kode.
+
+## 7. Actions
+
+**Konsep.** Action dirancang untuk tugas yang berjalan lama, misalnya menavigasi robot ke titik tujuan, memutar lengan robot, atau mengambil objek. Seperti service, action memakai model client-server, tetapi dengan tiga bagian yang berbeda:
+
+- **Goal:** permintaan tugas dari client, misalnya "putar sampai sudut 1,57 radian".
+- **Feedback:** laporan kemajuan berkala dari server selama tugas berlangsung, misalnya "sisa putaran 0,8 radian".
+- **Result:** hasil akhir yang dikirim server setelah tugas selesai.
+
+Perbedaan pentingnya dengan service: service membuat client menunggu sampai jawaban datang, sedangkan action memberi kabar kemajuan di tengah jalan dan **bisa dibatalkan** (*cancel*) sebelum selesai. Secara internal, action dibangun dari topic dan service: goal, result, dan cancel memakai service, sedangkan feedback dan status memakai topic.
+
+**Mengenali action di turtlesim.** `ros2 node info /turtlesim` menampilkan bagian *Action Servers* berisi `/turtle1/rotate_absolute`, yaitu action untuk memutar kura-kura ke sudut absolut. Node `/teleop_turtle` tercatat di *Action Clients*. Pada teleop, tombol G, B, V, C, D, E, R, dan T mengirim goal rotasi ke sudut tertentu, dan tombol F membatalkan putaran yang sedang berjalan.
+
+**Daftar dan info action.**
+
+```bash
+ros2 action list
+ros2 action list -t
+ros2 action info /turtle1/rotate_absolute
+```
+
+Perintah `list -t` menambahkan tipe action, yaitu `turtlesim/action/RotateAbsolute`. Perintah `info` menampilkan siapa yang menjadi client dan server action tersebut.
+
+**Struktur tipe action.** Tipe action (`.action`) terdiri dari tiga bagian yang dipisahkan `---`: goal, result, lalu feedback.
+
+```bash
+ros2 interface show turtlesim/action/RotateAbsolute
+```
+
+Keluarannya kira-kira:
+
+```
+float32 theta
+---
+float32 delta
+---
+float32 remaining
+```
+
+Bacaannya: goal berisi `theta` (sudut tujuan dalam radian), result berisi `delta` (selisih sudut dari posisi awal), dan feedback berisi `remaining` (sisa putaran).
+
+**Mengirim goal dari terminal.** Bentuknya `ros2 action send_goal <nama_action> <tipe_action> <goal>`:
+
+```bash
+ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: 1.57}"
+```
+
+Kura-kura berputar ke arah yang diminta. Terminal menampilkan bahwa goal diterima beserta ID-nya, lalu result berisi nilai `delta` dan status akhir `SUCCEEDED`. Untuk ikut melihat laporan kemajuan, tambahkan `--feedback`:
+
+```bash
+ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: -1.57}" --feedback
+```
+
+Selama putaran, nilai `remaining` terus turun sampai mendekati nol. Itulah feedback yang dikirim server setiap beberapa saat. Bila goal dibatalkan di tengah jalan, statusnya menjadi `CANCELED`, bukan `SUCCEEDED`.
+
+## 8. Perbandingan dan Catatan Sumber
+
+Tiga mekanisme komunikasi ini dipilih berdasarkan sifat data dan tugasnya. Tabel berikut merangkum perbedaannya.
+
+| Aspek | Topic | Service | Action |
+| --- | --- | --- | --- |
+| Pola | Publisher-subscriber | Request-response | Goal, feedback, result |
+| Arah | Satu arah, terus mengalir | Dua arah, satu kali panggil | Dua arah, berjalan lama |
+| Jumlah pengirim | Banyak publisher dan subscriber | Satu server, banyak client | Satu server, banyak client |
+| Feedback dan pembatalan | Tidak ada | Tidak ada | Ada |
+| Cocok untuk | Data sensor, posisi, perintah kecepatan | Reset, ubah mode, tanya satu nilai | Navigasi, gerak lengan, tugas panjang |
+| Contoh di turtlesim | `/turtle1/cmd_vel` | `/spawn` | `/turtle1/rotate_absolute` |
+| Perintah utama | `ros2 topic` | `ros2 service` | `ros2 action` |
+
+Urutan belajar yang disarankan: node dulu, karena semuanya berpijak padanya; topic untuk aliran data; service untuk panggilan singkat; parameter untuk konfigurasi; lalu action untuk tugas panjang yang butuh pemantauan.
+
+**Catatan sumber.** Materi ini mengikuti urutan tutorial resmi [Beginner: CLI Tools](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools.html) milik ROS 2 Humble. Saat penyusunan, situs docs.ros.org memblokir pembacaan otomatis, sehingga isinya ditulis dari pengetahuan penulis tentang ROS 2 Humble dan bukan dikutip dari halaman tersebut. Nilai angka di keluaran terminal (misalnya `69` atau frekuensi 60 Hz) bisa sedikit berbeda di komputer Anda. Bila ada perintah yang hasilnya berbeda, bandingkan dengan halaman resmi.
+
+
 
 # Lampiran: Contoh Konfigurasi CMakeLists.txt
 
