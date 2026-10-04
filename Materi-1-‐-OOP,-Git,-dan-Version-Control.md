@@ -4,7 +4,7 @@
 
 ### Bagian A: Object-Oriented Programming
 
-1. #1-object-oriented-programming
+1. object-oriented-programming
 2. #2-class-dan-object
 3. #3-access-specifier
 4. #4-constructor
