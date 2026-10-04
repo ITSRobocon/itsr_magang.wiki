@@ -4,41 +4,41 @@
 
 ### Bagian A: Object-Oriented Programming
 
-1. #1-object-oriented-programming
-2. #2-class-dan-object
-3. #3-access-specifier
-4. #4-constructor
-5. #5-destructor
-6. #6-inheritance
-   - #61-jenis-penurunan
-7. #7-polymorphism
-   - #71-function-overloading
-   - #72-virtual-functions-function-overriding
-8. #8-encapsulation
-9. #9-abstraction
-10. #10-referensi-oop
+#1-object-oriented-programming
+#2-class-dan-object
+#3-access-specifier
+#4-constructor
+#5-destructor
+#6-inheritance
+  - #61-jenis-penurunan
+#7-polymorphism
+  - #71-function-overloading
+  - #72-virtual-functions-function-overriding
+#8-encapsulation
+#9-abstraction
+#10-referensi-oop
 
 ### Bagian B: Git dan Version Control
 
-11. #11-git-dan-version-control
-12. #12-kenapa-perlu-version-control
-13. #13-instalasi-dan-konfigurasi
-14. #14-konsep-dasar-git
-15. #15-alur-kerja-dasar
-    - #151-membuat-repository
-    - #152-mengecek-status
-    - #153-menambahkan-perubahan-ke-staging
-    - #154-membuat-commit
-    - #155-melihat-riwayat-commit
-16. #16-branching
-    - #161-merge
-17. #17-bekerja-dengan-remote
-    - #171-clone-repository
-    - #172-menghubungkan-repository-lokal-ke-remote
-    - #173-push-dan-pull
-18. #18-alur-kolaborasi-tim
-19. #19-gitignore
-20. #20-perintah-yang-sering-dipakai
+#11-git-dan-version-control
+#12-kenapa-perlu-version-control
+#13-instalasi-dan-konfigurasi
+#14-konsep-dasar-git
+#15-alur-kerja-dasar
+   - #151-membuat-repository
+   - #152-mengecek-status
+   - #153-menambahkan-perubahan-ke-staging
+   - #154-membuat-commit
+   - #155-melihat-riwayat-commit
+#16-branching
+   - #161-merge
+#17-bekerja-dengan-remote
+   - #171-clone-repository
+   - #172-menghubungkan-repository-lokal-ke-remote
+   - #173-push-dan-pull
+#18-alur-kolaborasi-tim
+#19-gitignore
+#20-perintah-yang-sering-dipakai
 
 ---
 
