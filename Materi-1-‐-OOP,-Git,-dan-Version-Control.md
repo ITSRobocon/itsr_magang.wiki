@@ -1,4 +1,50 @@
-# OOP
+# Materi 1: Object-Oriented Programming dan Git
+
+## Daftar Isi
+
+### Bagian A: Object-Oriented Programming
+
+1. #1-object-oriented-programming
+2. #2-class-dan-object
+3. #3-access-specifier
+4. #4-constructor
+5. #5-destructor
+6. #6-inheritance
+   - #61-jenis-penurunan
+7. #7-polymorphism
+   - #71-function-overloading
+   - #72-virtual-functions-function-overriding
+8. #8-encapsulation
+9. #9-abstraction
+10. #10-referensi-oop
+
+### Bagian B: Git dan Version Control
+
+11. #11-git-dan-version-control
+12. #12-kenapa-perlu-version-control
+13. #13-instalasi-dan-konfigurasi
+14. #14-konsep-dasar-git
+15. #15-alur-kerja-dasar
+    - #151-membuat-repository
+    - #152-mengecek-status
+    - #153-menambahkan-perubahan-ke-staging
+    - #154-membuat-commit
+    - #155-melihat-riwayat-commit
+16. #16-branching
+    - #161-merge
+17. #17-bekerja-dengan-remote
+    - #171-clone-repository
+    - #172-menghubungkan-repository-lokal-ke-remote
+    - #173-push-dan-pull
+18. #18-alur-kolaborasi-tim
+19. #19-gitignore
+20. #20-perintah-yang-sering-dipakai
+
+---
+
+# Bagian A: Object-Oriented Programming
+
+## 1. Object-Oriented Programming
 
 Object-Oriented Programming (OOP) adalah sebuah konsep pemrograman yang berorientasi pada object, fungsi, data, dan pengolahan data yang dibungkus dalam suatu class dan object. Tujuan OOP adalah untuk mengikat data dan fungsi yang mengolah data tersebut sehingga bagian lain dari program tidak dapat mengakses data tersebut kecuali lewat fungsinya.
 
@@ -11,9 +57,11 @@ Terdapat enam konsep penting pada OOP:
 5. Polymorphism
 6. Inheritance
 
-# Class dan Object
+---
 
-<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/ClassObject.png?raw=true" width="500">
+## 2. Class dan Object
+
+https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/ClassObject.png?raw=true
 
 Class merupakan tipe data yang ditentukan oleh pengguna (user-defined), yang di dalamnya terkandung data member (attributes) dan fungsi member (methods). Class berfungsi sebagai blueprint untuk membentuk suatu object.
 
@@ -54,13 +102,15 @@ int main() {
 }
 ```
 
-# Access Specifier
+---
+
+## 3. Access Specifier
 
 Access Specifier mendefinisikan bagaimana member class dapat diakses di luar scope class-nya. Ada 3 access specifier di C++, yaitu:
 
-- **Public** — member yang bisa diakses dari luar class.
-- **Private** — member yang tidak bisa diakses dari luar class.
-- **Protected** — member yang tidak bisa diakses di luar class, tetapi bisa diakses di inherited class (penurunan class).
+- **Public**: member yang bisa diakses dari luar class.
+- **Private**: member yang tidak bisa diakses dari luar class.
+- **Protected**: member yang tidak bisa diakses di luar class, tetapi bisa diakses di inherited class (penurunan class).
 
 ```cpp
 class Pekerja {
@@ -81,7 +131,9 @@ int main() {
 
 Kode di atas akan menyebabkan error, karena attribute yang di-specify sebagai private diakses di luar scope class tersebut.
 
-# Constructor
+---
+
+## 4. Constructor
 
 Constructor adalah sebuah fungsi yang akan dipanggil ketika sebuah object didefinisikan. Constructor dapat digunakan untuk menginputkan data ke dalam object ketika object pertama kali dibuat. Penamaan fungsi constructor harus sama dengan nama dari class tersebut.
 
@@ -120,9 +172,11 @@ int main() {
 }
 ```
 
-# Destructor
+---
 
-Berkebalikan dengan constructor, destructor adalah method di dalam class yang terpanggil saat object dari class tersebut akan dihapus. Penamaan fungsi destructor mirip dengan constructor, hanya saja terdapat simbol (~) di depan nama dari class.
+## 5. Destructor
+
+Berkebalikan dengan constructor, destructor adalah method di dalam class yang terpanggil saat object dari class tersebut akan dihapus. Penamaan fungsi destructor mirip dengan constructor, hanya saja terdapat simbol (`~`) di depan nama dari class.
 
 ```cpp
 class Mahasiswa {
@@ -142,7 +196,7 @@ int main() {
 
 Output:
 
-```
+```text
 Hallo!
 Semangat!
 Sampai jumpa!
@@ -150,9 +204,11 @@ Sampai jumpa!
 
 Constructor selalu dipanggil lebih dulu saat object dibuat, sedangkan destructor baru dijalankan saat akhir fungsi `main`, atau saat object tersebut dihancurkan.
 
-# Inheritance
+---
 
-<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Inheritance.png?raw=true" width="300">
+## 6. Inheritance
+
+https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Inheritance.png?raw=true
 
 Inheritance atau penurunan adalah kemampuan sebuah class (base class) untuk menurunkan properti dan sifat yang dimilikinya ke dalam class lain (sub class). Inheritance berguna untuk mengurangi risiko error ketika ingin membuat class baru yang karakternya kurang lebih sama dengan class yang sudah ada.
 
@@ -171,13 +227,13 @@ class honda : public merkMobil {
 };
 ```
 
-## Jenis Penurunan
+### 6.1 Jenis Penurunan
 
 Terdapat tiga mode untuk menurunkan suatu class:
 
-1. **Public Mode** — setiap member public dari base class akan menjadi public di subclass, dan protected member dari base class akan tetap menjadi protected member di sub class.
-2. **Protected Mode** — public member dan protected member dari base class akan menjadi protected di sub class.
-3. **Private Mode** — mode default jika access specifier penurunan tidak ditulis. Public member dan protected member dari base class akan menjadi private di sub class.
+1. **Public Mode**: setiap member public dari base class akan menjadi public di subclass, dan protected member dari base class akan tetap menjadi protected member di sub class.
+2. **Protected Mode**: public member dan protected member dari base class akan menjadi protected di sub class.
+3. **Private Mode**: mode default jika access specifier penurunan tidak ditulis. Public member dan protected member dari base class akan menjadi private di sub class.
 
 ```cpp
 class A {
@@ -242,21 +298,22 @@ int main() {
 }
 ```
 
-# Polymorphism
+---
 
-<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Polymorphism.png?raw=true" width="300">
+## 7. Polymorphism
+
+https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Polymorphism.png?raw=true
 
 Polymorphism berarti memiliki banyak bentuk. Sifat ini terjadi ketika terdapat banyak class yang berkaitan dengan class lain karena inheritance. Inheritance memungkinkan kita menurunkan atribut dan sifat dari suatu class ke class lain, sedangkan polymorphism menggunakan sifat tersebut untuk menyelesaikan tugas yang berbeda dengan cara yang berbeda pula.
 
-<img src="https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Polymorphism2.png?raw=true" width="600">
-
+https://github.com/ITSRobocon/itsr_magang/blob/main/Materi-1/Polymorphism2.png?raw=true
 
 Terdapat dua jenis polymorphism:
 
-- **Compile time polymorphism** — terdiri dari dua metode, yaitu function overloading dan operator overloading.
-- **Run time polymorphism** — terdiri dari satu metode, yaitu virtual functions.
+- **Compile time polymorphism**: terdiri dari dua metode, yaitu function overloading dan operator overloading.
+- **Run time polymorphism**: terdiri dari satu metode, yaitu virtual functions.
 
-## Function Overloading
+### 7.1 Function Overloading
 
 Function Overloading adalah beberapa fungsi dengan nama yang sama tetapi memiliki parameter berbeda.
 
@@ -295,7 +352,7 @@ int main() {
 }
 ```
 
-## Virtual Functions (Function Overriding)
+### 7.2 Virtual Functions (Function Overriding)
 
 Virtual function adalah dasar dari run time polymorphism. Dengan virtual function, sub class dapat mengganti implementasi method dari base class-nya sendiri.
 
@@ -341,7 +398,9 @@ int main() {
 }
 ```
 
-# Encapsulation
+---
+
+## 8. Encapsulation
 
 Mengikat suatu data dengan fungsi yang mengolahnya di dalam sebuah class dinamakan encapsulation. Sebagai contoh, misal terdapat 2 bagian di dalam sebuah perusahaan, yaitu bagian keuangan dan bagian sales. Bagian keuangan menyimpan dan mengolah data keuangannya sendiri, begitu pula bagian sales dengan datanya sendiri. Jika bagian sales ingin tahu data keuangan, mereka tidak bisa langsung mengambil data tersebut, melainkan harus menghubungi bagian keuangan lewat fungsi yang disediakan.
 
@@ -397,7 +456,9 @@ int main() {
 }
 ```
 
-# Abstraction
+---
+
+## 9. Abstraction
 
 Abstraction merupakan salah satu fitur penting dalam OOP di C++. Abstraction berarti hanya menampilkan informasi yang penting dan menyembunyikan detail implementasi lainnya.
 
@@ -449,24 +510,33 @@ int main() {
 }
 ```
 
-# Referensi
+---
 
-- http://digilib.mercubuana.ac.id/manager/t!@file_artikel_abstrak/Isi_Artikel_491981375699.pdf
-- https://www.geeksforgeeks.org/object-oriented-programming-in-cpp/?ref=lbp
-- https://www.w3schools.com/cpp/cpp_access_specifiers.asp
+## 10. Referensi OOP
 
+- [Artikel OOP dari Universitas Mercu Buana](http://digilib.mercubuana.ac.id/manager/t!@file_artikel_abstrak/Isi_Artikel_491981375699.pdf)
+- [Object-Oriented Programming in C++ dari GeeksforGeeks](https://www.geeksforgeeks.org/object-oriented-programming-in-cpp/?ref=lbp)
+- [C++ Access Specifiers dari W3Schools](https://www.w3schools.com/cpp/cpp_access_specifiers.asp)
 
+---
 
-# Git dan Version Control
+# Bagian B: Git dan Version Control
+
+## 11. Git dan Version Control
+
 Git adalah sistem version control yang digunakan untuk melacak perubahan kode, mengelola history project, dan memungkinkan kolaborasi banyak orang dalam satu codebase tanpa saling menimpa pekerjaan.
 
-# Kenapa Perlu Version Control
+---
+
+## 12. Kenapa Perlu Version Control
 
 Tanpa version control, tim yang mengerjakan kode yang sama biasanya saling kirim file lewat chat atau menyimpan banyak folder seperti `project_final`, `project_final_fix`, `project_final_fix2`. Cara ini rawan konflik dan sulit dilacak siapa mengubah apa.
 
 Dengan Git, setiap perubahan tercatat sebagai commit, punya riwayat lengkap, dan setiap orang bisa bekerja di branch masing-masing tanpa mengganggu kode orang lain.
 
-# Instalasi dan Konfigurasi
+---
+
+## 13. Instalasi dan Konfigurasi
 
 Setelah Git terinstall, atur identitas yang akan tercatat di setiap commit.
 
@@ -481,17 +551,21 @@ Cek konfigurasi yang sudah diset:
 git config --list
 ```
 
-# Konsep Dasar
+---
 
-- **Repository (repo)** — folder project yang dilacak oleh Git.
-- **Commit** — snapshot perubahan kode pada suatu waktu, disertai pesan penjelasan.
-- **Branch** — cabang pengembangan terpisah dari branch utama, biasa dipakai untuk fitur baru.
-- **Remote** — salinan repository yang tersimpan di server seperti GitHub.
-- **Working directory, Staging area, Repository** — tiga area utama tempat perubahan file bergerak sebelum benar-benar tersimpan sebagai commit.
+## 14. Konsep Dasar Git
 
-# Alur Kerja Dasar
+- **Repository (repo)**: folder project yang dilacak oleh Git.
+- **Commit**: snapshot perubahan kode pada suatu waktu, disertai pesan penjelasan.
+- **Branch**: cabang pengembangan terpisah dari branch utama, biasa dipakai untuk fitur baru.
+- **Remote**: salinan repository yang tersimpan di server seperti GitHub.
+- **Working directory, Staging area, Repository**: tiga area utama tempat perubahan file bergerak sebelum benar-benar tersimpan sebagai commit.
 
-## Membuat Repository
+---
+
+## 15. Alur Kerja Dasar
+
+### 15.1 Membuat Repository
 
 ```bash
 git init
@@ -499,7 +573,7 @@ git init
 
 Perintah ini membuat folder `.git` yang menandakan folder tersebut sudah dilacak oleh Git.
 
-## Mengecek Status
+### 15.2 Mengecek Status
 
 ```bash
 git status
@@ -507,7 +581,7 @@ git status
 
 Menampilkan file mana yang berubah, belum di-staging, atau sudah siap di-commit.
 
-## Menambahkan Perubahan ke Staging
+### 15.3 Menambahkan Perubahan ke Staging
 
 ```bash
 git add nama_file.cpp
@@ -516,7 +590,7 @@ git add .
 
 `git add .` menambahkan seluruh perubahan di folder saat ini ke staging area.
 
-## Membuat Commit
+### 15.4 Membuat Commit
 
 ```bash
 git commit -m "Tambah fungsi kalkulasi kecepatan motor"
@@ -524,14 +598,16 @@ git commit -m "Tambah fungsi kalkulasi kecepatan motor"
 
 Pesan commit sebaiknya singkat, jelas, dan menjelaskan apa yang berubah, bukan sekadar "update" atau "fix".
 
-## Melihat Riwayat Commit
+### 15.5 Melihat Riwayat Commit
 
 ```bash
 git log
 git log --oneline
 ```
 
-# Branching
+---
+
+## 16. Branching
 
 Branch dipakai supaya pengembangan fitur baru tidak langsung tercampur ke kode utama sebelum siap.
 
@@ -549,7 +625,7 @@ Melihat daftar branch:
 git branch
 ```
 
-## Merge
+### 16.1 Merge
 
 Menggabungkan branch fitur ke branch utama setelah pengerjaan selesai.
 
@@ -560,21 +636,23 @@ git merge fitur-kalman-filter
 
 Jika ada perubahan yang bentrok di file yang sama, Git akan menandai *merge conflict* dan bagian yang bentrok harus diselesaikan manual sebelum commit merge dibuat.
 
-# Bekerja dengan Remote
+---
 
-## Clone Repository
+## 17. Bekerja dengan Remote
+
+### 17.1 Clone Repository
 
 ```bash
 git clone https://github.com/namaorganisasi/nama-repo.git
 ```
 
-## Menghubungkan Repository Lokal ke Remote
+### 17.2 Menghubungkan Repository Lokal ke Remote
 
 ```bash
 git remote add origin https://github.com/namaorganisasi/nama-repo.git
 ```
 
-## Push dan Pull
+### 17.3 Push dan Pull
 
 ```bash
 git push origin main
@@ -589,11 +667,13 @@ Baris pertama mengirim commit lokal ke remote, baris kedua mengambil perubahan t
 git fetch origin
 ```
 
-# Alur Kolaborasi Tim
+---
+
+## 18. Alur Kolaborasi Tim
 
 Alur umum yang dipakai saat kerja tim menggunakan branch per fitur:
 
-```
+```text
 main
   |
   v
@@ -622,11 +702,13 @@ Beberapa aturan yang biasa dipakai:
 - Tulis pesan commit yang jelas agar mudah ditelusuri saat debugging.
 - Lakukan `git pull` sebelum mulai kerja agar branch lokal tidak ketinggalan.
 
-# .gitignore
+---
+
+## 19. `.gitignore`
 
 File `.gitignore` dipakai untuk menandai file atau folder yang tidak perlu ikut dilacak Git, misalnya file build, folder dependency, atau file konfigurasi lokal.
 
-```
+```gitignore
 build/
 node_modules/
 .env
@@ -634,7 +716,9 @@ node_modules/
 
 Baris pertama mengabaikan folder build, baris kedua folder dependency, dan baris ketiga file environment lokal.
 
-# Perintah yang Sering Dipakai
+---
+
+## 20. Perintah yang Sering Dipakai
 
 | Perintah | Fungsi |
 |---|---|
