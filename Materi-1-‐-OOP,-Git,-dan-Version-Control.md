@@ -2,44 +2,39 @@
 
 ## Daftar Isi
 
-### Bagian A: Object-Oriented Programming
+## Daftar Isi
 
-1. object-oriented-programming
-2. #2-class-dan-object
-3. #3-access-specifier
+### A. Object-Oriented Programming
+
+1. [Object-Oriented Programming](#1-object-oriented-programming)
+cess-specifier
 4. #4-constructor
-5. #5-destructor
+5. [Destructoror
 6. #6-inheritance
    - #61-jenis-penurunan
-7. #7-polymorphism
+7. [Polymorphismsm
    - #71-function-overloading
    - #72-virtual-functions-function-overriding
 8. #8-encapsulation
 9. #9-abstraction
 10. #10-referensi-oop
 
-### Bagian B: Git dan Version Control
+### B. Git dan Version Control
 
-11. #11-git-dan-version-control
-12. #12-kenapa-perlu-version-control
-13. #13-instalasi-dan-konfigurasi
-14. #14-konsep-dasar-git
-15. #15-alur-kerja-dasar
-    - #151-membuat-repository
-    - #152-mengecek-status
-    - #153-menambahkan-perubahan-ke-staging
-    - #154-membuat-commit
-    - #155-melihat-riwayat-commit
-16. #16-branching
-    - #161-merge
-17. #17-bekerja-dengan-remote
-    - #171-clone-repository
-    - #172-menghubungkan-repository-lokal-ke-remote
-    - #173-push-dan-pull
-18. #18-alur-kolaborasi-tim
-19. #19-gitignore
-20. #20-perintah-yang-sering-dipakai
-
+1. #11-git-dan-version-control
+2. [Kenapa Perlu lu-version-control
+3. [Instalasi dan Konfigurasi](#
+4. [Konsep Dasar Git](#14-konlur Kerja Dasar](#15-alur-kerja-duat-repository
+   - [Mengeengecek-status
+   - [Menambahkan Perubahan ke Staging](#153-menambahkanbuat-commit
+   - [Melihat Riwayat Commit](#155-melihatanching
+   - [Merge](#161-merge)
+kerja-dengan-remote
+   - [Clonelone-repository
+   - [Menghubungkan Repository Lokal ke Remote](#e
+   - [Push dan Pull](#173-push-alur-kolaborasi-tim
+9. #19-gitignore
+10. [Perintah yang Sering Dipakai]ai
 ---
 
 # Bagian A: Object-Oriented Programming
