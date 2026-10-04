@@ -119,21 +119,30 @@ Webots merupakan simulator robot open source dan lintas platform yang menyediaka
 
 # Lampiran: Contoh Konfigurasi CMakeLists.txt
 
-Contoh berikut adalah referensi struktur `CMakeLists.txt` pada package berbasis catkin (ROS 1) yang mendeklarasikan dependency, message/service, serta target build node. Untuk package ROS 2, struktur build menggunakan `ament_cmake` dan `colcon` sedikit berbeda, tetapi konsep pendeklarasian dependency dan executable-nya tetap serupa.
+Contoh berikut adalah referensi struktur `CMakeLists.txt` pada package berbasis ROS2 yang mendeklarasikan dependency, message, serta target build node.
 
 ```cmake
-cmake_minimum_required(VERSION 3.0.2)
-project(beginner_tutorials)
+cmake_minimum_required(VERSION 3.5)
+project(cpp_pubsub)
 
-find_package(catkin REQUIRED COMPONENTS roscpp rospy std_msgs)
+if(NOT CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 14)
+endif()
 
-catkin_package()
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
 
-include_directories(${catkin_INCLUDE_DIRS})
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
 
-add_executable(talker src/talker.cpp)
-target_link_libraries(talker ${catkin_LIBRARIES})
+add_executable(talker src/publisher_member_function.cpp)
+ament_target_dependencies(talker rclcpp std_msgs)
 
-add_executable(listener src/listener.cpp)
-target_link_libraries(listener ${catkin_LIBRARIES})
+install(TARGETS
+  talker
+  DESTINATION lib/${PROJECT_NAME})
+
+ament_package()
 ```
