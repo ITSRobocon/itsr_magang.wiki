@@ -80,12 +80,9 @@ Tentu. Aku tambahkan bagian **Virtual Machine (VM)** dengan gaya dan tingkat det
 
  1. **Ubuntu 22.04 ISO**
    - Unduh Ubuntu Desktop 22.04 dari situs resmi Ubuntu.
-   - Gunakan file ISO yang sama seperti pada metode dual boot.
-   - [[Ubuntu Desktop ISO](https://releases.ubuntu.com/jammy/)](<https://releases.ubuntu.com/jammy/>)
+   - Gunakan file [Ubuntu Desktop ISO ini](https://releases.ubuntu.com/jammy/)
 2. **Software Virtual Machine**
-    Kamu dapat menggunakan salah satu software berikut:
-   - **VirtualBox** — gratis dan cukup mudah digunakan untuk pemula.
-   - **VMware Workstation** — alternatif lain dengan fitur virtualisasi yang cukup lengkap.
+   - **VirtualBox** — gratis dan cukup mudah digunakan.
 3. **Spesifikasi Laptop**
     Pastikan laptop memiliki resource yang cukup untuk menjalankan Windows dan Ubuntu secara bersamaan. Sebagai gambaran, kamu dapat mengalokasikan:
      Jangan mengalokasikan seluruh RAM atau CPU laptop ke Virtual Machine karena Windows tetap membutuhkan resource untuk berjalan.
@@ -99,7 +96,7 @@ Tentu. Aku tambahkan bagian **Virtual Machine (VM)** dengan gaya dan tingkat det
 
  Pada tutorial ini, kita akan menggunakan **VirtualBox** sebagai contoh.
 
- 1. Unduh dan install VirtualBox dari situs resminya.
+ 1. Unduh dan install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) dari situs resminya.
 2. Buka aplikasi VirtualBox setelah proses instalasi selesai.
 
 <img src="https://raw.githubusercontent.com/ITSRobocon/itsr_magang/refs/heads/main/Materi-0/virtualbox.png" alt="VirtualBox" height="500"/> 
@@ -124,8 +121,6 @@ Tentu. Aku tambahkan bagian **Virtual Machine (VM)** dengan gaya dan tingkat det
    - Disarankan: **4 CPU** jika tersedia.
 3. Jangan memberikan seluruh resource laptop kepada Virtual Machine. Sisakan resource yang cukup agar Windows tetap dapat berjalan dengan lancar.
 
-<img src="https://raw.githubusercontent.com/ITSRobocon/itsr_magang/refs/heads/main/Materi-0/resource-vm.png" alt="Pengaturan resource Virtual Machine" height="500"/>
-
 
 ---
 
@@ -137,7 +132,6 @@ Tentu. Aku tambahkan bagian **Virtual Machine (VM)** dengan gaya dan tingkat det
 2. Gunakan ukuran minimal **30 GB**.
 3. Disarankan menggunakan **50–100 GB** jika kamu nantinya akan menggunakan ROS2, package tambahan, simulator, atau menyimpan banyak workspace.
 4. Gunakan tipe disk virtual default yang disediakan VirtualBox.
-5. Jika tersedia pilihan **Dynamically allocated**, pilihan ini dapat digunakan agar ukuran file virtual disk bertambah sesuai kebutuhan.
 
 <img src="https://raw.githubusercontent.com/ITSRobocon/itsr_magang/refs/heads/main/Materi-0/storage-vm.png" alt="Pengaturan storage Virtual Machine" height="500" />
 
