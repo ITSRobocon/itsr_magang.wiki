@@ -36,6 +36,7 @@ Materi ini membahas dasar OOP dengan C++: class, object, dan empat pilar OOP. Se
     - [8.4 Abstraction](#84-abstraction)
   - [9. Ringkasan](#9-ringkasan)
   - [10. Latihan](#10-latihan)
+  - [Buat sebuah program yang mengimplementasikan OOP seperti permainan Tic Tac Toe dengan class Player dan Game. Buat sekreatif kalian misalnya permainan player vs AI dan semacamnya.](#buat-sebuah-program-yang-mengimplementasikan-oop-seperti-permainan-tic-tac-toe-dengan-class-player-dan-game-buat-sekreatif-kalian-misalnya-permainan-player-vs-ai-dan-semacamnya)
   - [11. Referensi OOP](#11-referensi-oop)
 
 ---
@@ -693,12 +694,7 @@ int main() {
 
 ## 10. Latihan
 
-1. Buat class `Buku` dengan attribute `judul`, `penulis`, dan `tahun`, serta method `info()` yang mencetak semuanya. Buat dua object dan panggil `info()` pada masing-masing.
-2. Tambahkan constructor pada class `Buku` agar semua attribute terisi saat object dibuat. Tambahkan juga destructor yang mencetak pesan.
-3. Buat class `Rekening` dengan attribute `saldo` yang `private`. Sediakan method `setor(int)`, `tarik(int)` (tidak boleh melebihi saldo), dan `getSaldo()`.
-4. Buat class `Hewan` dengan method `virtual void bersuara()`. Buat child `Ayam` dan `Sapi` yang meng-override method tersebut, lalu panggil lewat pointer `Hewan*`.
-5. Buat class `Kalkulator` dengan method `kali` yang di-overload untuk dua `int`, dua `double`, dan tiga `int`.
-
+Buat sebuah program yang mengimplementasikan OOP seperti permainan Tic Tac Toe dengan class Player dan Game. Buat sekreatif kalian misalnya permainan player vs AI dan semacamnya. 
 ---
 
 ## 11. Referensi OOP
