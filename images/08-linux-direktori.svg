@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" font-family="Helvetica, Arial, sans-serif">
+  <rect width="860" height="440" fill="#ffffff"/>
+  <text x="430" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1e293b">Struktur direktori Linux: semua berawal dari satu akar (/)</text>
+  <g stroke="#94a3b8" stroke-width="2" fill="none">
+    <path d="M430,86 L430,110 M95,110 L765,110"/>
+    <path d="M95,110 L95,130 M235,110 L235,130 M375,110 L375,130 M515,110 L515,130 M655,110 L655,130 M765,110 L765,130"/>
+    <path d="M235,172 L235,200 M235,230 L235,258 M235,288 L235,316"/>
+    <path d="M515,172 L515,200"/>
+  </g>
+  <rect x="380" y="52" width="100" height="34" rx="8" fill="#1e3a8a"/>
+  <text x="430" y="76" text-anchor="middle" font-size="18" font-weight="bold" font-family="monospace" fill="#fff">/ (root)</text>
+  <g font-family="monospace" font-size="15" font-weight="bold">
+    <rect x="45" y="130" width="100" height="42" rx="8" fill="#eff6ff" stroke="#1e3a8a"/><text x="95" y="156" text-anchor="middle" fill="#1e3a8a">bin</text>
+    <rect x="185" y="130" width="100" height="42" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/><text x="235" y="156" text-anchor="middle" fill="#166534">home</text>
+    <rect x="325" y="130" width="100" height="42" rx="8" fill="#eff6ff" stroke="#1e3a8a"/><text x="375" y="156" text-anchor="middle" fill="#1e3a8a">etc</text>
+    <rect x="465" y="130" width="100" height="42" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/><text x="515" y="156" text-anchor="middle" fill="#854d0e">opt</text>
+    <rect x="605" y="130" width="100" height="42" rx="8" fill="#eff6ff" stroke="#1e3a8a"/><text x="655" y="156" text-anchor="middle" fill="#1e3a8a">usr</text>
+    <rect x="715" y="130" width="100" height="42" rx="8" fill="#eff6ff" stroke="#1e3a8a"/><text x="765" y="156" text-anchor="middle" fill="#1e3a8a">tmp, var</text>
+    <rect x="185" y="200" width="100" height="30" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="235" y="221" text-anchor="middle" fill="#166534">ricii</text>
+    <rect x="185" y="258" width="100" height="30" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="235" y="279" text-anchor="middle" fill="#166534">proyek</text>
+    <rect x="185" y="316" width="100" height="30" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="235" y="337" text-anchor="middle" fill="#166534">main.cpp</text>
+    <rect x="465" y="200" width="100" height="30" rx="8" fill="#fef9c3" stroke="#ca8a04"/><text x="515" y="221" text-anchor="middle" fill="#854d0e">ros</text>
+  </g>
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="95" y="190">program dasar</text><text x="375" y="190">konfigurasi sistem</text>
+    <text x="655" y="190">program, library</text><text x="765" y="190">sementara, log</text>
+    <text x="515" y="248">ROS2 ada di sini</text>
+  </g>
+  <g font-size="13" fill="#166534">
+    <text x="300" y="221">&lt;- folder home (disingkat ~)</text>
+    <text x="300" y="279">&lt;- folder proyek milikmu</text>
+  </g>
+  <rect x="40" y="372" width="780" height="50" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="56" y="394" font-size="14" fill="#1e293b"><tspan font-weight="bold">Path absolut</tspan> (dari root):  <tspan font-family="monospace" fill="#166534">/home/ricii/proyek/main.cpp</tspan></text>
+  <text x="56" y="414" font-size="14" fill="#1e293b"><tspan font-weight="bold">Path relatif</tspan> (dari ~):      <tspan font-family="monospace" fill="#166534">proyek/main.cpp</tspan>      atau      <tspan font-family="monospace" fill="#166534">~/proyek/main.cpp</tspan></text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" font-family="Helvetica, Arial, sans-serif">
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" viewBox="0 0 10 10" markerUnits="strokeWidth" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <rect width="860" height="420" fill="#ffffff"/>
+  <text x="430" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1e293b">Merge conflict: dua orang mengubah baris yang sama</text>
+  <rect x="30" y="55" width="230" height="95" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="145" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">branch main (milikmu)</text>
+  <text x="145" y="115" text-anchor="middle" font-size="16" font-family="monospace" fill="#14532d">int speed = 10;</text>
+  <rect x="30" y="170" width="230" height="95" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="145" y="195" text-anchor="middle" font-size="14" font-weight="bold" fill="#854d0e">branch fitur-motor</text>
+  <text x="145" y="230" text-anchor="middle" font-size="16" font-family="monospace" fill="#713f12">int speed = 20;</text>
+  <path d="M260,105 L330,150" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M260,215 L330,175" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <text x="292" y="164" text-anchor="middle" font-size="12" font-family="monospace" font-weight="bold" fill="#dc2626">git merge</text>
+  <!-- conflict file -->
+  <rect x="335" y="55" width="270" height="170" rx="10" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="470" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">Git menandai file (CONFLICT)</text>
+  <g font-size="14" font-family="monospace">
+    <rect x="345" y="92" width="250" height="26" rx="4" fill="#dcfce7"/><text x="355" y="110" fill="#166534">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</text>
+    <rect x="345" y="118" width="250" height="26" rx="4" fill="#f0fdf4"/><text x="355" y="136" fill="#14532d">int speed = 10;</text>
+    <rect x="345" y="144" width="250" height="26" rx="4" fill="#e2e8f0"/><text x="355" y="162" fill="#334155">=======</text>
+    <rect x="345" y="170" width="250" height="26" rx="4" fill="#fef9c3"/><text x="355" y="188" fill="#713f12">int speed = 20;</text>
+    <rect x="345" y="196" width="250" height="26" rx="4" fill="#fde68a"/><text x="355" y="214" fill="#854d0e">&gt;&gt;&gt;&gt;&gt;&gt;&gt; fitur-motor</text>
+  </g>
+  <path d="M605,140 L660,140" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <text x="632" y="128" text-anchor="middle" font-size="12" fill="#334155">edit</text>
+  <rect x="665" y="85" width="170" height="110" rx="10" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
+  <text x="750" y="110" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Versi final</text>
+  <text x="750" y="150" text-anchor="middle" font-size="15" font-family="monospace" fill="#1e3a8a">int speed = 20;</text>
+  <text x="750" y="178" text-anchor="middle" font-size="11" fill="#475569">semua tanda dihapus</text>
+  <rect x="30" y="290" width="805" height="105" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="50" y="316" font-size="14" font-weight="bold" fill="#1e293b">Langkah menyelesaikan</text>
+  <g font-size="14" fill="#1e293b">
+    <text x="50" y="342">1. <tspan font-family="monospace" font-weight="bold">git status</tspan>  lihat file yang konflik</text>
+    <text x="50" y="368">2. Buka file, pilih versi yang benar, hapus semua tanda</text>
+    <text x="450" y="342">3. <tspan font-family="monospace" font-weight="bold">git add namafile</tspan>, lalu <tspan font-family="monospace" font-weight="bold">git commit</tspan></text>
+    <text x="450" y="368">Ingin batal? <tspan font-family="monospace" font-weight="bold">git merge --abort</tspan></text>
+  </g>
+</svg>

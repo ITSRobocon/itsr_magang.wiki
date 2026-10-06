@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" font-family="Helvetica, Arial, sans-serif">
+  <rect width="880" height="400" fill="#ffffff"/>
+  <text x="440" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1e293b">Salah? Pilih perintah sesuai posisi kesalahannya</text>
+  <g font-size="15" font-weight="bold" text-anchor="middle">
+    <rect x="30" y="55" width="260" height="60" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><text x="160" y="90" fill="#854d0e">Belum di-add</text>
+    <rect x="310" y="55" width="260" height="60" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="440" y="90" fill="#9a3412">Sudah di-add (staged)</text>
+    <rect x="590" y="55" width="260" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="720" y="90" fill="#166534">Sudah di-commit</text>
+  </g>
+  <g stroke-width="2.5">
+    <path d="M160,115 L160,150" stroke="#ca8a04"/><path d="M440,115 L440,150" stroke="#ea580c"/><path d="M720,115 L720,150" stroke="#16a34a"/>
+  </g>
+  <g font-size="13" font-family="monospace" font-weight="bold">
+    <rect x="30" y="150" width="260" height="80" rx="8" fill="#fff" stroke="#ca8a04"/>
+    <text x="160" y="178" text-anchor="middle" fill="#854d0e">git restore namafile</text>
+    <text x="160" y="202" text-anchor="middle" font-family="Helvetica" font-weight="normal" font-size="12" fill="#475569">buang perubahan file</text>
+    <text x="160" y="218" text-anchor="middle" font-family="Helvetica" font-weight="bold" font-size="12" fill="#dc2626">permanen!</text>
+    <rect x="310" y="150" width="260" height="80" rx="8" fill="#fff" stroke="#ea580c"/>
+    <text x="440" y="178" text-anchor="middle" fill="#9a3412">git restore --staged namafile</text>
+    <text x="440" y="202" text-anchor="middle" font-family="Helvetica" font-weight="normal" font-size="12" fill="#475569">keluarkan dari staging,</text>
+    <text x="440" y="218" text-anchor="middle" font-family="Helvetica" font-weight="normal" font-size="12" fill="#475569">isi file tetap aman</text>
+    <rect x="590" y="150" width="260" height="80" rx="8" fill="#fff" stroke="#16a34a"/>
+    <text x="720" y="178" text-anchor="middle" fill="#166534">git commit --amend</text>
+    <text x="720" y="202" text-anchor="middle" font-family="Helvetica" font-weight="normal" font-size="12" fill="#475569">ubah commit terakhir</text>
+    <text x="720" y="218" text-anchor="middle" font-family="Helvetica" font-weight="normal" font-size="12" fill="#475569">(belum di-push)</text>
+  </g>
+  <rect x="30" y="255" width="820" height="130" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="50" y="280" font-size="14" font-weight="bold" fill="#1e293b">Commit lama yang sudah dibagikan (push)</text>
+  <g font-size="13">
+    <rect x="50" y="293" width="370" height="78" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="65" y="316" font-family="monospace" font-weight="bold" fill="#166534">git revert &lt;id-commit&gt;   (AMAN)</text>
+    <text x="65" y="338" fill="#14532d">buat commit baru yang membatalkan commit lama.</text>
+    <text x="65" y="356" fill="#14532d">Riwayat tetap utuh, aman untuk tim.</text>
+    <rect x="440" y="293" width="390" height="78" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="455" y="316" font-family="monospace" font-weight="bold" fill="#991b1b">git reset --hard &lt;id-commit&gt;   (BAHAYA)</text>
+    <text x="455" y="338" fill="#7f1d1d">hapus commit dan perubahan secara permanen.</text>
+    <text x="455" y="356" fill="#7f1d1d">Jangan dipakai pada commit yang sudah di-push.</text>
+  </g>
+</svg>

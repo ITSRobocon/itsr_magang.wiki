@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="Helvetica, Arial, sans-serif">
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" viewBox="0 0 10 10" markerUnits="strokeWidth" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <rect width="860" height="400" fill="#ffffff"/>
+  <text x="430" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1e293b">Remote: satu repo di GitHub, banyak salinan di laptop tim</text>
+  <rect x="320" y="60" width="220" height="110" rx="12" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
+  <text x="430" y="95" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">GitHub (origin)</text>
+  <text x="430" y="120" text-anchor="middle" font-size="13" font-family="monospace" fill="#1e3a8a">proyek-robot.git</text>
+  <text x="430" y="148" text-anchor="middle" font-size="12" fill="#475569">repo pusat tim</text>
+  <rect x="30" y="250" width="240" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="150" y="285" text-anchor="middle" font-size="17" font-weight="bold" fill="#166534">Laptop Andi</text>
+  <text x="150" y="312" text-anchor="middle" font-size="13" fill="#14532d">folder proyek + .git</text>
+  <text x="150" y="338" text-anchor="middle" font-size="12" fill="#475569">branch: fitur-sensor</text>
+  <rect x="590" y="250" width="240" height="110" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+  <text x="710" y="285" text-anchor="middle" font-size="17" font-weight="bold" fill="#854d0e">Laptop Budi</text>
+  <text x="710" y="312" text-anchor="middle" font-size="13" fill="#713f12">folder proyek + .git</text>
+  <text x="710" y="338" text-anchor="middle" font-size="12" fill="#475569">branch: fitur-motor</text>
+  <g stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M100,248 L328,172" stroke="#dc2626"/><path d="M375,172 L200,248" stroke="#1e3a8a" stroke-dasharray="7 4"/>
+    <path d="M760,248 L532,172" stroke="#dc2626"/><path d="M485,172 L660,248" stroke="#1e3a8a" stroke-dasharray="7 4"/>
+  </g>
+  <g font-size="13" font-family="monospace" font-weight="bold">
+    <text x="165" y="204" fill="#dc2626" text-anchor="end">push</text>
+    <text x="282" y="236" fill="#1e3a8a">pull / fetch</text>
+    <text x="695" y="204" fill="#dc2626">push</text>
+    <text x="578" y="236" fill="#1e3a8a" text-anchor="end">pull / fetch</text>
+  </g>
+  <text x="430" y="385" text-anchor="middle" font-size="13" fill="#334155">git clone = unduh seluruh repo dari GitHub untuk pertama kali. Garis merah = mengirim, garis biru putus = mengambil.</text>
+</svg>

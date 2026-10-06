@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 340" font-family="Helvetica, Arial, sans-serif">
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" viewBox="0 0 10 10" markerUnits="strokeWidth" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <rect width="890" height="340" fill="#ffffff"/>
+  <text x="445" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1e293b">Perjalanan perubahan file di Git</text>
+  <g stroke-width="2">
+    <rect x="20" y="60" width="160" height="130" rx="10" fill="#fef9c3" stroke="#ca8a04"/>
+    <rect x="250" y="60" width="160" height="130" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+    <rect x="480" y="60" width="160" height="130" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <rect x="710" y="60" width="160" height="130" rx="10" fill="#eff6ff" stroke="#1e3a8a"/>
+  </g>
+  <g font-size="16" font-weight="bold" text-anchor="middle">
+    <text x="100" y="90" fill="#854d0e">Working Directory</text><text x="330" y="90" fill="#9a3412">Staging Area</text>
+    <text x="560" y="90" fill="#166534">Local Repository</text><text x="790" y="90" fill="#1e3a8a">Remote (GitHub)</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#475569">
+    <text x="100" y="120">file yang kita edit</text><text x="100" y="140">di folder proyek</text>
+    <text x="330" y="120">daftar perubahan</text><text x="330" y="140">yang akan dicatat</text>
+    <text x="560" y="120">riwayat commit</text><text x="560" y="140">(folder .git)</text>
+    <text x="790" y="120">salinan di server,</text><text x="790" y="140">dibagi ke tim</text>
+  </g>
+  <g font-size="12" font-family="monospace" text-anchor="middle" fill="#64748b">
+    <text x="100" y="172">modified</text><text x="330" y="172">staged</text><text x="560" y="172">committed</text><text x="790" y="172">pushed</text>
+  </g>
+  <!-- forward arrows -->
+  <g stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M180,115 L248,115"/><path d="M410,115 L478,115"/><path d="M640,115 L708,115"/>
+  </g>
+  <g font-size="13" font-family="monospace" font-weight="bold" text-anchor="middle" fill="#dc2626">
+    <text x="214" y="100">add</text><text x="444" y="100">commit</text><text x="674" y="100">push</text>
+  </g>
+  <!-- back arrows -->
+  <g stroke="#64748b" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#a)">
+    <path d="M330,192 L330,225 L100,225 L100,194"/>
+    <path d="M790,192 L790,255 L100,255 L100,194" stroke="#1e3a8a"/>
+  </g>
+  <text x="112" y="244" text-anchor="start" font-size="12" font-family="monospace" fill="#475569">restore --staged (keluarkan dari staging)</text>
+  <text x="445" y="283" text-anchor="middle" font-size="12" font-family="monospace" fill="#1e3a8a">pull (ambil perubahan teman dari remote ke folder kerja)</text>
+  <text x="445" y="320" text-anchor="middle" font-size="13" fill="#334155">Alur harian: edit  &#8594;  git add  &#8594;  git commit  &#8594;  git push</text>
+</svg>

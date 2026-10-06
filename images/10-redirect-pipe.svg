@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="Helvetica, Arial, sans-serif">
+  <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" viewBox="0 0 10 10" markerUnits="strokeWidth" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <rect width="860" height="400" fill="#ffffff"/>
+  <text x="430" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1e293b">Redirect (&gt;, &gt;&gt;) dan Pipe (|)</text>
+  <!-- row 1 -->
+  <text x="30" y="68" font-size="14" font-weight="bold" fill="#1e3a8a">1. Redirect  ls &gt; daftar.txt  (output ke file, menimpa)</text>
+  <rect x="30" y="80" width="150" height="50" rx="8" fill="#eff6ff" stroke="#1e3a8a"/><text x="105" y="111" text-anchor="middle" font-size="16" font-family="monospace" fill="#1e3a8a">ls</text>
+  <path d="M180,105 L330,105" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/><text x="255" y="97" text-anchor="middle" font-size="18" font-family="monospace" font-weight="bold" fill="#dc2626">&gt;</text>
+  <rect x="335" y="80" width="170" height="50" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="420" y="111" text-anchor="middle" font-size="16" font-family="monospace" fill="#166534">daftar.txt</text>
+  <text x="525" y="110" font-size="13" fill="#475569">layar tidak menampilkan apa-apa, hasil masuk ke file</text>
+  <!-- row 2 -->
+  <text x="30" y="168" font-size="14" font-weight="bold" fill="#1e3a8a">2. Append  echo "baru" &gt;&gt; daftar.txt  (menambah di akhir)</text>
+  <rect x="30" y="180" width="150" height="50" rx="8" fill="#eff6ff" stroke="#1e3a8a"/><text x="105" y="211" text-anchor="middle" font-size="16" font-family="monospace" fill="#1e3a8a">echo "baru"</text>
+  <path d="M180,205 L330,205" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/><text x="255" y="197" text-anchor="middle" font-size="18" font-family="monospace" font-weight="bold" fill="#dc2626">&gt;&gt;</text>
+  <rect x="335" y="180" width="170" height="50" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="420" y="205" text-anchor="middle" font-size="14" font-family="monospace" fill="#166534">daftar.txt</text><text x="420" y="222" text-anchor="middle" font-size="11" fill="#166534">isi lama + baris baru</text>
+  <!-- row 3 -->
+  <text x="30" y="268" font-size="14" font-weight="bold" fill="#1e3a8a">3. Pipe  cat log.txt | grep "error" | wc -l  (output jadi input berikutnya)</text>
+  <rect x="30" y="280" width="170" height="60" rx="8" fill="#eff6ff" stroke="#1e3a8a"/><text x="115" y="308" text-anchor="middle" font-size="14" font-family="monospace" fill="#1e3a8a">cat log.txt</text><text x="115" y="327" text-anchor="middle" font-size="11" fill="#475569">semua baris log</text>
+  <path d="M200,310 L300,310" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/><text x="250" y="301" text-anchor="middle" font-size="20" font-family="monospace" font-weight="bold" fill="#dc2626">|</text>
+  <rect x="305" y="280" width="200" height="60" rx="8" fill="#fef9c3" stroke="#ca8a04"/><text x="405" y="308" text-anchor="middle" font-size="14" font-family="monospace" fill="#854d0e">grep "error"</text><text x="405" y="327" text-anchor="middle" font-size="11" fill="#475569">hanya baris ber-error</text>
+  <path d="M505,310 L605,310" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/><text x="555" y="301" text-anchor="middle" font-size="20" font-family="monospace" font-weight="bold" fill="#dc2626">|</text>
+  <rect x="610" y="280" width="170" height="60" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="695" y="308" text-anchor="middle" font-size="14" font-family="monospace" fill="#166534">wc -l</text><text x="695" y="327" text-anchor="middle" font-size="11" fill="#475569">hitung jumlah baris</text>
+  <text x="430" y="378" text-anchor="middle" font-size="13" fill="#334155">Perintah kecil yang sederhana bisa disambung menjadi pekerjaan besar</text>
+</svg>
