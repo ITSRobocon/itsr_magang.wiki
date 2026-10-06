@@ -7,27 +7,36 @@ Materi ini membahas dasar OOP dengan C++: class, object, dan empat pilar OOP. Se
 > **Cara mencoba kode:** simpan contoh ke file, misalnya `contoh.cpp`, lalu jalankan:
 >
 > ```bash
-> g++ contoh.cpp -o contoh
+> g++ contoh.cpp -o contoh 
 > ./contoh
 > ```
 
 ## Daftar Isi
 
-1. [Object Oriented Programming](#1-object-oriented-programming)
-2. [Class dan Object](#2-class-dan-object)
-3. [Attributes dan Methods](#3-attributes-dan-methods)
-4. [Access Specifier](#4-access-specifier)
-5. [Instantiation](#5-instantiation)
-6. [Constructor](#6-constructor)
-7. [Destructor](#7-destructor)
-8. [4 Pilar OOP](#8-4-pilar-oop)
-   - [Inheritance](#81-inheritance)
-   - [Polymorphism](#82-polymorphism)
-   - [Encapsulation](#83-encapsulation)
-   - [Abstraction](#84-abstraction)
-9. [Ringkasan](#9-ringkasan)
-10. [Latihan](#10-latihan)
-11. [Referensi OOP](#11-referensi-oop)
+- [Materi 1: Object-Oriented Programming](#materi-1-object-oriented-programming)
+  - [Daftar Isi](#daftar-isi)
+  - [1. Object Oriented Programming](#1-object-oriented-programming)
+    - [Kenapa perlu OOP?](#kenapa-perlu-oop)
+      - [Penerapan nyata: OOP di ROS2](#penerapan-nyata-oop-di-ros2)
+      - [Masalah yang diselesaikan OOP](#masalah-yang-diselesaikan-oop)
+    - [Istilah yang sering dipakai](#istilah-yang-sering-dipakai)
+  - [2. Class dan Object](#2-class-dan-object)
+  - [3. Attributes dan Methods](#3-attributes-dan-methods)
+  - [4. Access Specifier](#4-access-specifier)
+  - [5. Instantiation](#5-instantiation)
+  - [6. Constructor](#6-constructor)
+  - [7. Destructor](#7-destructor)
+  - [8. 4 Pilar OOP](#8-4-pilar-oop)
+    - [8.1 Inheritance](#81-inheritance)
+      - [Jenis Penurunan](#jenis-penurunan)
+    - [8.2 Polymorphism](#82-polymorphism)
+      - [Function Overloading](#function-overloading)
+      - [Function Overriding](#function-overriding)
+    - [8.3 Encapsulation](#83-encapsulation)
+    - [8.4 Abstraction](#84-abstraction)
+  - [9. Ringkasan](#9-ringkasan)
+  - [10. Latihan](#10-latihan)
+  - [11. Referensi OOP](#11-referensi-oop)
 
 ---
 
