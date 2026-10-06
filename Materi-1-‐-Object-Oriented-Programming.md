@@ -7,7 +7,7 @@ Materi ini membahas dasar OOP dengan C++: class, object, dan empat pilar OOP. Se
 > **Cara mencoba kode:** simpan contoh ke file, misalnya `contoh.cpp`, lalu jalankan:
 >
 > ```bash
-> g++ contoh.cpp -o contoh 
+> g++ contoh.cpp -o contoh
 > ./contoh
 > ```
 
