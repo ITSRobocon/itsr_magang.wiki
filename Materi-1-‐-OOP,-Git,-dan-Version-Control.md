@@ -2,8 +2,6 @@
 
 ## Daftar Isi
 
-## Daftar Isi
-
 ### A. Object-Oriented Programming
 
 1. [Object-Oriented Programming](#1-object-oriented-programming)
