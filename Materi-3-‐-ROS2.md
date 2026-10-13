@@ -256,86 +256,54 @@ Turtlesim mempublikasikan posisinya ke `/turtle1/pose` kira-kira 60 kali per det
 
 **Durasi.** 20–30 menit.
 **Prasyarat.** Paket `ros-humble-turtlesim` sudah terpasang dan kita sudah bisa menjalankan `ros2 run turtlesim turtlesim_node`.
-**Peralatan.** Tiga terminal. Terminal 1 menjalankan turtlesim, terminal 2 menjadi "remote control" manual, terminal 3 dipakai khusus untuk mengamati.
+**Peralatan.** Tiga terminal. Terminal 1 menjalankan turtlesim, terminal 2 menjadi pengendali manual, terminal 3 dipakai khusus untuk mengamati.
 
-### A. Menyiapkan fungsi bantu
+> **Cara memakai hands-on ini.** Semua perintah ditulis lengkap agar bisa disalin langsung dari halaman ini lalu ditempel apa adanya di terminal dengan `Ctrl+Shift+V`, tanpa perlu mengubah apa pun. Tidak ada skrip atau berkas tambahan yang perlu disiapkan.
 
-Menulis perintah panjang berulang-ulang akan melelahkan. Buat folder latihan, lalu simpan skrip berikut sebagai `~/ros2-latihan/pola.sh`:
+### A. Menyiapkan kanvas bersih
 
-```bash
-#!/usr/bin/env bash
-# pola.sh — pembantu hands-on topic
-source /opt/ros/humble/setup.bash
-
-TOPIC=/turtle1/cmd_vel
-TIPE=geometry_msgs/msg/Twist
-HZ=20
-
-# Perintah kecepatan nol. Tanpa ini, kura-kura terus memakai
-# pesan terakhir yang diterimanya.
-stop () {
-  ros2 topic pub --once "$TOPIC" "$TIPE" "{linear: {x: 0.0}, angular: {z: 0.0}}"
-}
-
-# gerak <linear.x> <angular.z> <durasi detik>
-gerak () {
-  local n
-  n=$(awk "BEGIN{printf \"%d\", $3*$HZ+1}")
-  ros2 topic pub -r $HZ --print 0 --times "$n" "$TOPIC" "$TIPE" \
-    "{linear: {x: $1}, angular: {z: $2}}"
-  stop > /dev/null
-}
-
-# maju <kecepatan> <durasi>
-maju ()  { gerak "$1" 0.0 "$2"; }
-
-# mundur <kecepatan> <durasi>
-mundur () { gerak "-$1" 0.0 "$2"; }
-
-# putar <derajat> — berputar di tempat sebesar sudut tertentu
-# sudut negatif berarti berputar ke kanan
-putar () {
-  local w=1.5 d
-  d=$(awk "BEGIN{d=$1; if (d<0) d=-d; printf \"%.2f\", d*3.14159265359/180/$w}")
-  gerak 0.0 "$w" "$d"
-}
-
-# bersih — hapus jejak garis, kura-kura tetap di tempatnya
-bersih () { ros2 service call /clear std_srvs/srv/Empty > /dev/null; }
-```
-
-Aktifkan skripnya di terminal 2 agar semua fungsi bisa langsung dipanggil:
+Terminal 1 menjalankan `ros2 run turtlesim turtlesim_node`. Terminal 2 dan 3 melakukan `source /opt/ros/humble/setup.bash`, lalu bersihkan kanvas dari jejak garis:
 
 ```bash
-mkdir -p ~/ros2-latihan
-nano ~/ros2-latihan/pola.sh     # tempel skrip di atas, lalu simpan
-source ~/ros2-latihan/pola.sh
+ros2 service call /clear std_srvs/srv/Empty
 ```
 
-Jalankan turtlesim di terminal 1 (`ros2 run turtlesim turtlesim_node`) dan pastikan terminal 2 serta 3 sudah `source /opt/ros/humble/setup.bash` sebelum memanggil fungsi-fungsi di atas.
+Sepanjang hands-on ini, setiap gerakan ditulis sebagai dua baris perintah: baris pertama menjalankan gerak selama durasi tertentu, baris kedua mengirim kecepatan nol sebagai penutup. Contoh lengkapnya:
 
-**Tugas 1 — Bedah isi fungsi `gerak`.**
+```bash
+# maju lurus 3 meter: kecepatan 2.0 m/s selama 1,5 detik
+ros2 topic pub -r 20 --print 0 --times 30 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+```
 
-1. `-r $HZ` membuat publisher mengirim 20 pesan per detik. Kalau hanya mengirim sekali, kura-kura bergerak tersendat karena subscriber hanya memakai perintah terakhir saat pesan itu tiba.
-2. `--times "$n"` membuat publisher berhenti setelah *n* pesan. Karena *n* dihitung dari durasi, kita cukup menulis `maju 1.5 1.5` untuk bergerak 1,5 detik tanpa harus menekan `Ctrl+C`.
-3. `--print 0` mematikan pencetakan tiap pesan, supaya terminal tidak dibanjiri baris yang sama.
-4. `stop` mengirim kecepatan nol sebagai pesan penutup.
+**Tugas 1 — Bedah kedua baris itu.**
 
-**Eksperimen.** Salin `gerak` ke fungsi `gerak_penuh` (tanpa baris `stop`), lalu jalankan `gerak_penuh 1.5 0.0 1`. Kura-kura bergerak 1 detik, lalu **masih meluncur sekitar 1 detik lagi**. Itulah bukti bahwa subscriber bukan idempoten: ia menyimpan perintah terakhir dan menerapkannya terus. Kura-kura baru berhenti setelah turtlesim mendeteksi tidak ada perintah baru selama 1 detik. Pada robot sungguhan, inilah alasan node pengendali wajib mengirim "kecepatan nol" sebelum berhenti.
+1. `-r 20` mengirim 20 pesan per detik. Kalau hanya mengirim sekali, kura-kura bergerak tersendat karena subscriber hanya memakai perintah terakhir yang tiba.
+2. `--times 30` menghentikan publisher setelah 30 pesan. Karena 30 pesan pada 20 Hz berarti 1,5 detik, kita tidak perlu menekan `Ctrl+C` untuk menghentikannya.
+3. `--print 0` mematikan pencetakan tiap pesan supaya terminal tidak dibanjiri baris yang sama. Tanpa opsi ini, 30 baris identik akan memenuhi layar.
+4. Baris kedua adalah perintah kecepatan nol. Tanpa itu, kura-kura akan meluncur sekitar satu detik setelah publisher berhenti.
+
+**Eksperimen 1 — Bukti bahwa perintah nol itu perlu.** Salin baris pertama saja, tanpa baris kedua:
+
+```bash
+ros2 topic pub -r 20 --print 0 --times 30 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
+```
+
+Kura-kura bergerak 1,5 detik, lalu **meluncur terus sampai sekitar satu detik kemudian**. Subscriber bukan idempoten: ia menyimpan perintah terakhir dan menerapkannya terus sampai pesan baru datang. Kura-kura baru diam setelah turtlesim mendeteksi tidak ada perintah baru selama satu detik. Pada robot sungguhan, inilah alasan node pengendali wajib mengirim kecepatan nol sebelum berhenti, bukan hanya berhenti mengirim.
 
 ![Alur publish dari terminal ke turtlesim melalui topic /turtle1/cmd_vel](images/15-topic-alur-publish.svg)
 
 ### B. Mengamati aliran data
 
-Di terminal 3, biarkan perintah berikut berjalan sambil kita menggerakkan kura-kura dari terminal 2:
+Di terminal 3, jalankan perintah berikut dan biarkan berjalan:
 
 ```bash
 ros2 topic echo /turtle1/pose
 ```
 
-Pesan `turtlesim/msg/Pose` memuat lima field: `x`, `y`, `theta`, `linear_velocity`, dan `angular_velocity`. Perhatikan `theta` berubah saat kura-kura berputar, dan `linear_velocity` bernilai nol saat kura-kura diam.
+Pesan `turtlesim/msg/Pose` memuat lima field: `x`, `y`, `theta`, `linear_velocity`, dan `angular_velocity`. Perhatikan `theta` berubah saat kura-kura berputar dan `linear_velocity` bernilai nol saat kura-kura diam.
 
-Untuk melihat satu field saja, gunakan `--field`:
+Untuk melihat satu field saja, tambahkan `--field`:
 
 ```bash
 ros2 topic echo /turtle1/pose --field theta
@@ -347,93 +315,144 @@ Cek siapa saja yang bicara dan mendengarkan di topic perintah:
 ros2 topic info -v /turtle1/cmd_vel
 ```
 
-Untuk saat ini yang tampil adalah **1 publisher** (kita) dan **1 subscriber** (`/turtlesim`). Bacalah juga bagian *QoS profile*: turtlesim subscribe dengan kebijakan `KeepLast` kedalaman 7 dan *reliable*, jadi perintah tidak boleh hilang. Perhatikan bahwa tambahan di baris *Subscription count* menjadi 2 begitu `rqt` mulai membaca topic ini.
+Untuk saat ini yang tampil adalah satu publisher, yaitu kita sendiri, dan satu subscriber, yaitu `/turtlesim`. Bacalah juga bagian *QoS profile*: turtlesim subscribe dengan kebijakan `KeepLast` kedalaman 7 dan *reliable*, jadi perintah tidak boleh hilang.
 
 ### C. Tugas 2 — Gerak dasar dari terminal
 
-Urutkan perintah berikut dan amati hasilnya:
+Urutkan perintah berikut dan amati hasilnya satu per satu.
+
+Maju 3 meter, lalu berputar 90 derajat ke kiri, lalu maju mundur 3 meter:
 
 ```bash
-bersih          # kanvas bersih, kura-kura di tengah
-maju 2.0 1.5    # maju lurus
-putar 90        # berputar 90 derajat ke kiri
-mundur 2.0 1.5  # maju mundur
-putar -45       # berputar 45 derajat ke kanan
-stop            # pastikan berhenti
+ros2 topic pub -r 20 --print 0 --times 30 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 topic pub -r 20 --print 0 --times 21 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 1.5}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 topic pub -r 20 --print 0 --times 30 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: -2.0}, angular: {z: 0.0}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
 ```
 
-**Tugas 3 — Menggambar bentuk dasar dengan topic.** Semua perintah berikut bertumpu pada dua hal: `linear.x` dan `angular.z` yang aktif bersamaan menghasilkan **busur**, sedangkan keduanya dipakai bergantian menghasilkan **garis lurus**.
+Perhatikan dua hal pada perintah di atas. Nilai `linear: {x: -2.0}` membuat kura-kura bergerak **mundur** tanpa mengubah arahnya. Nilai `angular: {z: 1.5}` membuat kura-kura berputar **di tempat** sebesar 1,5708 / 1,5 radian, yaitu 90 derajat. Tanda minus pada `angular` membuat arah putaran berlawanan.
+
+**Tabel bantu putaran.** Jumlah pesan untuk berputar dihitung dari rumus berikut, dengan kecepatan sudut 1,5 rad/s dan laju 20 pesan per detik:
+
+```
+jumlah pesan = (derajat x pi/180 / 1,5) x 20
+```
+
+| Putaran | Radian | Durasi | Jumlah pesan |
+| --- | --- | --- | --- |
+| 45 derajat | 0,7854 | 0,52 detik | `--times 11` |
+| 90 derajat | 1,5708 | 1,05 detik | `--times 21` |
+| 120 derajat | 2,0944 | 1,40 detik | `--times 28` |
+| 180 derajat | 3,1416 | 2,09 detik | `--times 42` |
+
+Turunkan nilai untuk sudut lain sendiri. Seluruh perintah pada hands-on ini memakai nilai `linear.x` dan `angular.z` yang tidak pernah melebihi 3,0, sehingga kura-kura tidak pernah menabrak batas kanvas yang berukuran sekitar 11 x 11 meter.
+
+### D. Tugas 3 — Menggambar bentuk dasar dengan topic
+
+Semua pola berikut bertumpu pada dua hal: `linear.x` dan `angular.z` yang aktif bersamaan menghasilkan **busur**, sedangkan keduanya dipakai bergantian menghasilkan **garis lurus**.
+
+Lingkaran penuh dengan jari-jari 1 meter. Kecepatan 1,5 m/s dan kecepatan sudut 1,5 rad/s menghasilkan jari-jari 1,0, dan satu putaran penuh butuh 2π/1,5 ≈ 4,19 detik, yaitu 84 pesan:
 
 ```bash
-bersih
-gerak 1.0 1.0 6.3           # lingkaran penuh: jari-jari = v / omega = 1.0
-bersih
-gerak 2.0 2.0 1.6           # setengah lingkaran: jari-jari 1.0, sudut 180 derajat
-bersih
-for i in $(seq 4); do maju 1.5 1.0; putar 90; done   # persegi
-bersih
-for i in $(seq 6); do gerak 1.5 1.2 0.8; gerak 1.5 -1.2 0.8; done   # zigzag
-bersih
+ros2 topic pub -r 20 --print 0 --times 84 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.5}, angular: {z: 1.5}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
 ```
 
-Catatan penting: **belok dengan `putar` bersifat open loop.** Durasi kita perkirakan dari `derajat / kecepatan sudut`, sehingga hasilnya pasti meleset sedikit. Kura-kura tidak memberi tahu sudut yang sebenarnya tercapai. Simpan pengamatan ini, karena kita akan membandingkannya dengan hands-on action yang bersifat closed loop.
+Setengah lingkaran, yaitu 42 pesan atau sekitar 2,09 detik:
+
+```bash
+ros2 topic pub -r 20 --print 0 --times 42 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.5}, angular: {z: 1.5}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+```
+
+Persegi dengan sisi 2 meter. Empat rusuk lurus dan empat putaran 90 derajat, seluruhnya diletakkan dalam satu blok:
+
+```bash
+ros2 topic pub -r 20 --print 0 --times 20 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 topic pub -r 20 --print 0 --times 21 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 1.5}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 topic pub -r 20 --print 0 --times 20 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 topic pub -r 20 --print 0 --times 21 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 1.5}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 topic pub -r 20 --print 0 --times 20 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 topic pub -r 20 --print 0 --times 21 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 1.5}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+```
+
+Zigzag dari enam busur 45 derajat yang berlawanan arah. Ingat arah putaran dibalik hanya dengan tanda minus pada `angular.z`:
+
+```bash
+ros2 topic pub -r 20 --print 0 --times 11 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.5}, angular: {z: 1.5}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 topic pub -r 20 --print 0 --times 11 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.5}, angular: {z: -1.5}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+```
+
+Ulangi pasangan terakhir itu sebanyak lima kali untuk menghasilkan enam busur.
+
+Catatan penting: **berputar lewat topic bersifat open loop.** Kita menghitung sendiri berapa lama harus berputar, sehingga hasilnya pasti meleset sedikit. Kura-kura tidak memberi tahu sudut yang sebenarnya tercapai. Simpan pengamatan ini, karena kita akan membandingkannya dengan hands-on action yang bersifat closed loop.
 
 ![Contoh hasil pola sederhana dari tugas topic: lingkaran, setengah lingkaran, persegi, dan zigzag](images/16-topic-hasil-pola.svg)
 
-### D. Tugas 4 — Dua publisher, satu topic
+### E. Tugas 4 — Dua publisher, satu topic
 
-Buka terminal baru (terminal 4), publish perintah lain ke topic yang sama:
+Buka terminal keempat, lalu kirim perintah berputar ke topic yang sama secara terus-menerus:
 
 ```bash
 ros2 topic pub -r 10 --print 0 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 2.0}}"
 ```
 
-Lalu jalankan perintah di terminal 2:
+Sementara perintah itu berjalan, jalankan perintah maju dari terminal 2:
 
 ```bash
-maju 1.5 1.0
+ros2 topic pub -r 20 --print 0 --times 30 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
 ```
 
-Kura-kura bergerak tidak karuan. Setiap kali pesan publisher mana pun tiba, subscriber memakai pesan itu dan membuang yang sebelumnya. Tidak ada antrean, tidak ada penantian, tidak ada penolakan. Kode **`ros2 topic info -v /turtle1/cmd_vel`** sekarang menampilkan **2 publisher** untuk 1 subscriber.
+Kura-kura bergerak tidak karuan. Setiap kali pesan publisher mana pun tiba, subscriber memakai pesan itu dan membuang yang sebelumnya. Tidak ada antrean, tidak ada penantian, tidak ada penolakan. Perintah `ros2 topic info -v /turtle1/cmd_vel` sekarang menampilkan dua publisher untuk satu subscriber.
 
 ![Dua publisher menulis ke topic yang sama dan kura-kura selalu mengikuti pesan terakhir yang tiba](images/17-topic-dual-publisher.svg)
 
-Catatan penting: pada robot nyata, dua node yang sama-sama mempublikasikan ke `/cmd_vel` membuat **perilaku motor tidak dapat diprediksi**. Karena itu ROS menyediakan **remapping** dan **nama topic yang spesifik per robot** untuk mencegah tabrakan nama seperti ini.
+Catatan penting: pada robot nyata, dua node yang sama-sama mempublikasikan ke `/cmd_vel` membuat **perilaku motor tidak dapat diprediksi**. Karena itu ROS menyediakan remapping dan nama topic yang spesifik per robot untuk mencegah tabrakan nama seperti ini.
 
-Tutup terminal 4 dengan `Ctrl+C`, lalu pastikan kura-kura berhenti:
+Tutup terminal keempat dengan `Ctrl+C`, lalu pastikan kura-kura benar-benar berhenti:
 
 ```bash
-stop
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
 ```
 
-### E. Tantangan
+### F. Tantangan
 
-**Tantangan 1 — Tulis "ROS2" di kanvas.** Gunakan hanya fungsi `maju`, `mundur`, `putar`, dan `gerak` yang sudah ada. Aturan: maksimal 15 perintah, huruf boleh saling tumpang tindih, dan kura-kura harus kembali ke titik awal setelah selesai.
+**Tantangan 1 — Tulis "ROS2" di kanvas.** Gunakan perintah `ros2 topic pub` yang sama seperti di atas, tidak perlu membuat berkas apa pun. Aturan: maksimal 15 perintah gerak, huruf boleh saling tumpang tindih, dan kura-kura harus kembali ke titik awal setelah selesai.
 
 Bantuan: `R` bisa dibuat dari satu garis lurus, satu putaran 90 derajat, lalu turun lagi. `O` hanya satu lingkaran. `S` dapat dibentuk dari dua busur berlawanan arah. `2` dapat dibentuk dari satu busur, satu garis diagonal, lalu satu garis mendatar.
 
 **Tantangan 2 — Mengukur dan melaporkan.** Kumpulkan data berikut dan tulis jawabannya di laporan:
 
 ```bash
-ros2 topic hz /turtle1/pose          # frekuensi publikasi pose
-ros2 topic bw /turtle1/pose          # besar data per detik
-ros2 topic info -v /turtle1/cmd_vel  # jumlah publisher dan subscriber beserta QoS
-ros2 topic list -t                   # seluruh topic beserta tipenya
+ros2 topic hz /turtle1/pose
+ros2 topic bw /turtle1/pose
+ros2 topic info -v /turtle1/cmd_vel
+ros2 topic list -t
 ```
 
-1. Berapa Hz pose kura-kura dan berapa bandwidth-nya?
+1. Berapa Hz pose kura-kura dan berapa besar datanya per detik?
 2. Berapa banyak publisher dan subscriber pada `/turtle1/cmd_vel` setelah semua perintah selesai dijalankan?
-3. Kalau kura-kura bergerak dalam lingkaran dengan jari-jari 1,0 dan kecepatan sudut 1,0 rad/s, berapa kecepatan linear yang dipakai?
+3. Kalau kura-kura bergerak dalam lingkaran dengan jari-jari 1,0 meter dan kecepatan sudut 1,0 rad/s, berapa kecepatan linear yang dipakai?
 
-### F. Cek pemahaman
+### G. Cek pemahaman
 
-1. Mengapa kura-kura tidak berhenti seketika ketika kita menghentikan `ros2 topic pub` dengan `Ctrl+C`?
+1. Mengapa kura-kura tidak berhenti seketika ketika publisher dihentikan dengan `Ctrl+C`?
 2. Kalau dua publisher mengirim pesan berbeda ke topic yang sama dalam waktu yang sangat dekat, mana yang dipakai subscriber?
-3. Topic `/turtle1/pose` dibaca oleh `rqt` plot. Apakah itu membuat `/turtlesim` menjadi publisher kedua atau subscriber kedua pada topic pose? Jelaskan.
-4. Untuk data *posisi* robot, apakah lebih tepat memakai topic atau service? Kenapa?
+3. Topik `/turtle1/pose` dibaca oleh plot di rqt. Apakah itu membuat `/turtlesim` menjadi publisher kedua atau subscriber kedua pada topik pose? Jelaskan.
+4. Untuk data posisi robot, apakah lebih tepat memakai topic atau service? Kenapa?
 
 > **Jawaban.**
-> 1. Subscriber menyimpan perintah terakhir dan menerapkannya terus sampai pesan baru datang. Turtlesim mengembalikan kecepatan ke nol secara otomatis setelah 1 detik tanpa perintah baru, karena itu kura-kura meluncur sesaat sebelum benar-benar diam. Pada robot sungguhan, node harus mengirim kecepatan nol secara eksplisit.
+> 1. Subscriber menyimpan perintah terakhir dan menerapkannya terus sampai pesan baru datang. Turtlesim mengembalikan kecepatan ke nol secara otomatis setelah satu detik tanpa perintah baru, karena itu kura-kura meluncur sesaat sebelum benar-benar diam. Pada robot sungguhan, node harus mengirim kecepatan nol secara eksplisit.
 > 2. Yang dipakai adalah pesan yang **terakhir tiba**, sebab tidak ada antrean dan tidak ada prioritas. Inilah alasan `/cmd_vel` tidak boleh punya lebih dari satu publisher.
 > 3. Pembaca tambahan membuat topic itu punya **subscriber tambahan**, bukan publisher tambahan. `Publisher count` tetap satu, karena tugas publisher adalah mengirim, bukan membaca.
 > 4. Topic, karena posisi berubah terus-menerus dan pendengarnya butuh data terbaru yang mengalir setiap saat. Service hanya mengembalikan satu nilai setiap kali dipanggil, tidak sesuai untuk data yang berubah setiap milidetik.
@@ -489,9 +508,11 @@ Perintah pertama menghapus jejak garis kura-kura. Perintah kedua memunculkan kur
 **Prasyarat.** `turtlesim_node` sudah berjalan dan kita sudah bisa menjalankan `ros2 service call`.
 **Peralatan.** Dua terminal, ditambah satu terminal untuk `rqt` bila ingin memanggil service lewat antarmuka grafis.
 
+> **Cara memakai hands-on ini.** Semua perintah ditulis lengkap agar bisa disalin langsung dari halaman ini lalu ditempel apa adanya di terminal dengan `Ctrl+Shift+V`. Tidak ada skrip atau berkas tambahan yang perlu disiapkan.
+
 ### A. Inventaris service turtlesim
 
-Jalankan turtlesim baru agar arena benar-benar bersih, lalu di terminal 2:
+Jalankan turtlesim baru agar arena benar-benar bersih, lalu di terminal kedua:
 
 ```bash
 ros2 service list -t
@@ -530,8 +551,8 @@ ros2 interface show turtlesim/srv/SetPen
 
 ```bash
 ros2 service call /spawn turtlesim/srv/Spawn "{x: 6.0, y: 6.0, theta: 0.0, name: 'kura_a'}"
-ros2 service call /clear std_srvs/srv/Empty   # kura_a masih ada, posisinya tidak berubah
-ros2 service call /reset std_srvs/srv/Empty   # kura_a hilang, turtle1 kembali ke tengah
+ros2 service call /clear std_srvs/srv/Empty
+ros2 service call /reset std_srvs/srv/Empty
 ```
 
 Perhatikan kolom response pada terminal. `Empty` tidak membawa apa pun, sedangkan `Spawn` membalas nama kura-kura yang dibuat:
@@ -545,64 +566,22 @@ turtlesim.srv.Spawn.Response(name='kura_a')
 
 **Jawaban ada di dalam response.** Inilah perbedaan penting dengan topic: kalau server tidak mengembalikan apa pun, pemanggil tidak punya cara untuk tahu apakah permintaannya benar-benar berhasil, selain membaca log.
 
-### B. Menyiapkan fungsi bantu
+### B. Tugas 2 — Tiga kura-kura, tiga warna
 
-Simpan skrip berikut sebagai `~/ros2-latihan/servis.sh` agar setiap pemanggilan service tidak perlu diketik panjang:
+Kanvas turtlesim berukuran sekitar 11 x 11 meter dengan titik asal di kiri bawah, jadi angka 0 sampai 11 selalu aman dipakai. Semua nilai sudut pada service ditulis dalam radian, bukan derajat. Panggil tiga service spawn berikut satu per satu:
 
 ```bash
-#!/usr/bin/env bash
-# servis.sh — pembantu hands-on service
-source /opt/ros/humble/setup.bash
-
-rad () { awk "BEGIN{printf \"%.4f\", $1*3.14159265359/180}"; }
-
-# spawn <x> <y> <derajat> [nama] — nama dikosongkan berarti dibuatkan otomatis
-spawn () {
-  ros2 service call /spawn turtlesim/srv/Spawn \
-    "{x: $1, y: $2, theta: $(rad $3), name: '$4'}"
-}
-
-# warna <nama> <r> <g> <b> <lebar>
-warna () {
-  ros2 service call "/$1/set_pen" turtlesim/srv/SetPen \
-    "{r: $2, g: $3, b: $4, width: $5, off: 0}"
-}
-
-# pena <nama> <0 hidup, 1 mati> — waktu mati, warna dan lebar tidak berubah
-pena () {
-  ros2 service call "/$1/set_pen" turtlesim/srv/SetPen "{off: $2}"
-}
-
-# geser <nama> <x> <y> <derajat> — pindah posisi tanpa meninggalkan garis
-geser () {
-  pena "$1" 1
-  ros2 service call "/$1/teleport_absolute" turtlesim/srv/TeleportAbsolute \
-    "{x: $2, y: $3, theta: $(rad $4)}"
-  pena "$1" 0
-}
-
-# bunuh <nama>
-bunuh () { ros2 service call /kill turtlesim/srv/Kill "{name: '$1'}"; }
+ros2 service call /spawn turtlesim/srv/Spawn "{x: 1.5, y: 5.5, theta: 0.0, name: 'turtle_merah'}"
+ros2 service call /spawn turtlesim/srv/Spawn "{x: 5.5, y: 5.5, theta: 0.0, name: 'turtle_hijau'}"
+ros2 service call /spawn turtlesim/srv/Spawn "{x: 5.5, y: 1.5, theta: 0.0, name: 'turtle_biru'}"
 ```
 
-Aktifkan di terminal 2:
+Lalu atur warna dan lebar pena masing-masing. Field `off: 0` berarti pena menyala, dan nilai warna bergerak dari 0 sampai 255:
 
 ```bash
-source ~/ros2-latihan/servis.sh
-```
-
-### C. Tugas 2 — Tiga kura-kura, tiga warna
-
-Kanvas turtlesim berukuran sekitar 11 x 11 meter dengan titik asal di kiri bawah, jadi angka 0 sampai 11 selalu aman dipakai.
-
-```bash
-spawn 1.5 5.5 0 "turtle_merah"
-spawn 5.5 5.5 0 "turtle_hijau"
-spawn 5.5 1.5 0 "turtle_biru"
-
-warna turtle_merah 255  0   0 3
-warna turtle_hijau 0  200   0 3
-warna turtle_biru  0   80 255 3
+ros2 service call /turtle_merah/set_pen turtlesim/srv/SetPen "{r: 255, g: 0, b: 0, width: 3, off: 0}"
+ros2 service call /turtle_hijau/set_pen turtlesim/srv/SetPen "{r: 0, g: 200, b: 0, width: 3, off: 0}"
+ros2 service call /turtle_biru/set_pen turtlesim/srv/SetPen "{r: 0, g: 80, b: 255, width: 3, off: 0}"
 ```
 
 Cek tiga hal berikut:
@@ -622,43 +601,57 @@ ros2 topic list -t | grep turtle_
 ros2 service call /spawn turtlesim/srv/Spawn "{x: 3.0, y: 3.0, theta: 0.0, name: 'turtle_merah'}"
 ```
 
-Server menolak permintaan itu dan tidak ada kura-kura baru yang muncul. Bandingkan dengan `name: ''`, yang membuat server memberi nama otomatis seperti `turtle4`. Service yang gagal bukan berarti sistem berhenti: pemanggil hanya perlu membaca response atau pesan errornya.
+Server menolak permintaan itu dan tidak ada kura-kura baru yang muncul. Bandingkan dengan nama kosong, yang membuat server memberi nama otomatis seperti `turtle4`. Service yang gagal bukan berarti sistem berhenti: pemanggil hanya perlu membaca response atau pesan errornya.
 
-**Contoh — teleport dengan pena menyala.** Untuk melihat kenapa `geser` diperlukan, pindahkan kura-kura tanpa mematikan pena lebih dulu:
+### C. Contoh teleport dengan pena menyala
+
+Untuk berpindah posisi tanpa meninggalkan garis, pena harus dimatikan lebih dulu, baru dinyalakan lagi setelah teleport selesai. Perhatikan bahwa pemanggilan `{off: 1}` tidak mengubah warna dan lebar yang sudah disetel sebelumnya:
 
 ```bash
+ros2 service call /turtle_merah/set_pen turtlesim/srv/SetPen "{off: 1}"
 ros2 service call /turtle_merah/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 8.5, y: 1.5, theta: 0.0}"
+ros2 service call /turtle_merah/set_pen turtlesim/srv/SetPen "{off: 0}"
 ```
 
-Kanvas kini berisi garis panjang yang menghubungkan posisi lama dan posisi baru. Teleport memindahkan kura-kura secara instan, tanpa membuat kura-kura berjalan melewati lintasan itu, sehingga garis antara dua titik tetap tergambar selama pena menyala. Bandingkan dengan cara yang benar:
+Sekarang bandingkan dengan teleport saat pena masih menyala:
 
 ```bash
-geser turtle_merah 1.5 5.5 0
+ros2 service call /turtle_merah/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 1.5, y: 5.5, theta: 0.0}"
 ```
 
-**Tantangan 2 — Kreasikan empat warna.** Tambahkan satu kura-kura lagi dengan warna kuning, lalu kembalikan kura-kura itu ke tengah kanvas tanpa meninggalkan garis sama sekali.
+Kanvas kini berisi garis panjang yang menghubungkan posisi lama dan posisi baru. Teleport memindahkan kura-kura secara instan, tanpa membuat kura-kura berjalan melewati lintasan itu, sehingga garis antara dua titik tetap tergambar selama pena menyala. Kembalikan kura-kura ke posisi semula memakai urutan tiga perintah yang benar.
 
 ### D. Tugas 3 — Menulis dengan tiga warna
 
-Gunakan `maju`, `putar`, dan `gerak` dari `pola.sh` (hands-on topic) lalu gambarkan satu huruf per kura-kura. Susun agar ketiganya membentuk satu tulisan:
+Kura-kura digerakkan lewat topic, sama seperti pada hands-on topic. Bedanya hanya nama topic yang dipakai: setiap kura-kura punya topic perintahnya sendiri, yaitu `/turtle_merah/cmd_vel`, `/turtle_hijau/cmd_vel`, dan `/turtle_biru/cmd_vel`.
+
+Contoh satu gerakan kura-kura merah:
+
+```bash
+ros2 topic pub -r 20 --print 0 --times 20 /turtle_merah/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
+ros2 topic pub --once /turtle_merah/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+```
+
+Susun tiga kura-kura itu menjadi satu tulisan dengan aturan berikut:
 
 1. Kura-kura merah menggambar huruf pertama, hijau huruf kedua, biru huruf ketiga.
 2. Setiap kura-kura digerakkan dalam wilayahnya sendiri, jadi tidak saling menimpa.
-3. Setelah selesai, pindahkan semua kura-kura ke barisan bawah dengan `geser`, lalu lihat tulisan dari jauh.
+3. Huruf kedua dan ketiga dipindahkan dulu ke titik awal yang jauh dari huruf pertama, yaitu memakai tiga perintah set_pen dan teleport pada bagian C.
+4. Setelah selesai, pindahkan semua kura-kura ke barisan bawah dengan pola yang sama, lalu lihat tulisan dari jauh.
 
 ![Hasil tiga kura-kura berwarna yang menggambar satu tulisan, masing-masing dengan lebar garis berbeda](images/20-service-hasil-tiga-kura-kura.svg)
 
-### E. Tugas 4 — Kebersihan dan penghapusan kura-kura
+### E. Tugas 4 — Menghapus kura-kura yang tidak dipakai
 
 ```bash
-bunuh turtle_hijau
-ros2 service list -t | grep turtle_hijau   # tidak ada hasil
-ros2 topic list -t | grep turtle_hijau     # tidak ada hasil
+ros2 service call /kill turtlesim/srv/Kill "{name: 'turtle_hijau'}"
+ros2 service list -t | grep turtle_hijau
+ros2 topic list -t | grep turtle_hijau
 ```
 
-Menghapus satu entitas di turtlesim menghapus seluruh *"dunia"* milik kura-kura itu: topic `/turtleN/pose`, topic `/turtleN/color_sensor`, serta service `set_pen`, `teleport_relative`, dan `teleport_absolute`. Ini pelajaran penting untuk sistem robot nyata, karena node yang mempublikasikan ke kanal kura-kura yang sudah dihapus akan menerima error dan harus tahu cara menanganinya.
+Kedua perintah terakhir tidak menghasilkan apa pun. Menghapus satu entitas di turtlesim menghapus seluruh *"dunia"* milik kura-kura itu: topic `/turtleN/pose`, topic `/turtleN/color_sensor`, serta service `set_pen`, `teleport_relative`, dan `teleport_absolute`. Ini pelajaran penting untuk sistem robot nyata, karena node yang mempublikasikan ke kanal kura-kura yang sudah dihapus akan menerima error dan harus tahu cara menanganinya.
 
-**Tugas 5 — Mengukur respons dan memeriksa penanganan error.**
+### F. Tugas 5 — Mengukur respons dan memeriksa penanganan error
 
 ```bash
 time ros2 service call /clear std_srvs/srv/Empty
@@ -672,9 +665,9 @@ ros2 service call /tidak_ada std_srvs/srv/Empty
 
 Perintah kedua tidak langsung error, melainkan menampilkan `waiting for service to become available...` lalu **berhenti di situ** sampai kita menekan `Ctrl+C`. Inilah karakter service: pemanggil selalu menunggu jawaban. Pada robot sungguhan, bayangkan kita sedang menunggu node navigasi yang belum siap; menunggu tanpa batas waktu adalah sumber *hang* yang harus dihindari. Pola yang umum dipakai adalah memberi batas waktu pada panggilan dan menyiapkan tindakan setelah gagal.
 
-Dengan `rqt` (Plugins > Services > Service Caller), ulangi langkah `spawn`, `warna`, dan `bunuh` lewat jendela grafis. Hasilnya sama, hanya cara berbeda memanggil server yang sama.
+Dengan `rqt` (Plugins > Services > Service Caller), ulangi langkah spawn, set_pen, dan kill lewat jendela grafis. Hasilnya sama, hanya cara berbeda memanggil server yang sama.
 
-### F. Cek pemahaman
+### G. Cek pemahaman
 
 1. Apa yang terjadi pada kura-kura dan pada kanvas setelah `/clear` dibanding `/reset`?
 2. Kenapa `spawn` mengembalikan nama, sementara `clear` tidak mengembalikan apa pun?
@@ -684,7 +677,7 @@ Dengan `rqt` (Plugins > Services > Service Caller), ulangi langkah `spawn`, `war
 > **Jawaban.**
 > 1. `/clear` hanya menghapus jejak garis; semua kura-kura tetap di posisi masing-masing. `/reset` menghapus jejak garis sekaligus membuang semua kura-kura hasil `/spawn`, lalu mengembalikan `turtle1` ke titik tengah dengan orientasi awal.
 > 2. Karena nama kura-kura baru bisa juga dibiarkan kosong dan ditentukan oleh server. Kembalian nama itu berguna bagi client: client bisa langsung memakai nama tersebut untuk memanggil `set_pen`, `teleport_absolute`, atau `kill` pada kura-kura yang baru dibuat. `clear` tidak menghasilkan apa pun, sehingga response kosong memang wajar.
-> 3. Client akan menunggu tanpa batas pesan `waiting for service to become available...`, karena tidak ada server yang bisa menjawab. Sebaliknya, jika publisher `/cmd_vel` dihentikan, subscriber kura-kura hanya akan diam setelah waktu henti perintah habis; tidak ada yang "menunggu", karena topic memang tidak punya konsep jawaban.
+> 3. Client akan menunggu tanpa batas dengan pesan `waiting for service to become available...`, karena tidak ada server yang bisa menjawab. Sebaliknya, jika publisher `/cmd_vel` dihentikan, subscriber kura-kura hanya akan diam setelah waktu henti perintah habis; tidak ada yang "menunggu", karena topic memang tidak punya konsep jawaban.
 > 4. Service, karena setiap penekanan tombol adalah satu peristiwa yang butuh satu jawaban tegas: warna sudah berhasil diubah atau gagal. Kalau memakai topic, client tidak akan pernah tahu apakah perintahnya diterima karena tidak ada respons balik.
 
 ## 6. Parameters
@@ -804,9 +797,11 @@ Selama putaran, nilai `remaining` terus turun sampai mendekati nol. Itulah feedb
 **Prasyarat.** `turtlesim_node` sudah berjalan dan kita sudah bisa menjalankan `ros2 action send_goal`.
 **Peralatan.** Tiga terminal. Terminal 1 menjalankan turtlesim, terminal 2 menjadi client action, terminal 3 mengamati.
 
+> **Cara memakai hands-on ini.** Semua perintah ditulis lengkap agar bisa disalin langsung dari halaman ini lalu ditempel apa adanya di terminal dengan `Ctrl+Shift+V`. Tidak ada skrip atau berkas tambahan yang perlu disiapkan.
+
 ### A. Membongkar satu nama action
 
-Mulai dari turtlesim yang baru, lalu di terminal 2:
+Mulai dari turtlesim yang baru, lalu di terminal kedua:
 
 ```bash
 ros2 action list -t
@@ -863,29 +858,44 @@ Goal finished with status: SUCCEEDED
 
 Kura-kura berputar dengan kecepatan tetap 1 rad/s, sehingga goal sebesar 90 derajat (±1,57 rad) selesai sekitar 1,6 detik.
 
-**Eksperimen 1 — Open loop versus closed loop.** Bandingkan langsung belok dari hands-on topic dengan belok dari action. Pastikan skrip `pola.sh` dan `servis.sh` dari hands-on sebelumnya masih aktif di terminal 2.
+### C. Eksperimen 1 — Open loop versus closed loop
+
+Siapkan posisi awal yang sama persis untuk kedua percobaan. Kembalikan kura-kura ke titik tengah kanvas dengan orientasi nol memakai tiga perintah service berikut:
 
 ```bash
-# 1. bersihkan dan mulai dari titik yang sama
-bersih
-geser turtle1 5.5 5.5 0
+ros2 service call /clear std_srvs/srv/Empty
+ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{off: 1}"
+ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 5.5, y: 5.5, theta: 0.0}"
+ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{off: 0}"
+```
 
-# 2. catat orientasi awal
+Catat orientasi awal:
+
+```bash
 ros2 topic echo /turtle1/pose --field theta --once
+```
 
-# 3. belok open loop (memakai perkiraan durasi), lalu catat hasilnya
-putar 90
+Lalu berputar dengan cara open loop, yaitu memakai perkiraan durasi seperti pada hands-on topic, dan catat lagi orientasinya:
+
+```bash
+ros2 topic pub -r 20 --print 0 --times 21 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 1.5}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
 ros2 topic echo /turtle1/pose --field theta --once
+```
 
-# 4. ulangi dengan action, dari posisi yang sama
-geser turtle1 5.5 5.5 0
+Ulangi posisi awal yang sama, kali ini berputar memakai action:
+
+```bash
+ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{off: 1}"
+ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 5.5, y: 5.5, theta: 0.0}"
+ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{off: 0}"
 ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: 1.5708}"
 ros2 topic echo /turtle1/pose --field theta --once
 ```
 
-Selisih orientasi pada langkah 3 biasanya beberapa derajat, sedangkan pada langkah 4 tidak lebih dari 0,02 rad, karena turtlesim terus memeriksa selisih orientasinya dan baru menyatakan `SUCCEEDED` saat selisih itu turun di bawah ambang 0,02 rad. Inilah alasan robot sungguhan lebih memilih action untuk berputar ke sudut tertentu: client tidak perlu menebak berapa lama harus menunggu.
+Selisih orientasi pada percobaan open loop biasanya beberapa derajat, sedangkan pada percobaan action tidak lebih dari 0,02 rad, karena turtlesim terus memeriksa selisih orientasinya dan baru menyatakan `SUCCEEDED` saat selisih itu turun di bawah ambang 0,02 rad. Inilah alasan robot sungguhan lebih memilih action untuk berputar ke sudut tertentu: client tidak perlu menebak berapa lama harus menunggu.
 
-### C. Tugas 2 — Melihat feedback
+### D. Tugas 2 — Melihat feedback
 
 Kirim goal sebesar putaran penuh agar sempat mengamati:
 
@@ -893,7 +903,7 @@ Kirim goal sebesar putaran penuh agar sempat mengamati:
 ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: 3.14}" --feedback
 ```
 
-Nilai `remaining` turun dari 3,14 menuju nol, dan setiap beberapa baris terminal juga mencetak `Result` beserta status akhirnya. Selama perintah itu berjalan, terminal 3 bisa melihat kanal yang sama secara mentah:
+Nilai `remaining` turun dari 3,14 menuju nol, dan di akhir terminal mencetak `Result` beserta status akhirnya. Selama perintah itu berjalan, terminal ketiga bisa melihat kanal yang sama secara mentah:
 
 ```bash
 ros2 topic echo /turtle1/rotate_absolute/_action/feedback
@@ -917,13 +927,13 @@ Isinya berupa larik berisi `status_list`, dan setiap elemen punya `status` berup
 | 3 | `STATUS_CANCELING` | Permintaan batal diterima, sedang menghentikan |
 | 4 | `STATUS_SUCCEEDED` | Berhasil |
 | 5 | `STATUS_CANCELED` | Dibatalkan atas permintaan client |
-| 6 | `STATUS_ABORTED` | Gagal dibatalkan, dihentikan server |
+| 6 | `STATUS_ABORTED` | Dihentikan server, bukan atas permintaan client |
 
-Perhatikan bahwa saat goal berjalan, angka 2 muncul berulang kali. Inilah bukti bahwa client tahu secara persis task-nya sedang dikerjakan, bukan sekadar menunggu jawaban.
+Perhatikan bahwa saat goal berjalan, angka 2 muncul berulang kali. Inilah bukti bahwa client tahu secara persis tugasnya sedang dikerjakan, bukan sekadar menunggu jawaban.
 
 ![Keluaran terminal send_goal dengan feedback yang menurun dan status akhir](images/22-action-feedback-terminal.svg)
 
-### D. Tugas 3 — Membatalkan di tengah jalan
+### E. Tugas 3 — Membatalkan di tengah jalan
 
 Jalankan perintah berikut, lalu tekan `Ctrl+C` ketika `remaining` masih jauh dari nol:
 
@@ -938,7 +948,7 @@ Urutan yang terjadi:
 3. Terminal mencetak `Goal finished with status: CANCELED`.
 4. Tekan `Ctrl+C` sekali lagi untuk menutup perintah.
 
-Di terminal 3, topic status memperlihatkan perpindahan `2` (executing), `3` (canceling), lalu `5` (canceled).
+Di terminal ketiga, topic status memperlihatkan perpindahan angka 2 (executing), 3 (canceling), lalu 5 (canceled).
 
 Inilah pembeda utama dari service: pada service kita hanya bisa menunggu, sedangkan pada action kita bisa berhenti di tengah jalan dan tahu persis bahwa tugas itu **dibatalkan**, bukan gagal dan bukan berhasil.
 
@@ -950,15 +960,15 @@ ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "
 
 Client berhenti menunggu setelah 1 detik dan mencetak `Timed out waiting for result after 1 seconds.`, tetapi kura-kura **tetap berputar sampai selesai**. Bandingkan dengan `Ctrl+C`: membatalkan selalu berarti client mengirim permintaan cancel, sedangkan kehabisan waktu hanya memutuskan client untuk tidak menunggu lagi.
 
-### E. Tugas 4 — Dua jebakan yang perlu diketahui
+### F. Tugas 4 — Dua jebakan yang perlu diketahui
 
-**Jebakan 1 — Goal kedua datang sebelum goal pertama selesai.** Kirim goal 3,14 rad, lalu sebelum selesai kirim goal 1,57 rad:
+**Jebakan 1 — Goal kedua datang sebelum goal pertama selesai.** Jalankan goal besar di terminal kedua:
 
 ```bash
 ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: 3.14}" --feedback
 ```
 
-Di terminal 3 kirim:
+Sebelum goal itu selesai, kirim goal lain dari terminal ketiga:
 
 ```bash
 ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: 1.5708}"
@@ -966,43 +976,57 @@ ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "
 
 Goal yang pertama berstatus `ABORTED`, bukan `CANCELED`. Status `ABORTED` berarti server menghentikan tugas atas keputusannya sendiri. Kura-kura langsung berputar menuju 90 derajat.
 
-**Jebakan 2 — Perintah kecepatan datang saat goal berjalan.** Kerjakan action sampai selesai, lalu jalankan perintah berikut bersamaan dengan goal yang sedang berjalan:
+**Jebakan 2 — Perintah kecepatan datang saat goal berjalan.** Jalankan goal di terminal kedua:
 
 ```bash
 ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: 3.14}" --feedback
 ```
 
-Di terminal 3:
+Lalu kirim perintah kecepatan dari terminal ketiga:
 
 ```bash
 ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
 ```
 
-Goal langsung berstatus `ABORTED` dan turtlesim mencetak peringatan `Velocity command received during rotation goal. Aborting goal`. Peringatan yang muncul di terminal 1 adalah pengingat bahwa **hanya ada satu sumber perintah gerak** yang boleh aktif. Pada robot sungguhan, dua node yang sama-sama mengirim kecepatan membuat motor bergetar atau berputar ke arah yang tidak terduga. Praktisnya: biarkan action selesai, baru kirim perintah topik.
+Goal langsung berstatus `ABORTED` dan turtlesim mencetak peringatan `Velocity command received during rotation goal. Aborting goal`. Peringatan yang muncul di terminal pertama adalah pengingat bahwa **hanya ada satu sumber perintah gerak** yang boleh aktif. Pada robot sungguhan, dua node yang sama-sama mengirim kecepatan membuat motor bergetar atau berputar ke arah yang tidak terduga. Praktisnya: biarkan action selesai, baru kirim perintah topik.
 
-### F. Tantangan
+### G. Tantangan
 
-**Tantangan 1 — Segitiga sama sisi.** Gambar segitiga dengan satu kura-kura, satu rusuk digambar memakai `gerak` dari `pola.sh`, dan tiap belok memakai action. Sudut belok segitiga sama sisi adalah 120 derajat, yaitu 2,0944 rad.
+**Tantangan 1 — Segitiga sama sisi.** Kembalikan kura-kura ke titik tengah bawah kanvas lebih dulu:
 
 ```bash
-bersih
-geser turtle1 5.5 1.5 0
-sudut=0
-for i in 1 2 3; do
-  gerak 1.5 0.0 1.2                                    # satu rusuk
-  sudut=$(awk "BEGIN{printf \"%.4f\", $sudut - 2.0944}")  # putar searah jarum jam
-  ros2 action send_goal /turtle1/rotate_absolute \
-    turtlesim/action/RotateAbsolute "{theta: $sudut}" > /dev/null
-done
+ros2 service call /clear std_srvs/srv/Empty
+ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{off: 1}"
+ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 5.5, y: 1.5, theta: 0.0}"
+ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{off: 0}"
+```
+
+Sudut belok segitiga sama sisi adalah 120 derajat, yaitu 2,0944 rad. Tiga belok pertama memakai arah berlawanan jarum jam, sehingga nilai `theta` dikurangi 2,0944 setiap kali. Jalankan baris demi baris dan amati apakah kura-kura kembali ke titik awal setelah belok ketiga:
+
+```bash
+# rusuk pertama
+ros2 topic pub -r 20 --print 0 --times 24 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: -2.0944}"
+
+# rusuk kedua, belok 120 derajat searah jarum jam lagi
+ros2 topic pub -r 20 --print 0 --times 24 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: -4.1888}"
+
+# rusuk ketiga, belok terakhir yang menutup segitiga tepat di titik awal
+ros2 topic pub -r 20 --print 0 --times 24 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}, angular: {z: 0.0}}"
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}, angular: {z: 0.0}}"
+ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: -6.2832}"
 ```
 
 Perhatikan bahwa `theta` boleh ditulis lebih kecil dari nol atau lebih besar dari 180 derajat. Server menormalikannya sendiri dan selalu memilih arah putaran terpendek.
 
-**Tantangan 2 — Bandingkan presisi.** Ubah skrip di atas menjadi persegi dengan memakai belok 90 derajat (1,5708 rad) dan empat rusuk. Ulangi Eksperimen 1 untuk kedua cara, lalu catat selisih orientasi awal dan akhir pada bangun yang sama.
+**Tantangan 2 — Bandingkan presisi.** Ulangi langkah pada tantangan 1 memakai belok 90 derajat, yaitu 1,5708 rad, dan lima rusuk. Catat selisih orientasi setelah bangun selesai untuk yang memakai action, lalu ulangi bangun yang sama memakai belok open loop dari hands-on topic dan bandingkan keduanya.
 
-**Tantangan 3 — Menutup dengan satu perintah.** Kumpulkan laporan singkat yang berisi: ID goal, jumlah baris feedback, nilai `delta`, status akhir, dan selisih orientasi awal terhadap orientasi akhir untuk belok open loop dan closed loop.
+**Tantangan 3 — Menutup dengan satu laporan.** Kumpulkan laporan singkat yang berisi: ID goal, jumlah baris feedback, nilai `delta`, status akhir, dan selisih orientasi awal terhadap orientasi akhir untuk belok open loop dan closed loop.
 
-### G. Cek pemahaman
+### H. Cek pemahaman
 
 1. Mengapa action tidak bisa disebut "topic yang lambat saja"?
 2. Apa bedanya membaca `Goal accepted with ID` dengan membaca `Result` pada terminal?
@@ -1010,7 +1034,7 @@ Perhatikan bahwa `theta` boleh ditulis lebih kecil dari nol atau lebih besar dar
 4. Mengapa turtlesim menolak perintah `cmd_vel` yang datang saat rotasi sedang berjalan, dan apa akibatnya kalau aturan itu diabaikan pada robot sungguhan?
 
 > **Jawaban.**
-> 1. Karena action membawa identitas goal, status yang bisa dipantau, dan jalur pembatalan. Topic hanya mengirim pesan tanpa identitas dan tanpa jawaban, sehingga mustahil bekannt apakah sebuah tugas yang sedang berjalan masih berjalan atau sudah selesai.
+> 1. Karena action membawa identitas goal, status yang bisa dipantau, dan jalur pembatalan. Topic hanya mengirim pesan tanpa identitas dan tanpa jawaban, sehingga mustahil diketahui apakah sebuah tugas yang sedang berjalan masih berjalan atau sudah selesai.
 > 2. `Goal accepted with ID` adalah konfirmasi server bahwa tugas diterima dan mulai dikerjakan, sedangkan `Result` adalah jawaban atas tugas itu beserta status akhirnya. Keduanya terpisah karena ada jeda cukup panjang di antaranya, dan pada jeda itulah feedback terus mengalir.
 > 3. Goal-nya dibatalkan. `send_goal` memasang penangkap `Ctrl+C` yang mengirim permintaan cancel, sehingga kura-kura berhenti dan statusnya menjadi `CANCELED`. Tanpa penangkap itu, goal akan tetap berjalan di server sampai selesai.
 > 4. Karena turtlesim hanya mengizinkan satu sumber perintah gerak pada satu waktu. Kalau aturan itu diabaikan, node-node pengirim perintah akan saling menimpa, sehingga arah dan kecepatan robot menjadi tidak dapat diprediksi, dan pengaman seperti tombol emergency stop ikut gagal bekerja karena tidak tahu perintah mana yang harus dihentikan.
@@ -1072,13 +1096,13 @@ Catatan untuk tim dokumentasi. Sembilan gambar di bawah dipakai pada tiga hands-
 | File | Dipakai di | Isi gambar yang diharapkan |
 | --- | --- | --- |
 | `images/15-topic-alur-publish.svg` | Hands-on 1, bagian A | Diagram tiga kotak: terminal publisher mengirim `geometry_msgs/msg/Twist` ke topic `/turtle1/cmd_vel`, lalu ke node `/turtlesim` yang menggerakkan kura-kura. Panah satu arah, labeli jumlah publisher dan subscriber. |
-| `images/16-topic-hasil-pola.svg` | Hands-on 1, bagian C | Empat panel hasil turtlesim: lingkaran penuh, setengah lingkaran, persegi, dan zigzag. Tandai ukuran kanvas dengan titik asal di kiri bawah agar angka koordinat pada challenge mudah dipahami. |
-| `images/17-topic-dual-publisher.svg` | Hands-on 1, bagian D | Dua publisher menulis ke topic yang sama, panah kedua publisher bertemu di satu subscriber. Tuliskan bahwa pesan terakhir yang tiba yang dipakai. |
+| `images/16-topic-hasil-pola.svg` | Hands-on 1, bagian D | Empat panel hasil turtlesim: lingkaran penuh, setengah lingkaran, persegi, dan zigzag. Tandai ukuran kanvas dengan titik asal di kiri bawah agar angka koordinat pada tantangan mudah dipahami. |
+| `images/17-topic-dual-publisher.svg` | Hands-on 1, bagian E | Dua publisher menulis ke topic yang sama, panah kedua publisher bertemu di satu subscriber. Tuliskan bahwa pesan terakhir yang tiba yang dipakai. |
 | `images/18-service-anatomi.svg` | Hands-on 2, bagian A | Diagram client dan server bertukar dua arah: panah request ke kanan, panah response ke kiri. Beri contoh `Spawn`: request berisi `x`, `y`, `theta`, `name`, response berisi `name`. |
 | `images/19-service-daftar-turtlesim.svg` | Hands-on 2, bagian A | Tangkapan layar terminal `ros2 service list -t` dengan highlight enam service turtlesim, dikelompokkan menurut ada-tidaknya request dan response. |
-| `images/20-service-hasil-tiga-kura-kura.svg` | Hands-on 2, bagian D | Kanvas turtlesim berisi tiga kura-kura yang menggambar satu tulisan, masing-masing berbeda warna dan lebar garis. |
+| `images/20-service-hasil-tiga-kura-kura.svg` | Hands-on 2, bagian D | Kanvas turtlesim berisi tiga kura-kura yang menggambar satu tulisan, masing-masing dengan warna dan lebar garis berbeda. |
 | `images/21-action-anatomi.svg` | Hands-on 3, bagian A | Diagram alur action: goal dikirim client, server mengirim feedback berulang selama bekerja, cancel dapat menghentikan, lalu result dikirim saat selesai. |
-| `images/22-action-feedback-terminal.svg` | Hands-on 3, bagian C | Tangkapan layar terminal `ros2 action send_goal --feedback` dengan baris `remaining` menurun dan dua baris akhir `Result` serta `Goal finished with status`. |
+| `images/22-action-feedback-terminal.svg` | Hands-on 3, bagian D | Tangkapan layar terminal `ros2 action send_goal --feedback` dengan baris `remaining` menurun dan dua baris akhir `Result` serta `Goal finished with status`. |
 | `images/23-action-topik-tersembunyi.svg` | Hands-on 3, bagian A | Tangkapan layar keluaran `ros2 topic list -t` dan `ros2 service list -t` yang disaring `rotate_absolute`, menunjukkan nama `_action/goal`, `_action/cancel`, `_action/result`, `_action/status`, dan `_action/feedback`. |
 
 Semua tangkapan layar sebaiknya diambil dari ROS 2 Humble di Ubuntu, dengan ukuran jendela terminal yang sama supaya terlihat seragam.
