@@ -525,7 +525,7 @@ public:
       node_->create_subscription<geometry_msgs::msg::Twist>(
         "/cmd_vel",
         rclcpp::QoS(10),
-        [this](geometry_msgs::msg::Twist::ConstSharedPtr msg)
+        geometry_msgs::msg::Twist::ConstSharedPtr msg
         {
           if (
             !std::isfinite(msg->linear.x) ||
@@ -537,107 +537,111 @@ public:
           }
 
           command_ = *msg;
-          last_command_ti*e_ = wb_robot_get_time();
-        *);
+          last_command_time_ = wb_robot_get_time();
+        });
 
     odom_pub_ =
-      node_->c*eate_publisher<nav_msgs::msg::Odom*try>(
+      node_->create_publisher<nav_msgs::msg::Odometry>(
         "/odom",
-        rcl*pp::QoS(10));
+        rclcpp::QoS(10));
 
-    tf_broadcaster_*=
-      std::make_unique<tf2_ros::*ransformBroadcaster>(node_);
+    tf_broadcaster_ =
+      std::make_unique<tf2_ros::TransformBroadcaster>(node_);
 
-    *CLCPP_INFO(
-      node_->get_logge*(),
+    RCLCPP_INFO(
+      node_->get_logger(),
       "Driver C++ siap.");
-  }*
+  }
+
   void step() override
   {
-    co*st double sim_time = wb_robot_get_*ime();
+    const double sim_time = wb_robot_get_time();
 
-    double v = command_.li*ear.x;
-    double w = command_.ang*lar.z;
+    double v = command_.linear.x;
+    double w = command_.angular.z;
 
-    const double command_a*e =
-      sim_time - last_command_*ime_;
+    const double command_age =
+      sim_time - last_command_time_;
 
-    // Timeout menggunakan *aktu simulasi.
+    // Timeout menggunakan waktu simulasi.
     if (
-      last*command_time_ < 0.0 ||
-      comma*d_age < 0.0 ||
-      command_age >*command_timeout_)
+      last_command_time_ < 0.0 ||
+      command_age < 0.0 ||
+      command_age > command_timeout_)
     {
-      v = *.0;
+      v = 0.0;
       w = 0.0;
     }
 
-    doub*e left_speed =
-      (v - w * whee*_separation_ / 2.0) / wheel_radius*;
+    double left_speed =
+      (v - w * wheel_separation_ / 2.0) / wheel_radius_;
 
     double right_speed =
-      *v + w * wheel_separation_ / 2.0) /*wheel_radius_;
+      (v + w * wheel_separation_ / 2.0) / wheel_radius_;
 
-    const double l*mit = std::min(
-      wb_motor_get*max_velocity(left_motor_),
-      w*_motor_get_max_velocity(right_moto*_));
+    const double limit = std::min(
+      wb_motor_get_max_velocity(left_motor_),
+      wb_motor_get_max_velocity(right_motor_));
 
-    const double peak = std:*max(
+    const double peak = std::max(
       std::abs(left_speed),
- *    std::abs(right_speed));
+      std::abs(right_speed));
 
-    /* Skala kedua roda bersama agar ras*o kecepatan terjaga.
-    if (limit*<= 0.0) {
+    // Skala kedua roda bersama agar rasio kecepatan terjaga.
+    if (limit <= 0.0) {
       left_speed = 0.0;
-*     right_speed = 0.0;
-    } else*if (peak > limit) {
-      const do*ble scale = limit / peak;
-      le*t_speed *= scale;
-      right_spee* *= scale;
+      right_speed = 0.0;
+    } else if (peak > limit) {
+      const double scale = limit / peak;
+
+      left_speed *= scale;
+      right_speed *= scale;
     }
 
-    wb_motor_set*velocity(left_motor_, left_speed);*    wb_motor_set_velocity(right_mo*or_, right_speed);
+    wb_motor_set_velocity(left_motor_, left_speed);
+    wb_motor_set_velocity(right_motor_, right_speed);
 
-    const doub*e left =
-      wb_position_sensor_*et_value(left_sensor_);
+    const double left =
+      wb_position_sensor_get_value(left_sensor_);
 
-    const*double right =
-      wb_position_s*nsor_get_value(right_sensor_);
+    const double right =
+      wb_position_sensor_get_value(right_sensor_);
 
-  * if (
-      !std::isfinite(left) |*
+    if (
+      !std::isfinite(left) ||
       !std::isfinite(right))
-    *
+    {
       return;
     }
 
-    // Sampe* pertama menjadi acuan encoder dan*waktu.
+    // Sampel pertama menjadi acuan encoder dan waktu.
     if (!initialized_) {
-  *   previous_left_ = left;
-      pr*vious_right_ = right;
-      previo*s_time_ = sim_time;
-      initiali*ed_ = true;
+      previous_left_ = left;
+      previous_right_ = right;
+      previous_time_ = sim_time;
+
+      initialized_ = true;
       return;
     }
 
- *  const double dt = sim_time - pre*ious_time_;
+    const double dt = sim_time - previous_time_;
 
     if (dt <= 0.0) {
-*     previous_left_ = left;
-      *revious_right_ = right;
-      prev*ous_time_ = sim_time;
-      return*
+      previous_left_ = left;
+      previous_right_ = right;
+      previous_time_ = sim_time;
+      return;
     }
 
     const double dl =
-    * wheel_radius_ * (left - previous_*eft_);
+      wheel_radius_ * (left - previous_left_);
 
     const double dr =
-    * wheel_radius_ * (right - previous*right_);
+      wheel_radius_ * (right - previous_right_);
 
-    previous_left_ = lef*;
+    previous_left_ = left;
     previous_right_ = right;
-   *previous_time_ = sim_time;
+    previous_time_ = sim_time;
 
     const double ds = (dr + dl) / 2.0;
 
@@ -659,7 +663,7 @@ public:
 
     nav_msgs::msg::Odometry odom;
 
-    odom.header.stamp = stamp.to_msg();
+    odom.header.stamp = stamp;
     odom.header.frame_id = "odom";
     odom.child_frame_id = "base_link";
 
