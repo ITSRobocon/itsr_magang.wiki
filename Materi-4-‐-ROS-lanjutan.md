@@ -829,14 +829,6 @@ Di Turtlesim kamu sudah menulis siklus kerja robot yang lengkap: **baca data →
 
 ![Dua Turtlesim dijalankan satu launch file](images/m4-launch-multisim.png)
 
-### Persiapan sebelum lanjut
-
-Pastikan kamu sudah bisa:
-
-- [ ] Menjalankan `circle_driver` dan `go_to_goal` sampai kura-kura bergerak sesuai harapan.
-- [ ] Menjelaskan enam bagian node pada 3.5 tanpa melihat catatan.
-- [ ] Menjalankan `colcon build` dan `ros2 run` tanpa bantuan, dan membaca pesan error pertama saat build gagal.
-- [ ] Menjelaskan apa itu topic, publisher, dan subscriber dengan kata-katamu sendiri.
 
 > Kode `go_to_goal` bukan hanya latihan Turtlesim. Logika proporsionalnya (hitung selisih sudut, putar, lalu maju) bisa dipakai ulang pada robot di simulasi dengan mengganti sumber posisi dari `Pose` menjadi odometri.
 
