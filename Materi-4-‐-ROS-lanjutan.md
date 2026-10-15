@@ -5,8 +5,7 @@
 Di Materi 3 kita sudah memakai node dan topic bawaan lewat terminal. Materi ini mengajak kamu menulis node sendiri dengan C++: mulai dari publisher dan subscriber paling sederhana, lalu dipakai untuk mengendalikan kura-kura di Turtlesim.
 
 > **Syarat:** ROS 2 Humble dan Turtlesim sudah terpasang (lihat Materi 3), serta kamu sudah paham class di C++ (lihat Materi 1). Setiap terminal baru harus menjalankan `source /opt/ros/humble/setup.bash` lebih dulu.
->
-> **Catatan pengujian:** kode `talker` dan `listener` identik dengan contoh resmi ROS 2 Humble. Kode di Bagian B (`circle_driver`, `pose_listener`, `go_to_goal`) ditulis untuk modul ini dan belum diuji melalui build pada perangkat pengguna. Jika ada error, bandingkan dengan bagian Troubleshooting.
+
 
 ## Daftar Isi
 1. [Tujuan Pembelajaran](#1-tujuan-pembelajaran)
