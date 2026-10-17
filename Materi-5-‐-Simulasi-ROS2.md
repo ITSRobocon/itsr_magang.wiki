@@ -18,7 +18,7 @@ Modul ini membahas simulasi ROS 2 Humble menggunakan Webots dan RViz secara bert
 
 ## Daftar Isi
 
-#1-tujuan-pembelajaran
+1. #1-tujuan-pembelajaran
 2. #2-arsitektur-sistem
 3. #3-konsep-dasar-ros-2
 4. #4-persiapan-lingkungan
