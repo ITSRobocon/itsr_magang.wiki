@@ -525,7 +525,7 @@ public:
       node_->create_subscription<geometry_msgs::msg::Twist>(
         "/cmd_vel",
         rclcpp::QoS(10),
-        geometry_msgs::msg::Twist::ConstSharedPtr msg
+        [this](geometry_msgs::msg::Twist::ConstSharedPtr msg)
         {
           if (
             !std::isfinite(msg->linear.x) ||
