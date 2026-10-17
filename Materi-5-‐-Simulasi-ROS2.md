@@ -18,28 +18,29 @@ Modul ini membahas simulasi ROS 2 Humble menggunakan Webots dan RViz secara bert
 
 ## Daftar Isi
 
-1. [Tujuan pembelajaran] (#1-tujuan-pembelajaran)
-2. #2-arsitektur-sistem
-3. #3-konsep-dasar-ros-2
-4. #4-persiapan-lingkungan
-5. #5-workspace-dan-package
-6. #6-robot-webots
-7. #7-kinematika-differential-drive
-8. #8-plugin-driver-c
-9. #9-registrasi-plugin
-10. #10-model-visual-rviz
-11. #11-konfigurasi-build-tahap-pertama
-12. #12-launch-terintegrasi
-13. #13-checkpoint-pertama-build-dan-simulasi
-14. #14-kendali-melalui-terminal
-15. #15-visualisasi-di-rviz
-16. #16-node-pengirim-perintah-c
-17. #17-sensor-dan-obstacle-avoidance
-18. #18-troubleshooting
-19. #19-latihan-bertahap
-20. #20-batasan-dan-pengembangan
-21. #21-referensi
+## Daftar Isi
 
+1. [Tujuan Pembelajaran](#1-tujuan-pembelajaran)
+2. [Arsitektur Sistem](#2-arsitektur-sistem)
+3. [Konsep Dasar ROS 2](#3-konsep-dasar-ros-2)
+4. [Persiapan Lingkungan](#4-persiapan-lingkungan)
+5. [Workspace dan Package](#5-workspace-dan-package)
+6. [Robot Webots](#6-robot-webots)
+7. [Kinematika Differential Drive](#7-kinematika-differential-drive)
+8. [Plugin Driver C++](#8-plugin-driver-c)
+9. [Registrasi Plugin](#9-registrasi-plugin)
+10. [Model Visual RViz](#10-model-visual-rviz)
+11. [Konfigurasi Build Tahap Pertama](#11-konfigurasi-build-tahap-pertama)
+12. [Launch Terintegrasi](#12-launch-terintegrasi)
+13. [Checkpoint Pertama: Build dan Simulasi](#13-checkpoint-pertama-build-dan-simulasi)
+14. [Kendali Melalui Terminal](#14-kendali-melalui-terminal)
+15. [Visualisasi di RViz](#15-visualisasi-di-rviz)
+16. [Node Pengirim Perintah C++](#16-node-pengirim-perintah-c)
+17. [Sensor dan Obstacle Avoidance](#17-sensor-dan-obstacle-avoidance)
+18. [Troubleshooting](#18-troubleshooting)
+19. [Latihan Bertahap](#19-latihan-bertahap)
+20. [Batasan dan Pengembangan](#20-batasan-dan-pengembangan)
+21. [Referensi](#21-referensi)
 ---
 
 ## 1. Tujuan Pembelajaran
