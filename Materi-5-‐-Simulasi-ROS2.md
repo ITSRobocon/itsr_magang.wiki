@@ -1,41 +1,44 @@
 # Simulasi ROS 2 Humble Menggunakan Webots dan RViz dengan C++
 
-Modul ini membahas simulasi ROS 2 Humble menggunakan Webots dan RViz secara bertahap, mulai dari arsitektur sistem, kontrol motor, pembacaan encoder, perhitungan odometri, hingga visualisasi robot.
+Modul ini membahas simulasi ROS 2 Humble menggunakan Webots dan RViz secara bertahap, mulai dari komunikasi ROS, kontrol motor, pembacaan encoder, odometri, hingga visualisasi robot.
 
-**Lingkup praktik:**
+## Lingkup Praktik
 
 - Ubuntu 22.04.
 - ROS 2 Humble.
 - Robot differential drive dua roda.
 - Plugin driver C++.
+- Odometri berdasarkan encoder.
+- Visualisasi menggunakan RViz.
 - Node pengirim perintah C++.
-- RViz untuk menampilkan estimasi gerak robot.
 
-> **Status pengujian:** kode merupakan contoh pembelajaran yang dikembangkan dari pola integrasi resmi. Kode belum dikompilasi atau dijalankan dalam lingkungan ROS/Webots. Model RViz sengaja disederhanakan.
+> **Status pengujian:** kode dalam modul merupakan contoh pembelajaran. Kode belum diuji build dan simulasi secara menyeluruh pada lingkungan ROS/Webots. Perbedaan versi package dan konfigurasi robot dapat memerlukan penyesuaian.
+
+> **Prinsip urutan praktik:** setiap checkpoint build hanya menggunakan file yang sudah dibuat pada bagian sebelumnya. Node `velocity_publisher` baru ditambahkan ke CMake setelah kode node tersebut selesai dibuat.
 
 ## Daftar Isi
 
-1. [Tujuan Pembelajaran](#1-tujuan-pembelajaran)
-2. [Arsitektur Sistem](#2-arsitektur-sistem)
-3. [Konsep Dasar ROS 2](#3-konsep-dasar-ros-2)
-4. [Persiapan Lingkungan](#4-persiapan-lingkungan)
-5. [Workspace dan Package](#5-workspace-dan-package)
-6. [Robot Webots](#6-robot-webots)
-7. [Kinematika Differential Drive](#7-kinematika-differential-drive)
-8. [Plugin Driver C++](#8-plugin-driver-c)
-9. [Registrasi Plugin](#9-registrasi-plugin)
-10. [Model Visual RViz](#10-model-visual-rviz)
-11. [Konfigurasi Build](#11-konfigurasi-build)
-12. [Launch Terintegrasi](#12-launch-terintegrasi)
-13. [Build dan Menjalankan Simulasi](#13-build-dan-menjalankan-simulasi)
-14. [Mengendalikan Robot](#14-mengendalikan-robot)
-15. [Visualisasi di RViz](#15-visualisasi-di-rviz)
-16. [Node Pengirim Perintah C++](#16-node-pengirim-perintah-c)
-17. [Sensor dan Obstacle Avoidance](#17-sensor-dan-obstacle-avoidance)
-18. [Troubleshooting](#18-troubleshooting)
-19. [Latihan Bertahap](#19-latihan-bertahap)
-20. [Batasan dan Pengembangan](#20-batasan-dan-pengembangan)
-21. [Referensi](#21-referensi)
+1. #1-tujuan-pembelajaran
+2. #2-arsitektur-sistem
+3. #3-konsep-dasar-ros-2
+4. #4-persiapan-lingkungan
+5. #5-workspace-dan-package
+6. #6-robot-webots
+7. #7-kinematika-differential-drive
+8. #8-plugin-driver-c
+9. #9-registrasi-plugin
+10. #10-model-visual-rviz
+11. #11-konfigurasi-build-tahap-pertama
+12. #12-launch-terintegrasi
+13. #13-checkpoint-pertama-build-dan-simulasi
+14. #14-kendali-melalui-terminal
+15. #15-visualisasi-di-rviz
+16. #16-node-pengirim-perintah-c
+17. #17-sensor-dan-obstacle-avoidance
+18. #18-troubleshooting
+19. #19-latihan-bertahap
+20. #20-batasan-dan-pengembangan
+21. #21-referensi
 
 ---
 
@@ -43,73 +46,76 @@ Modul ini membahas simulasi ROS 2 Humble menggunakan Webots dan RViz secara bert
 
 Setelah menyelesaikan modul, peserta diharapkan mampu:
 
-1. Menjelaskan perbedaan fungsi ROS 2, Webots, dan RViz.
+1. Menjelaskan fungsi ROS 2, Webots, dan RViz.
 2. Membuat package C++ menggunakan `ament_cmake`.
 3. Menghubungkan robot Webots dengan ROS 2.
-4. Menerima perintah `/cmd_vel` melalui plugin C++.
-5. Mengubah kecepatan robot menjadi kecepatan motor.
-6. Membaca posisi roda melalui encoder simulasi.
-7. Menghasilkan odometri dan transformasi koordinat.
-8. Menampilkan robot serta odometri di RViz.
+4. Mengendalikan robot melalui `/cmd_vel`.
+5. Mengubah kecepatan robot menjadi kecepatan roda.
+6. Membaca encoder roda.
+7. Menghasilkan odometri dan TF.
+8. Menampilkan estimasi gerak robot di RViz.
 9. Membuat node pengirim perintah C++.
-10. Memeriksa masalah secara sistematis.
+10. Melakukan debugging secara bertahap.
 
-### Tahapan Pembelajaran
+### Tahapan Praktik
 
-| Tahap | Fokus | Indikator Selesai |
+| Tahap | Komponen | Pengujian |
 |---|---|---|
-| 1 | Lingkungan kerja | ROS 2 dan Webots tersedia |
-| 2 | Dasar komunikasi | Memahami node, topic, publisher, dan subscriber |
-| 3 | Robot Webots | World dan perangkat robot dikenali |
-| 4 | Driver C++ | Robot menerima `/cmd_vel` |
-| 5 | Odometri | `/odom` dan TF dipublikasikan |
-| 6 | RViz | Model bergerak berdasarkan odometri |
-| 7 | Node C++ | Perintah gerak dikirim melalui node terpisah |
-| 8 | Pengembangan | Sensor dan perilaku otomatis |
+| 1 | Environment | ROS dan integrasi Webots tersedia |
+| 2 | World | Robot, motor, dan encoder sesuai |
+| 3 | Plugin driver | Build shared library |
+| 4 | Simulasi | World dan driver terhubung |
+| 5 | Kendali terminal | Robot merespons `/cmd_vel` |
+| 6 | Odometri dan RViz | Model bergerak berdasarkan encoder |
+| 7 | Publisher C++ | Node terpisah mengirim perintah |
+
+> Jangan melanjutkan ke tahap berikutnya jika checkpoint sebelumnya belum berhasil.
 
 ---
 
 ## 2. Arsitektur Sistem
 
-### 2.1 Peran Komponen
+### 2.1 Pembagian Tugas
 
-| Komponen | Peran |
+| Komponen | Tugas |
 |---|---|
-| ROS 2 | Komunikasi perintah dan data antarkomponen |
-| Webots | Simulasi lingkungan, fisika, sensor, dan aktuator |
-| `webots_ros2_driver` | Interface ROS 2 dengan robot Webots |
+| ROS 2 | Komunikasi perintah dan data |
+| Webots | Simulasi robot dan lingkungan |
+| `webots_ros2_driver` | Interface robot Webots dengan ROS 2 |
 | Plugin C++ | Kendali motor dan perhitungan odometri |
-| `robot_state_publisher` | Publikasi transformasi berdasarkan model URDF |
+| `robot_state_publisher` | Transformasi berdasarkan model URDF |
 | RViz | Visualisasi model dan data ROS |
 
-RViz bukan simulator fisika. Robot bergerak secara fisik di Webots, sedangkan RViz menampilkan model berdasarkan data dan transformasi yang diterima.
+Webots menjalankan simulasi fisika.
 
-### 2.2 Alur Praktik
+RViz menampilkan model dan data yang diterima dari ROS. RViz bukan pengganti simulator fisika.
+
+### 2.2 Alur Sistem
 
 ```text
-Terminal / node pengirim perintah C++
-                |
-                | /cmd_vel
-                v
-       Plugin driver C++
-                |
-                | Perintah motor
-                v
-         Robot di Webots
-                |
-                | Pembacaan encoder
-                v
-       Perhitungan odometri
-                |
-                +---- /odom
-                |
-                +---- TF: odom -> base_link
+Terminal / node publisher C++
+              |
+              | /cmd_vel
+              v
+      Plugin driver C++
+              |
+              | Perintah motor
+              v
+       Robot di Webots
+              |
+              | Encoder
+              v
+     Perhitungan odometri
+              |
+              +---- /odom
+              |
+              +---- TF: odom -> base_link
                               |
                               v
                             RViz
 ```
 
-> RViz tidak otomatis mengetahui posisi robot hanya karena Webots sudah terbuka. Dalam modul ini, posisi model berasal dari TF yang dihitung berdasarkan encoder.
+> RViz tidak otomatis mengetahui posisi robot di Webots. Pada modul ini, posisi model berasal dari odometri encoder dan TF.
 
 ---
 
@@ -117,38 +123,52 @@ Terminal / node pengirim perintah C++
 
 | Konsep | Penggunaan |
 |---|---|
-| Node | Komponen komunikasi ROS |
+| Node | Komponen program ROS |
 | Topic | Jalur pertukaran pesan |
 | Publisher | Mengirim pesan |
 | Subscriber | Menerima pesan |
 | Message | Struktur data pesan |
 | Parameter | Konfigurasi node |
-| Package | Unit organisasi kode dan konfigurasi |
-| Workspace | Direktori tempat package dibangun |
+| Package | Organisasi kode dan konfigurasi |
+| Workspace | Tempat package dibangun |
 | Launch | Menjalankan beberapa komponen bersama |
 
-Implementasi node C++ menggunakan library `rclcpp`.
+Implementasi C++ menggunakan `rclcpp`.
 
 ### Topic Utama
 
-| Topic | Data |
+| Topic | Fungsi |
 |---|---|
-| `/cmd_vel` | `geometry_msgs/msg/Twist` |
-| `/odom` | `nav_msgs/msg/Odometry` |
+| `/cmd_vel` | Perintah kecepatan |
+| `/odom` | Estimasi gerakan |
 | `/tf` | Transformasi dinamis |
 | `/tf_static` | Transformasi statis |
 | `/clock` | Waktu simulasi |
 | `/robot_description` | Deskripsi model robot |
 
-> `/cmd_vel` merupakan perintah kecepatan. `/odom` merupakan estimasi gerakan yang dihitung dari pembacaan encoder pada contoh ini.
+Pesan kendali:
+
+```text
+geometry_msgs/msg/Twist
+```
+
+Pesan odometri:
+
+```text
+nav_msgs/msg/Odometry
+```
+
+> `/cmd_vel` adalah perintah, bukan pengukuran. Pada contoh ini, `/odom` dihitung dari encoder, bukan dari integrasi `/cmd_vel`.
 
 ---
 
 ## 4. Persiapan Lingkungan
 
-### 4.1 ROS 2 Humble
+### 4.1 Instalasi ROS 2 Humble
 
-Jika ROS 2 belum terpasang, ikuti [panduan instalasi Ubuntu resmi](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html), termasuk konfigurasi repository dan pembaruan sistem.
+Jika ROS belum terpasang, ikuti [panduan instalasi ROS 2 Humble di Ubuntu](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html).
+
+Selesaikan konfigurasi repository dan pembaruan sistem sebelum memasang paket ROS.
 
 Setelah repository siap:
 
@@ -179,9 +199,11 @@ source /opt/ros/humble/setup.bash
 ros2 run demo_nodes_cpp listener
 ```
 
-Pastikan listener menerima pesan.
+**Checkpoint:** listener menerima pesan dari talker.
 
-### 4.3 Integrasi Webots dan Dependency
+Hentikan kedua program setelah pengujian.
+
+### 4.3 Dependency Praktik
 
 ```bash
 sudo apt install \
@@ -195,20 +217,11 @@ sudo apt install \
   ros-humble-nav-msgs
 ```
 
-Webots dapat dipasang secara manual. Interface juga menyediakan tawaran instalasi otomatis versi kompatibel jika Webots tidak ditemukan.
-
-Jika terdapat beberapa instalasi, periksa:
-
-```bash
-printenv ROS2_WEBOTS_HOME
-printenv WEBOTS_HOME
-```
-
-> Jangan mengarahkan variabel tersebut ke folder yang belum dipastikan benar.
+Webots dapat dipasang mengikuti [panduan integrasi Webots di Ubuntu](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Webots/Installation-Ubuntu.html).
 
 ### 4.4 Persiapan rosdep
 
-Jika `rosdep` belum pernah diinisialisasi:
+Jika belum pernah diinisialisasi:
 
 ```bash
 sudo rosdep init
@@ -220,7 +233,22 @@ Kemudian:
 rosdep update
 ```
 
-Jika konfigurasi rosdep sudah tersedia, tidak perlu mengulangi `sudo rosdep init`.
+Jika rosdep sudah diinisialisasi, tidak perlu mengulangi `sudo rosdep init`.
+
+### 4.5 Hindari Environment Workspace Lama
+
+Gunakan terminal yang tidak memuat workspace lama yang sudah dipindahkan atau dihapus.
+
+Jika muncul warning path lama, periksa konfigurasi shell:
+
+```bash
+grep -nE 'setup.bash|local_setup.bash' \
+  ~/.bashrc ~/.profile ~/.bash_profile 2>/dev/null
+```
+
+Periksa hasilnya dan komentari hanya baris yang mengarah ke workspace yang sudah tidak digunakan.
+
+> Jangan menghapus konfigurasi shell secara keseluruhan. Setelah memperbaiki konfigurasi, buka terminal baru.
 
 ---
 
@@ -253,20 +281,21 @@ ros2 pkg create webots_cpp_demo \
 Buat direktori tambahan:
 
 ```bash
-cd webots_cpp_demo
+cd ~/webots_cpp_ws/src/webots_cpp_demo
 
 mkdir -p src launch worlds resource urdf
 ```
 
-### 5.3 Struktur Akhir
+### 5.3 Struktur Tahap Pertama
+
+Sebelum build pertama, struktur yang disiapkan adalah:
 
 ```text
 webots_cpp_ws/
 └── src/
     └── webots_cpp_demo/
         ├── src/
-        │   ├── robot_driver.cpp
-        │   └── velocity_publisher.cpp
+        │   └── robot_driver.cpp
         ├── launch/
         │   └── simulation.launch.py
         ├── worlds/
@@ -280,31 +309,31 @@ webots_cpp_ws/
         └── package.xml
 ```
 
-> File `velocity_publisher.cpp` dibuat pada bagian 16. CMake lengkap pada bagian 11 sudah mencantumkan file tersebut. Selesaikan pembuatan seluruh file sebelum melakukan build.
+> Pada tahap pertama, `velocity_publisher.cpp` belum diperlukan dan belum dicantumkan dalam CMake.
 
-### 5.4 Mengapa Launch Masih Python?
+### 5.4 Mengapa Launch Menggunakan Python?
 
-Kode kontrol dan publisher menggunakan C++.
+Kontrol robot menggunakan C++.
 
-File Python hanya mengatur peluncuran Webots, driver, state publisher, dan RViz.
+Python hanya digunakan untuk konfigurasi peluncuran Webots, driver, state publisher, dan RViz.
 
 ---
 
 ## 6. Robot Webots
 
-### 6.1 Menggunakan World Resmi
+### 6.1 World Dasar
 
 Buka [tutorial dasar integrasi Webots](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.html).
 
-Unduh world melalui tautan **Download this world file**, lalu simpan sebagai:
+Unduh world melalui tautan **Download this world file**.
+
+Simpan sebagai:
 
 ```text
 ~/webots_cpp_ws/src/webots_cpp_demo/worlds/my_world.wbt
 ```
 
 ### 6.2 Nama Perangkat
-
-Contoh ini menggunakan:
 
 | Komponen | Nama |
 |---|---|
@@ -314,14 +343,14 @@ Contoh ini menggunakan:
 | Encoder kiri yang ditambahkan | `left wheel sensor` |
 | Encoder kanan yang ditambahkan | `right wheel sensor` |
 
-Dimensi robot contoh:
+Dimensi contoh:
 
 ```text
 Radius roda     = 0.025 m
 Jarak antarroda = 0.090 m
 ```
 
-> Nama dan dimensi harus disesuaikan jika menggunakan model robot lain.
+> Sesuaikan nama dan dimensi jika menggunakan robot lain.
 
 ### 6.3 Menambahkan Encoder
 
@@ -341,7 +370,7 @@ PositionSensor {
 }
 ```
 
-Contoh struktur perangkat joint kiri:
+Contoh struktur perangkat kiri:
 
 ```text
 device [
@@ -354,17 +383,15 @@ device [
 ]
 ```
 
-> Pertahankan properti motor yang sudah ada. Contoh di atas hanya memperlihatkan struktur penempatan perangkat, bukan pengganti seluruh konfigurasi joint.
+> Contoh tersebut hanya menunjukkan penempatan perangkat. Pertahankan properti motor dan konfigurasi joint yang sudah ada.
 
-Untuk joint rotasional, `PositionSensor` membaca posisi sudut dalam radian. Sensor harus diaktifkan dan pembacaan pertama tersedia setelah periode sampling pertama.
+### 6.4 Checklist World
 
-### 6.4 Checklist
-
-- [ ] Nama robot sesuai dengan launch.
-- [ ] Nama motor sesuai dengan kode.
-- [ ] Encoder ditambahkan pada joint yang benar.
-- [ ] Nama encoder sesuai dengan kode.
-- [ ] World disimpan.
+- [ ] Nama robot adalah `my_robot`.
+- [ ] Nama kedua motor sesuai.
+- [ ] Encoder berada pada joint roda yang benar.
+- [ ] Nama encoder sesuai.
+- [ ] World sudah disimpan.
 - [ ] Konfigurasi controller eksternal pada world contoh dipertahankan.
 
 ---
@@ -382,7 +409,7 @@ Untuk joint rotasional, `PositionSensor` membaca posisi sudut dalam radian. Sens
 | $\dot{\phi}_L$ | Kecepatan sudut roda kiri |
 | $\dot{\phi}_R$ | Kecepatan sudut roda kanan |
 
-### 7.2 Konversi Perintah Motor
+### 7.2 Perintah Motor
 
 $$
 \dot{\phi}_L = \frac{v-\omega L/2}{r}
@@ -391,13 +418,6 @@ $$
 $$
 \dot{\phi}_R = \frac{v+\omega L/2}{r}
 $$
-
-| Perintah | Respons Ideal |
-|---|---|
-| $v > 0,\ \omega = 0$ | Maju |
-| $v < 0,\ \omega = 0$ | Mundur |
-| $v = 0,\ \omega \neq 0$ | Berputar |
-| $v \neq 0,\ \omega \neq 0$ | Melengkung |
 
 ### 7.3 Odometri Encoder
 
@@ -433,26 +453,40 @@ $$
 \theta_{\text{baru}} = \theta+\Delta\theta
 $$
 
-> Odometri encoder merupakan estimasi, bukan ground truth. Putaran roda akibat slip atau saat robot tertahan dapat menghasilkan estimasi gerak yang berbeda dari gerak sebenarnya.
+> Odometri encoder adalah estimasi. Slip dan putaran roda ketika robot tertahan dapat menyebabkan perbedaan dengan gerakan sebenarnya.
 
 ---
 
 ## 8. Plugin Driver C++
 
-Plugin diturunkan dari `webots_ros2_driver::PluginInterface`.
+Plugin diturunkan dari:
 
-- `init()` menyiapkan perangkat dan komunikasi.
-- `step()` memperbarui motor dan odometri.
-- Plugin dimuat sebagai shared library.
-- Plugin tidak memiliki `main()`.
-- Plugin tidak memanggil `wb_robot_step()` sendiri.
+```cpp
+webots_ros2_driver::PluginInterface
+```
 
-### 8.1 `src/robot_driver.cpp`
+Fungsi utamanya:
+
+- `init()`: menyiapkan perangkat dan komunikasi.
+- `step()`: memperbarui motor dan odometri.
+
+Plugin tidak memiliki `main()` karena dimuat oleh driver sebagai shared library.
+
+### 8.1 Membuat Driver
+
+Buat:
+
+```text
+src/robot_driver.cpp
+```
+
+Isi:
 
 ```cpp
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <functional>
 #include <limits>
 #include <memory>
 #include <stdexcept>
@@ -525,20 +559,10 @@ public:
       node_->create_subscription<geometry_msgs::msg::Twist>(
         "/cmd_vel",
         rclcpp::QoS(10),
-        [this](geometry_msgs::msg::Twist::ConstSharedPtr msg)
-        {
-          if (
-            !std::isfinite(msg->linear.x) ||
-            !std::isfinite(msg->angular.z))
-          {
-            command_ = geometry_msgs::msg::Twist{};
-            last_command_time_ = wb_robot_get_time();
-            return;
-          }
-
-          command_ = *msg;
-          last_command_time_ = wb_robot_get_time();
-        });
+        std::bind(
+          &RobotDriver::onCommand,
+          this,
+          std::placeholders::_1));
 
     odom_pub_ =
       node_->create_publisher<nav_msgs::msg::Odometry>(
@@ -563,7 +587,6 @@ public:
     const double command_age =
       sim_time - last_command_time_;
 
-    // Timeout menggunakan waktu simulasi.
     if (
       last_command_time_ < 0.0 ||
       command_age < 0.0 ||
@@ -593,7 +616,6 @@ public:
       right_speed = 0.0;
     } else if (peak > limit) {
       const double scale = limit / peak;
-
       left_speed *= scale;
       right_speed *= scale;
     }
@@ -619,7 +641,6 @@ public:
       previous_left_ = left;
       previous_right_ = right;
       previous_time_ = sim_time;
-
       initialized_ = true;
       return;
     }
@@ -656,7 +677,7 @@ public:
       std::sin(yaw_),
       std::cos(yaw_));
 
-    const auto stamp = rclcpp::Time(
+    const rclcpp::Time stamp(
       static_cast<std::int64_t>(
         std::llround(sim_time * 1e9)),
       RCL_ROS_TIME);
@@ -699,6 +720,22 @@ public:
   }
 
 private:
+  void onCommand(
+    geometry_msgs::msg::Twist::ConstSharedPtr msg)
+  {
+    if (
+      !std::isfinite(msg->linear.x) ||
+      !std::isfinite(msg->angular.z))
+    {
+      command_ = geometry_msgs::msg::Twist{};
+      last_command_time_ = wb_robot_get_time();
+      return;
+    }
+
+    command_ = *msg;
+    last_command_time_ = wb_robot_get_time();
+  }
+
   webots_ros2_driver::WebotsNode * node_{nullptr};
 
   WbDeviceTag left_motor_{0};
@@ -740,32 +777,34 @@ PLUGINLIB_EXPORT_CLASS(
   webots_ros2_driver::PluginInterface)
 ```
 
-### 8.2 Penjelasan Penting
+### 8.2 Penjelasan Driver
 
-- Lambda subscriber harus ditulis lengkap:
-
-  ```cpp
-  [this](geometry_msgs::msg::Twist::ConstSharedPtr msg)
-  {
-    // Isi callback.
-  }
-  ```
-
-- Penugasan waktu menggunakan operator `=`:
-
-  ```cpp
-  last_command_time_ = wb_robot_get_time();
-  ```
-
-- Timeout `0.5` menggunakan detik waktu simulasi.
-- Timestamp odometri dan TF berasal dari waktu Webots.
-- Posisi awal odometri ditetapkan pada `(0, 0, 0)`.
-- Odometri dihitung dari encoder, bukan dari integrasi perintah.
+- `onCommand()` menyimpan perintah terbaru.
+- `step()` mengubah perintah menjadi kecepatan roda.
+- Timeout menggunakan waktu simulasi.
+- Encoder digunakan untuk menghitung perpindahan.
+- `/odom` dan TF menggunakan timestamp dari waktu Webots.
+- Posisi awal odometri adalah `(0, 0, 0)`.
 - Covariance belum dimodelkan.
-- Contoh mengasumsikan tanda encoder kedua roda konsisten dengan arah maju.
-- Pemeriksaan `dt <= 0` bukan implementasi reset handler lengkap.
+- Tanda encoder diasumsikan sesuai arah maju.
+- Plugin tidak memanggil `wb_robot_step()` sendiri.
 
-> Untuk menguji ulang setelah reset world, hentikan dan jalankan kembali launch agar state driver diinisialisasi ulang.
+### 8.3 Karakter `*` yang Benar
+
+Karakter `*` tidak boleh dihapus seluruhnya karena digunakan untuk:
+
+```cpp
+// Pointer.
+webots_ros2_driver::WebotsNode * node;
+
+// Dereference pesan.
+command_ = *msg;
+
+// Perkalian.
+const double distance = radius * angle;
+```
+
+> Salin kode dari blok kode, bukan dari teks yang sudah berubah menjadi entity HTML seperti `&lt;` atau `&gt;`.
 
 ---
 
@@ -805,12 +844,12 @@ Buat pada root package:
 |---|---|
 | Class C++ | `webots_cpp_demo::RobotDriver` |
 | Macro export | `webots_cpp_demo::RobotDriver` |
-| Class pada XML | `webots_cpp_demo::RobotDriver` |
-| Plugin pada URDF | `webots_cpp_demo::RobotDriver` |
-| Target library CMake | `robot_driver` |
+| Class XML | `webots_cpp_demo::RobotDriver` |
+| Plugin URDF | `webots_cpp_demo::RobotDriver` |
+| Library CMake | `robot_driver` |
 | Library path XML | `robot_driver` |
 
-> `driver.urdf` merupakan konfigurasi driver, bukan model visual lengkap.
+> `driver.urdf` adalah konfigurasi plugin, bukan model visual lengkap.
 
 ---
 
@@ -869,17 +908,19 @@ odom
 | `odom -> base_link` | Plugin C++ |
 | `base_link -> front_indicator` | `robot_state_publisher` |
 
-> Jangan menerbitkan `odom -> base_link` dari dua komponen sekaligus.
+> Jangan menerbitkan transformasi yang sama dari dua komponen sekaligus.
 
-Karena joint model ini semuanya fixed, contoh dasar belum membutuhkan publikasi `/joint_states`.
+Model hanya menggunakan joint fixed. Animasi roda dan `/joint_states` belum diimplementasikan.
 
 ---
 
-## 11. Konfigurasi Build
+## 11. Konfigurasi Build Tahap Pertama
+
+Pada tahap ini, hanya plugin driver yang dibangun.
+
+**Jangan menambahkan `velocity_publisher` pada CMake tahap pertama.**
 
 ### 11.1 `CMakeLists.txt`
-
-Konfigurasi berikut sudah mencakup driver dan publisher pada bagian 16.
 
 ```cmake
 cmake_minimum_required(VERSION 3.8)
@@ -919,23 +960,10 @@ pluginlib_export_plugin_description_file(
   plugins.xml
 )
 
-add_executable(velocity_publisher
-  src/velocity_publisher.cpp
-)
-
-ament_target_dependencies(velocity_publisher
-  rclcpp
-  geometry_msgs
-)
-
 install(TARGETS robot_driver
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION bin
-)
-
-install(TARGETS velocity_publisher
-  DESTINATION lib/${PROJECT_NAME}
 )
 
 install(DIRECTORY
@@ -951,11 +979,7 @@ ament_export_libraries(robot_driver)
 ament_package()
 ```
 
-> Jangan menambahkan target `velocity_publisher` lagi jika sudah menggunakan CMake lengkap ini.
-
 ### 11.2 `package.xml`
-
-Gunakan manifest berikut:
 
 ```xml
 <?xml version="1.0"?>
@@ -992,7 +1016,7 @@ Gunakan manifest berikut:
 </package>
 ```
 
-Ganti metadata maintainer sesuai identitas pengelola package.
+Sesuaikan metadata maintainer.
 
 ---
 
@@ -1092,9 +1116,9 @@ def generate_launch_description():
     ])
 ```
 
-### 12.1 Supervisor dan Waktu Simulasi
+### 12.1 Waktu Simulasi
 
-`Ros2Supervisor` menerbitkan waktu simulasi pada `/clock`.
+Supervisor menerbitkan waktu simulasi pada `/clock`.
 
 Contoh mengaktifkannya melalui:
 
@@ -1108,33 +1132,44 @@ dan memasukkannya ke launch:
 webots._supervisor
 ```
 
-RViz dan state publisher menggunakan:
-
-```python
-'use_sim_time': True
-```
-
-### 12.2 Dua Penggunaan `robot_description`
+### 12.2 Perbedaan `robot_description`
 
 | Komponen | Nilai |
 |---|---|
-| `WebotsController` | Path file konfigurasi driver |
+| `WebotsController` | Path konfigurasi driver |
 | `robot_state_publisher` | Isi XML model visual |
 
-> Jangan menukarkan file konfigurasi plugin dengan model visual robot.
+> Node publisher belum dijalankan pada launch ini. Pengujian pertama menggunakan perintah terminal.
 
 ---
 
-## 13. Build dan Menjalankan Simulasi
+## 13. Checkpoint Pertama: Build dan Simulasi
 
-> Sebelum build, buat juga `src/velocity_publisher.cpp` pada bagian 16 karena sudah dicantumkan dalam CMake.
+### 13.1 Pemeriksaan File
 
-Dari root workspace:
+Pastikan file berikut sudah tersedia:
+
+```text
+src/robot_driver.cpp
+launch/simulation.launch.py
+worlds/my_world.wbt
+resource/driver.urdf
+urdf/robot.urdf
+plugins.xml
+CMakeLists.txt
+package.xml
+```
+
+> `velocity_publisher.cpp` belum diperlukan.
+
+### 13.2 Build
+
+Gunakan terminal baru:
 
 ```bash
-cd ~/webots_cpp_ws
-
 source /opt/ros/humble/setup.bash
+
+cd ~/webots_cpp_ws
 
 rosdep install \
   --from-paths src \
@@ -1145,21 +1180,42 @@ rosdep install \
 colcon build \
   --symlink-install \
   --packages-select webots_cpp_demo
+```
 
-source install/setup.bash
+**Checkpoint build:**
+
+- [ ] Package selesai dibangun.
+- [ ] Tidak ada error compiler.
+- [ ] Tidak ada error linker.
+
+Jika masih ada target `velocity_publisher` dari konfigurasi sebelumnya, gunakan CMake tahap pertama lalu konfigurasi ulang:
+
+```bash
+colcon build \
+  --symlink-install \
+  --packages-select webots_cpp_demo \
+  --cmake-clean-cache
+```
+
+### 13.3 Menjalankan Simulasi
+
+Hanya lanjutkan jika build berhasil:
+
+```bash
+source ~/webots_cpp_ws/install/setup.bash
 
 ros2 launch webots_cpp_demo simulation.launch.py
 ```
 
-### Target Pengamatan
+**Checkpoint simulasi:**
 
-- [ ] World terbuka di Webots.
-- [ ] Driver terhubung dengan `my_robot`.
+- [ ] World terbuka.
+- [ ] Driver terhubung dengan robot.
 - [ ] Motor dan encoder ditemukan.
 - [ ] RViz terbuka.
 - [ ] Tidak ada error pemuatan plugin.
 
-### Memeriksa Node dan Topic
+### 13.4 Memeriksa Topic
 
 Terminal baru:
 
@@ -1182,13 +1238,15 @@ Target topic:
 /robot_description
 ```
 
-`/odom` mulai dipublikasikan setelah encoder memberikan sampel valid dan tersedia selisih waktu positif.
+`/odom` dipublikasikan setelah tersedia pembacaan encoder valid dan selisih waktu positif.
 
 ---
 
-## 14. Mengendalikan Robot
+## 14. Kendali Melalui Terminal
 
-Kirim perintah periodik karena driver menggunakan timeout.
+Gunakan satu publisher kendali pada satu waktu.
+
+Karena driver menggunakan timeout, kirim perintah periodik.
 
 ### 14.1 Maju
 
@@ -1200,7 +1258,7 @@ ros2 topic pub --rate 10 \
 
 ### 14.2 Mundur
 
-Hentikan publisher sebelumnya, lalu:
+Hentikan publisher sebelumnya menggunakan `Ctrl+C`, lalu:
 
 ```bash
 ros2 topic pub --rate 10 \
@@ -1234,16 +1292,21 @@ ros2 topic pub --once \
   "{linear: {x: 0.0}, angular: {z: 0.0}}"
 ```
 
-### 14.6 Menguji Timeout
+### 14.6 Uji Timeout
 
-1. Kirim perintah maju periodik.
-2. Hentikan publisher menggunakan `Ctrl+C`.
-3. Biarkan simulasi tetap berjalan.
-4. Amati penghentian motor setelah umur perintah melewati timeout.
+1. Kirim perintah maju.
+2. Hentikan publisher.
+3. Biarkan simulasi berjalan.
+4. Amati penghentian motor setelah perintah kedaluwarsa.
 
-> Timeout dihitung menggunakan waktu simulasi. Jika simulasi pause, waktu timeout juga tidak bertambah.
+> Timeout dihitung menggunakan waktu simulasi. Jika simulasi pause, umur perintah tidak bertambah.
 
-> Gunakan satu publisher kontrol pada satu waktu. Jangan menjalankan publisher terminal bersamaan dengan `velocity_publisher`.
+### Checkpoint Kendali
+
+- [ ] Robot merespons perintah maju.
+- [ ] Robot merespons perintah putar.
+- [ ] Robot berhenti ketika menerima perintah nol.
+- [ ] Timeout bekerja ketika publisher dihentikan.
 
 ---
 
@@ -1302,33 +1365,52 @@ Pilih:
 /odom
 ```
 
-### 15.5 Target Hasil
+### 15.5 Uji Visualisasi
+
+Kirim perintah maju dan putar.
+
+**Checkpoint:**
 
 - [ ] Robot bergerak di Webots.
-- [ ] Posisi `/odom` berubah.
-- [ ] Model sederhana bergerak di RViz.
+- [ ] Nilai `/odom` berubah.
+- [ ] Model bergerak di RViz.
 - [ ] Penanda merah menunjukkan bagian depan model.
 
-> RViz menampilkan estimasi encoder relatif terhadap titik awal odometri. Posisi awal absolut robot di world Webots tidak disalin ke frame `odom`.
+> RViz menampilkan estimasi encoder relatif terhadap titik awal odometri. Posisi absolut awal robot di world tidak disalin ke frame `odom`.
 
 Simpan konfigurasi RViz setelah display sesuai.
+
+> Selesaikan checkpoint ini sebelum menambahkan node publisher C++.
 
 ---
 
 ## 16. Node Pengirim Perintah C++
 
-Node ini terpisah dari plugin driver.
+Pada tahap ini, driver dan simulasi sudah diuji menggunakan terminal.
 
-- Plugin mengubah perintah menjadi gerak motor.
-- Publisher menghasilkan perintah kecepatan.
-- Publisher memiliki `main()`.
-- Publisher dijalankan menggunakan `ros2 run`.
+Sekarang tambahkan node C++ terpisah untuk mengirim perintah.
 
-### 16.1 `src/velocity_publisher.cpp`
+### 16.1 Perbedaan Plugin dan Node
+
+| Komponen | Bentuk Build | Memiliki `main()` |
+|---|---|---|
+| `robot_driver` | Shared library | Tidak |
+| `velocity_publisher` | Executable | Ya |
+
+### 16.2 Membuat Kode Publisher
+
+Buat:
+
+```text
+src/velocity_publisher.cpp
+```
+
+Isi:
 
 ```cpp
 #include <chrono>
 #include <cmath>
+#include <functional>
 #include <memory>
 
 #include "geometry_msgs/msg/twist.hpp"
@@ -1352,29 +1434,33 @@ public:
 
     timer_ = create_wall_timer(
       100ms,
-      [this]()
-      {
-        geometry_msgs::msg::Twist command;
-
-        const double linear =
-          get_parameter("linear_speed").as_double();
-
-        const double angular =
-          get_parameter("angular_speed").as_double();
-
-        if (
-          std::isfinite(linear) &&
-          std::isfinite(angular))
-        {
-          command.linear.x = linear;
-          command.angular.z = angular;
-        }
-
-        publisher_->publish(command);
-      });
+      std::bind(
+        &VelocityPublisher::publishCommand,
+        this));
   }
 
 private:
+  void publishCommand()
+  {
+    geometry_msgs::msg::Twist command;
+
+    const double linear =
+      get_parameter("linear_speed").as_double();
+
+    const double angular =
+      get_parameter("angular_speed").as_double();
+
+    if (
+      std::isfinite(linear) &&
+      std::isfinite(angular))
+    {
+      command.linear.x = linear;
+      command.angular.z = angular;
+    }
+
+    publisher_->publish(command);
+  }
+
   rclcpp::Publisher<
     geometry_msgs::msg::Twist>::SharedPtr publisher_;
 
@@ -1393,11 +1479,30 @@ int main(int argc, char ** argv)
 }
 ```
 
-> Lambda timer harus menyertakan `[this]()` sebelum badan fungsi.
+### 16.3 Memperbarui CMake
 
-### 16.2 Build
+Setelah kode publisher lengkap, tambahkan blok berikut pada `CMakeLists.txt`, sebelum `ament_package()`:
 
-Target publisher sudah tersedia pada CMake bagian 11.
+```cmake
+add_executable(velocity_publisher
+  src/velocity_publisher.cpp
+)
+
+ament_target_dependencies(velocity_publisher
+  rclcpp
+  geometry_msgs
+)
+
+install(TARGETS velocity_publisher
+  DESTINATION lib/${PROJECT_NAME}
+)
+```
+
+> Tambahkan satu kali saja. Jangan membuat target dengan nama yang sama dua kali.
+
+### 16.4 Build Tahap Kedua
+
+Hentikan simulasi sebelum memperbarui hasil build.
 
 ```bash
 cd ~/webots_cpp_ws
@@ -1411,41 +1516,85 @@ colcon build \
 source install/setup.bash
 ```
 
-### 16.3 Menjalankan Publisher
+**Checkpoint build kedua:**
 
-Ketika simulasi aktif:
+- [ ] Shared library driver berhasil dibangun.
+- [ ] Executable publisher berhasil dibangun.
+- [ ] Tidak ada error `undefined reference to main`.
+
+### 16.5 Menjalankan Simulasi
+
+Terminal pertama:
 
 ```bash
+source /opt/ros/humble/setup.bash
+source ~/webots_cpp_ws/install/setup.bash
+
+ros2 launch webots_cpp_demo simulation.launch.py
+```
+
+### 16.6 Menjalankan Publisher
+
+Terminal kedua:
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/webots_cpp_ws/install/setup.bash
+
 ros2 run webots_cpp_demo velocity_publisher \
   --ros-args \
   -p linear_speed:=0.05 \
   -p angular_speed:=0.2
 ```
 
-### 16.4 Mengubah Parameter
+> Pastikan publisher terminal dari bagian sebelumnya sudah dihentikan.
 
-Pada terminal lain:
+### 16.7 Mengubah Parameter
+
+Terminal ketiga:
 
 ```bash
+source /opt/ros/humble/setup.bash
+
 ros2 param set /velocity_publisher linear_speed 0.0
 ros2 param set /velocity_publisher angular_speed 0.0
 ```
 
-> Dua perubahan parameter tersebut merupakan dua operasi terpisah, bukan satu pembaruan atomik.
+Dua perintah tersebut merupakan dua pembaruan terpisah.
 
-### 16.5 Catatan Waktu
+### 16.8 Catatan Waktu
 
-Publisher menggunakan wall timer.
+Publisher menggunakan wall timer, sedangkan driver menggunakan waktu simulasi.
 
-Driver menggunakan waktu simulasi untuk timeout dan odometri.
+Artinya:
 
-Karena itu:
+- Publisher mengirim berdasarkan waktu nyata.
+- Timeout driver mengikuti waktu Webots.
+- Jika simulasi berjalan jauh lebih cepat daripada waktu nyata, timeout dapat terpicu di antara pesan.
 
-- Frekuensi publisher mengikuti waktu nyata.
-- Timeout mengikuti waktu Webots.
-- Jika simulasi berjalan jauh lebih cepat daripada waktu nyata, timeout dapat terpicu di antara dua pesan.
+Untuk praktik awal, gunakan laju simulasi mendekati waktu nyata.
 
-Untuk pengendalian berbasis durasi simulasi, gunakan rancangan timer dan clock ROS yang konsisten dengan `use_sim_time`.
+Pengendalian berdasarkan durasi simulasi memerlukan rancangan timer dan clock yang konsisten dengan `use_sim_time`.
+
+### Struktur Akhir
+
+```text
+webots_cpp_demo/
+├── src/
+│   ├── robot_driver.cpp
+│   └── velocity_publisher.cpp
+├── launch/
+│   └── simulation.launch.py
+├── worlds/
+│   └── my_world.wbt
+├── resource/
+│   └── driver.urdf
+├── urdf/
+│   └── robot.urdf
+├── plugins.xml
+├── CMakeLists.txt
+└── package.xml
+```
 
 ---
 
@@ -1453,9 +1602,9 @@ Untuk pengendalian berbasis durasi simulasi, gunakan rancangan timer dan clock R
 
 Bagian ini merupakan pengembangan lanjutan. Modul inti belum menyediakan executable obstacle avoidance.
 
-### 17.1 Konfigurasi Sensor Jarak
+### 17.1 Konfigurasi Sensor
 
-Jika world memiliki `ds0` dan `ds1`, konfigurasi `resource/driver.urdf` dapat dikembangkan menjadi:
+Jika world memiliki `ds0` dan `ds1`, `resource/driver.urdf` dapat dikembangkan menjadi:
 
 ```xml
 <?xml version="1.0"?>
@@ -1482,9 +1631,7 @@ Jika world memiliki `ds0` dan `ds1`, konfigurasi `resource/driver.urdf` dapat di
 </robot>
 ```
 
-> Nama perangkat harus sesuai dengan world. Jangan menambahkan konfigurasi perangkat yang tidak tersedia.
-
-Sensor jarak pada tutorial menghasilkan pesan `sensor_msgs/msg/Range`, bukan `LaserScan`.
+> Nama perangkat harus sesuai world. Jangan menambahkan konfigurasi perangkat yang tidak tersedia.
 
 ### 17.2 Arsitektur
 
@@ -1508,13 +1655,15 @@ Sensor Webots
 ### 17.3 Rancangan Perilaku
 
 1. Tunggu kedua sensor menerima data.
-2. Validasi nilai pengukuran.
-3. Bergerak maju ketika area depan aman.
+2. Validasi pengukuran.
+3. Bergerak maju ketika area aman.
 4. Hentikan gerak maju dan berbelok ketika rintangan dekat.
-5. Kirim perintah nol ketika data kedaluwarsa.
-6. Jangan jalankan publisher manual bersamaan dengan node otomatis.
+5. Kirim nol ketika data kedaluwarsa.
+6. Gunakan satu sumber kontrol pada satu waktu.
 
-Gunakan [tutorial lanjutan Webots](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Webots/Setting-Up-Simulation-Webots-Advanced.html) sebagai referensi implementasi.
+Ikuti [tutorial lanjutan Webots](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Webots/Setting-Up-Simulation-Webots-Advanced.html) untuk pengembangan berikutnya.
+
+> Jika menambahkan node baru, buat kode lengkap terlebih dahulu, kemudian tambahkan target CMake dan lakukan build.
 
 ---
 
@@ -1547,7 +1696,39 @@ Odometri
 TF dan RViz
 ```
 
-### 18.2 Package Tidak Ditemukan
+### 18.2 Warning Path Workspace Lama
+
+Contoh:
+
+```text
+The path '.../install' in the environment variable
+AMENT_PREFIX_PATH doesn't exist
+```
+
+Periksa konfigurasi shell:
+
+```bash
+grep -nE 'setup.bash|local_setup.bash' \
+  ~/.bashrc ~/.profile ~/.bash_profile 2>/dev/null
+```
+
+Komentari referensi workspace lama yang sudah tidak digunakan, lalu buka terminal baru.
+
+> Warning environment dan error compiler/linker merupakan hal berbeda. Baca error fatalnya secara terpisah.
+
+### 18.3 `undefined reference to main`
+
+Jika target yang gagal adalah `velocity_publisher`:
+
+1. Periksa apakah masih berada pada tahap pertama.
+2. Pada tahap pertama, hapus target publisher dari CMake.
+3. Pada tahap kedua, pastikan `velocity_publisher.cpp` lengkap.
+4. Pastikan fungsi `main()` tersedia.
+5. Pastikan CMake menunjuk file yang benar.
+
+> Jangan menambahkan `main()` ke plugin driver untuk memperbaiki error executable publisher.
+
+### 18.4 Package Tidak Ditemukan
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -1558,7 +1739,7 @@ ros2 pkg prefix webots_cpp_demo
 
 Periksa hasil build dan workspace yang di-source.
 
-### 18.3 Plugin Gagal Dimuat
+### 18.5 Plugin Gagal Dimuat
 
 Cocokkan:
 
@@ -1566,10 +1747,10 @@ Cocokkan:
 Class C++:
 webots_cpp_demo::RobotDriver
 
-Class pada plugins.xml:
+Class XML:
 webots_cpp_demo::RobotDriver
 
-Plugin pada driver.urdf:
+Plugin URDF:
 webots_cpp_demo::RobotDriver
 
 Library CMake:
@@ -1579,9 +1760,9 @@ Library path XML:
 robot_driver
 ```
 
-### 18.4 Error Sintaks C++
+### 18.6 Kode Rusak Saat Disalin
 
-Periksa bahwa file sumber tidak mengandung entity HTML:
+Periksa apakah file mengandung:
 
 ```text
 &lt;
@@ -1589,7 +1770,7 @@ Periksa bahwa file sumber tidak mengandung entity HTML:
 &amp;
 ```
 
-Dalam kode C++, gunakan karakter aslinya:
+Dalam kode C++, gunakan karakter asli:
 
 ```cpp
 #include <memory>
@@ -1601,19 +1782,11 @@ if (a > b && b > 0) {
 }
 ```
 
-Jangan menghapus seluruh karakter `*` secara otomatis. Karakter tersebut juga digunakan secara sah untuk pointer, perkalian, dan dereference.
+Jangan menghapus seluruh `*` karena pointer, dereference, dan perkalian memerlukannya.
 
-Contoh penggunaan yang benar:
+### 18.7 Motor atau Encoder Tidak Ditemukan
 
-```cpp
-webots_ros2_driver::WebotsNode * node;
-command_ = *msg;
-const double distance = radius * angle;
-```
-
-### 18.5 Motor atau Encoder Tidak Ditemukan
-
-Periksa:
+Periksa nama:
 
 ```text
 left wheel motor
@@ -1624,7 +1797,7 @@ right wheel sensor
 
 Nama joint tidak selalu sama dengan nama device.
 
-### 18.6 Robot Tidak Bergerak
+### 18.8 Robot Tidak Bergerak
 
 ```bash
 ros2 topic info /cmd_vel --verbose
@@ -1638,32 +1811,33 @@ Pastikan:
 - [ ] Perintah diterbitkan periodik.
 - [ ] Hanya satu publisher kendali aktif.
 - [ ] Motor ditemukan.
-- [ ] Timeout tidak terus terpicu akibat perbedaan laju simulasi.
+- [ ] Timeout tidak terus terpicu.
 
-### 18.7 Robot Bergerak, RViz Diam
+### 18.9 Robot Bergerak, RViz Diam
 
 ```bash
 ros2 topic echo /odom
+
 ros2 run tf2_ros tf2_echo odom base_link
 ```
 
 Periksa:
 
-1. Encoder menghasilkan nilai valid.
+1. Encoder memberikan nilai valid.
 2. `/odom` berubah.
 3. TF tersedia.
 4. Fixed Frame adalah `odom`.
 5. RobotModel menggunakan `/robot_description`.
 
-### 18.8 Masalah Waktu
+### 18.10 Masalah Waktu
 
 ```bash
 ros2 topic echo /clock
 ```
 
-Pastikan Supervisor berjalan dan node visualisasi menggunakan waktu simulasi.
+Pastikan Supervisor berjalan dan visualisasi menggunakan waktu simulasi.
 
-### 18.9 Arah Odometri Salah
+### 18.11 Arah Odometri Salah
 
 Periksa:
 
@@ -1673,18 +1847,18 @@ Periksa:
 - Radius roda.
 - Jarak antarroda.
 
-> Jangan mengubah TF secara sembarang untuk menutupi kesalahan tanda encoder atau konfigurasi joint.
+> Jangan mengubah TF secara sembarang untuk menutupi kesalahan encoder atau konfigurasi joint.
 
-### 18.10 Reset World
+### 18.12 Reset World
 
 Contoh belum memiliki reset handler lengkap.
 
-Untuk pengujian awal:
+Untuk mengulang pengujian:
 
 1. Hentikan publisher.
 2. Hentikan launch.
 3. Jalankan ulang launch.
-4. Jalankan kembali publisher bila diperlukan.
+4. Jalankan kembali publisher.
 
 ---
 
@@ -1698,7 +1872,7 @@ Untuk pengujian awal:
 
 **Keluaran:** tabel node, topic, tipe pesan, dan fungsi.
 
-### Latihan 2: Kendali
+### Latihan 2: Kendali Terminal
 
 Uji maju, mundur, putar, melengkung, dan timeout.
 
@@ -1711,13 +1885,14 @@ Uji maju, mundur, putar, melengkung, dan timeout.
 - Putar di tempat.
 - Bandingkan Webots dan RViz.
 
-**Keluaran:** analisis konsistensi arah gerak.
+**Keluaran:** analisis konsistensi gerak.
 
 ### Latihan 4: Publisher C++
 
-- Jalankan `velocity_publisher`.
-- Ubah parameter.
-- Pastikan hanya satu sumber kontrol aktif.
+- Buat node lengkap.
+- Tambahkan target CMake.
+- Build ulang.
+- Jalankan dan ubah parameter.
 
 **Keluaran:** penjelasan alur publisher, driver, dan motor.
 
@@ -1732,15 +1907,16 @@ base_link
 └── sensor_link
 ```
 
-Jika joint roda dibuat bergerak, tambahkan `/joint_states` dari encoder dengan nama joint yang sesuai URDF.
+Tambahkan `/joint_states` dari encoder jika joint roda dibuat bergerak.
 
-**Keluaran:** model dan state joint mengikuti simulasi.
+**Keluaran:** visualisasi joint mengikuti simulasi.
 
 ### Latihan 6: Perilaku Otomatis
 
-- Tambahkan sensor jarak.
-- Buat node obstacle avoidance C++.
+- Tambahkan sensor.
+- Buat node obstacle avoidance.
 - Tambahkan validasi dan timeout sensor.
+- Tambahkan target CMake setelah kode lengkap.
 
 **Keluaran:** robot merespons rintangan tanpa publisher manual.
 
@@ -1781,7 +1957,7 @@ Belum dicakup:
 - Arbitrase beberapa sumber `/cmd_vel`.
 - Pengendalian lintasan berbasis waktu simulasi.
 
-Urutan pengembangan yang disarankan:
+### Urutan Pengembangan
 
 1. Validasi kendali motor.
 2. Validasi encoder dan odometri.
@@ -1790,6 +1966,15 @@ Urutan pengembangan yang disarankan:
 5. Tambahkan sensor.
 6. Implementasikan obstacle avoidance.
 7. Lanjutkan ke pemetaan atau navigasi.
+
+### Prinsip Penyusunan Praktikum
+
+- Buat kode sebelum menambahkan target build.
+- Pisahkan pengujian driver dan node pengendali.
+- Gunakan checkpoint yang jelas.
+- Jangan meminta peserta melompati bagian untuk menyelesaikan dependency.
+- Bedakan hasil yang sudah diimplementasikan dengan rencana pengembangan.
+- Jangan menganggap build berhasil berarti simulasi sudah benar.
 
 ---
 
@@ -1804,4 +1989,3 @@ Urutan pengembangan yang disarankan:
 7. [URDF dan Robot State Publisher](https://docs.ros.org/en/humble/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher.html)
 8. [Panduan RViz](https://docs.ros.org/en/humble/Tutorials/Intermediate/RViz/RViz-User-Guide/RViz-User-Guide.html)
 9. [Supervisor dan Waktu Simulasi](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Webots/Simulation-Supervisor.html)
-10. [Referensi PositionSensor](https://cyberbot*
