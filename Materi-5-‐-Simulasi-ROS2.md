@@ -12,10 +12,6 @@ Modul ini membahas simulasi ROS 2 Humble menggunakan Webots dan RViz secara bert
 - Visualisasi menggunakan RViz.
 - Node pengirim perintah C++.
 
-> **Status pengujian:** kode dalam modul merupakan contoh pembelajaran. Kode belum diuji build dan simulasi secara menyeluruh pada lingkungan ROS/Webots. Perbedaan versi package dan konfigurasi robot dapat memerlukan penyesuaian.
-
-> **Prinsip urutan praktik:** setiap checkpoint build hanya menggunakan file yang sudah dibuat pada bagian sebelumnya. Node `velocity_publisher` baru ditambahkan ke CMake setelah kode node tersebut selesai dibuat.
-
 ## Daftar Isi
 
 1. [Tujuan Pembelajaran](#1-tujuan-pembelajaran)
