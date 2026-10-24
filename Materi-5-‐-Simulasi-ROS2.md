@@ -787,8 +787,6 @@ PLUGINLIB_EXPORT_CLASS(
 
 ### 8.3 Karakter `*` yang Benar
 
-Karakter `*` tidak boleh dihapus seluruhnya karena digunakan untuk:
-
 ```cpp
 // Pointer.
 webots_ros2_driver::WebotsNode * node;
@@ -799,10 +797,6 @@ command_ = *msg;
 // Perkalian.
 const double distance = radius * angle;
 ```
-
-> Salin kode dari blok kode, bukan dari teks yang sudah berubah menjadi entity HTML seperti `&lt;` atau `&gt;`.
-
----
 
 ## 9. Registrasi Plugin
 
